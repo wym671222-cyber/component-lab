@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让主标题逐字升起并恢复原色</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;逐字入场 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--accent:#2458e4;--ink:#151515;--muted:#626263;--rule:#e1e1df;--ease:cubic-bezier(.25,1,.5,1);--edge:clamp(18px,4.3vw,78px);--serif:Georgia,&quot;Times New Roman&quot;,&quot;Songti SC&quot;,serif;color-scheme:light}
+body{margin:0;min-height:100vh;min-height:100svh;background:white;color:var(--ink);display:flex;flex-direction:column;font:14px/1.5 -apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,sans-serif}
+header,footer,.tools,.credit,.meta,button{display:flex;align-items:center}
+header,footer{margin-inline:var(--edge);justify-content:space-between;gap:12px;flex:none}
+header{border-bottom:1px solid var(--rule);padding:clamp(16px,3.8vh,42px) 0}
+.credit{gap:10px;white-space:nowrap;font-weight:560;letter-spacing:.025em}
+.mark{width:28px;fill:var(--accent)}
+.tools{gap:10px}
+button{appearance:none;border:1px solid var(--rule);border-radius:30px;font:inherit;padding:0 16px;height:40px;justify-content:center;color:var(--ink);gap:7px;background:white;cursor:pointer;white-space:nowrap}
+button:hover{background:#f6f6f5;border-color:#c4c4c2}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:active{transform:translateY(1px)}
+button svg{width:16px;height:16px}
+main{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:clamp(54px,9vh,120px) var(--edge)}
+figure{position:relative;display:flex;flex-direction:column;align-items:center;margin:0;max-width:100%;text-align:center}
+figcaption{display:flex;align-items:center;gap:13px;justify-content:center;margin-bottom:clamp(25px,4.4vh,52px);font:600 clamp(11px,1vw,15px)/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.185em;text-transform:uppercase;color:var(--accent)}
+figcaption::before,figcaption::after{content:&quot;&quot;;height:1px;width:26px;background:currentColor;opacity:.55}
+h1{margin:0;font:400 clamp(42px,8.1vw,180px)/1.15 var(--serif);color:var(--ink);letter-spacing:-.029em;text-wrap:balance;font-kerning:none;font-variant-ligatures:none}
+em{font-style:italic;white-space:nowrap}
+h1.zh{font-size:clamp(35px,8.4vw,160px);letter-spacing:.015em;line-height:1.36}
+.zh em{font-style:normal}
+footer{padding:clamp(18px,4.2vh,44px) 0;justify-content:space-between;border-top:1px solid var(--rule)}
+.meta{gap:14px;white-space:nowrap;font-weight:550;font-size:15px}
+.meta b{font:500 13px/1.6 ui-monospace,monospace;color:var(--accent);letter-spacing:.05em}
+.meta b::after{content:&quot;&quot;;display:inline-block;height:12px;border-right:1px solid var(--rule);margin-left:14px;vertical-align:middle}
+footer p{color:var(--muted);margin:0;text-align:right;line-height:1.65}
+@media(max-width:620px){
+header{padding:20px 0}.credit{gap:6px;font-size:12px}.mark{width:21px}.tools{gap:6px}
+button{font-size:12px;height:36px;padding:0 12px;gap:5px}
+footer{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 0 24px}
+footer p{font-size:13px;text-align:left}
+h1{font-size:clamp(40px,12.4vw,75px)}
+h1.zh{font-size:10.4vw}
+}
+@media(max-height:470px){header,footer{padding:10px 0}main{padding-block:30px}figcaption{margin-bottom:14px}}
+.word{display:inline-block;white-space:nowrap}
+.letter{display:inline-block;animation:rise 750ms var(--ease) both;animation-delay:var(--delay)}
+@keyframes rise{
+  0%{transform:translateY(.5em);color:var(--accent);opacity:0}
+  32%{color:var(--accent)}
+  100%{transform:translateY(0);color:var(--ink);opacity:1}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;div class=&quot;credit&quot;&gt;&lt;svg class=&quot;mark&quot; viewBox=&quot;0 0 38 29&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1 28 14 15v13z&quot; opacity=&quot;.28&quot;/&gt;&lt;path d=&quot;M12 28 25 8v20z&quot; opacity=&quot;.58&quot;/&gt;&lt;path d=&quot;M23 28 36 1v27z&quot;/&gt;&lt;/svg&gt;本站独立演示&lt;/div&gt;
+  &lt;div class=&quot;tools&quot;&gt;
+    &lt;button id=&quot;language&quot; type=&quot;button&quot; aria-label=&quot;切换中英文例句&quot;&gt;中文&lt;/button&gt;
+    &lt;button id=&quot;restart&quot; type=&quot;button&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot; stroke-width=&quot;1.65&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 4v5h5M3.4 8A7 7 0 1 1 4 14&quot;/&gt;&lt;/svg&gt;重播&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;figure&gt;&lt;figcaption&gt;Stagger&lt;/figcaption&gt;
+    &lt;h1 id=&quot;headline&quot;&gt;Make room for &lt;em&gt;wonder.&lt;/em&gt;&lt;/h1&gt;
+  &lt;/figure&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;&lt;div class=&quot;meta&quot;&gt;&lt;b&gt;01 / 05&lt;/b&gt;逐字入场&lt;/div&gt;&lt;p&gt;每字 750 毫秒，依次晚 60 毫秒。&lt;/p&gt;&lt;/footer&gt;
+&lt;script&gt;
+const heading=document.getElementById(&quot;headline&quot;);
+const language=document.getElementById(&quot;language&quot;);
+const restart=document.getElementById(&quot;restart&quot;);
+let chinese=false;
+const span=(name,text=&quot;&quot;)=&gt;{
+  const element=document.createElement(&quot;span&quot;);
+  element.className=name;
+  element.textContent=text;
+  return element;
+};
+function show(){
+  const words=chinese?[&quot;留一点&quot;,&quot;空间&quot;,&quot;给好奇心。&quot;]:[&quot;Make&quot;,&quot;room&quot;,&quot;for&quot;,&quot;wonder.&quot;];
+  heading.setAttribute(&quot;aria-label&quot;,words.join(chinese?&quot;&quot;:&quot; &quot;));
+  heading.replaceChildren();
+  let position=0;
+  words.forEach((word,i)=&gt;{
+    if(i&amp;&amp;!chinese)heading.append(&quot; &quot;);
+    const box=document.createElement(i===words.length-1?&quot;em&quot;:&quot;span&quot;);
+    box.className=&quot;word&quot;;
+    for(const char of word){
+      const piece=span(&quot;letter&quot;,char);
+      piece.style.setProperty(&quot;--delay&quot;,position*60+&quot;ms&quot;);
+      box.append(piece);
+      position++;
+    }
+    heading.append(box);
+  });
+}
+function present(){
+  heading.classList.toggle(&quot;zh&quot;,chinese);
+  heading.lang=chinese?&quot;zh-CN&quot;:&quot;en&quot;;
+  language.textContent=chinese?&quot;EN&quot;:&quot;中文&quot;;
+  show();
+}
+language.addEventListener(&quot;click&quot;,()=&gt;{chinese=!chinese;present()});
+restart.addEventListener(&quot;click&quot;,present);
+present();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></body></html>

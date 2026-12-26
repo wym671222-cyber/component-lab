@@ -1727,6 +1727,99 @@ WIKI_COMPONENTS.push(...[
   }
 ]);
 
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "headline-letter-rise",
+    "name": "让主标题逐字升起并恢复原色",
+    "en": "Headline Letter Rise",
+    "category": "网页动效",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "页面打开时，主标题各字从下方半个字高的位置依次淡入升起，落定后恢复原色。检查换行位置是否保持不变，英文单词是否完整。",
+    "prompt": "给我页面的主标题加 Stagger 逐字入场动画：页面打开时，每个字从下方 0.5em 处淡入升起，单字 750ms，cubic-bezier(.25,1,.5,1)，每个字比前一个晚 60ms。刚出现时是页面主色，落定后变回原来的颜色。拆字后换行位置和原来一样，英文单词不能断开。只播一次。",
+    "promptTitle": "作者原文 · 正文第 1 条 · 逐字入场",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/headline-letter-rise.html",
+    "deferDemo": true,
+    "imageCredit": "具象小岛 ·《0代码去AI味！5个高级文字动效提示词》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2b9dd8000000002a00ecc6"
+  },
+  {
+    "id": "headline-word-mask",
+    "name": "用细线和逐词遮罩揭示标题",
+    "en": "Headline Word Mask",
+    "category": "网页动效",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "标题进入视口后先画出主色细线，画到一半时各词从底边依次升起。中英文都按词分组，检查遮罩是否裁掉字母下伸部分。",
+    "prompt": "给我页面的标题加 Mask Reveal 遮罩揭示动画：标题滚进屏幕时，先在下方从左到右画出一条 2px 主色细线（500ms），画到一半时，文字按词从各自的底边后面升起来，没升上来的部分看不见。单词 900ms，cubic-bezier(.25,1,.5,1)，依次晚 90ms，中文也按词拆，不要淡入。遮罩上下多留 0.2em，别切掉 g、y 的尾巴。只播一次。",
+    "promptTitle": "作者原文 · 正文第 2 条 · 遮罩揭示",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/headline-word-mask.html",
+    "deferDemo": true,
+    "imageCredit": "具象小岛 ·《0代码去AI味！5个高级文字动效提示词》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2b9dd8000000002a00ecc6"
+  },
+  {
+    "id": "headline-last-word-typewriter",
+    "name": "固定主标题前半句，循环打字显示末词",
+    "en": "Headline Last Word Typewriter",
+    "category": "网页动效",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "保留主标题前半句，为原末词补充两个同类词，循环打出、停留和删除。按最长词预留宽度，检查换词时版面是否稳定、光标是否仅在停顿时闪烁。",
+    "prompt": "给我页面的主标题加Typewriter打字机效果：前面的字不动，只有最后一个词轮换，你再想2个同类的词。逐字打出（每字95ms，快慢随机差15ms）→停1.3秒 → 逐字删除（每字45ms）→停0.26秒→打下一个词，一直循环。末尾加一条主色竖线光标，打字和删除时常亮，停顿时每秒闪一次。按最长的词预留位置，换词时版面不跳动。",
+    "promptTitle": "作者原文 · 正文第 3 条 · 打字机",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/headline-last-word-typewriter.html",
+    "deferDemo": true,
+    "imageCredit": "具象小岛 ·《0代码去AI味！5个高级文字动效提示词》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2b9dd8000000002a00ecc6"
+  },
+  {
+    "id": "headline-glyph-decode",
+    "name": "让随机字符从左到右逐个还原标题",
+    "en": "Headline Glyph Decode",
+    "category": "网页动效",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "按原字宽度固定每个位置，用相近宽度的随机字符填充，再逐字恢复原文和颜色。检查标点、空格和换行是否保持不变，鼠标移入标题可重播。",
+    "prompt": "给我页面的主标题加 Scramble 乱码解码效果：页面打开时，所有字先变成主色的随机字符，每 60ms 换一次；0.4 秒后从左到右逐个变回原来的字和颜色，每个间隔 80ms。随机字符选和原字差不多宽的，中文用随机汉字，标点和空格不变。每个字的宽度固定，过程中不抖动、不换行。鼠标移上去重播。",
+    "promptTitle": "作者原文 · 正文第 4 条 · 乱码解码",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/headline-glyph-decode.html",
+    "deferDemo": true,
+    "imageCredit": "具象小岛 ·《0代码去AI味！5个高级文字动效提示词》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2b9dd8000000002a00ecc6"
+  },
+  {
+    "id": "headline-star-marquee",
+    "name": "用星号分隔标语，制作匀速循环跑马灯",
+    "en": "Headline Star Marquee",
+    "category": "网页动效",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "在首屏下方重复排列页面主标语，用主色星号分隔，每秒向左移动 2em。检查循环衔接是否无缝、页面是否出现横向滚动条，以及鼠标悬停时能否暂停。",
+    "prompt": "在我页面的首屏下方加一条 Marquee 跑马灯：字体和标题一致，把页面的主标语重复排成一行，每句之间用主色星号 ✱ 隔开。整行匀速向左无限滚动，每秒移动 2em，不加缓动。内容重复到超过两屏宽，每次刚好移动一句的宽度再重来，看不出接口。左右铺满屏幕，超出部分裁掉，页面不能出现横向滚动条。鼠标悬停时暂停。",
+    "promptTitle": "作者原文 · 正文第 5 条 · 跑马灯",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/headline-star-marquee.html",
+    "deferDemo": true,
+    "imageCredit": "具象小岛 ·《0代码去AI味！5个高级文字动效提示词》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2b9dd8000000002a00ecc6"
+  }
+]);
+
 for (const entry of WIKI_COMPONENTS) {
   entry.provenance = {
     person: 'https://aiross.wang/#ross-wang', name: '王怡茗', alternateName: 'Ross Wang', account: 'AI战略小咨询',

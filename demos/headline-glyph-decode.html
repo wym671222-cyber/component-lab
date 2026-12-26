@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让随机字符从左到右逐个还原标题</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;乱码解码 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--accent:#8044d8;--ink:#151515;--muted:#626263;--rule:#e1e1df;--ease:cubic-bezier(.25,1,.5,1);--edge:clamp(18px,4.3vw,78px);--serif:Georgia,&quot;Times New Roman&quot;,&quot;Songti SC&quot;,serif;color-scheme:light}
+body{margin:0;min-height:100vh;min-height:100svh;background:white;color:var(--ink);display:flex;flex-direction:column;font:14px/1.5 -apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,sans-serif}
+header,footer,.tools,.credit,.meta,button{display:flex;align-items:center}
+header,footer{margin-inline:var(--edge);justify-content:space-between;gap:12px;flex:none}
+header{border-bottom:1px solid var(--rule);padding:clamp(16px,3.8vh,42px) 0}
+.credit{gap:10px;white-space:nowrap;font-weight:560;letter-spacing:.025em}
+.mark{width:28px;fill:var(--accent)}
+.tools{gap:10px}
+button{appearance:none;border:1px solid var(--rule);border-radius:30px;font:inherit;padding:0 16px;height:40px;justify-content:center;color:var(--ink);gap:7px;background:white;cursor:pointer;white-space:nowrap}
+button:hover{background:#f6f6f5;border-color:#c4c4c2}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:active{transform:translateY(1px)}
+button svg{width:16px;height:16px}
+main{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:clamp(54px,9vh,120px) var(--edge)}
+figure{position:relative;display:flex;flex-direction:column;align-items:center;margin:0;max-width:100%;text-align:center}
+figcaption{display:flex;align-items:center;gap:13px;justify-content:center;margin-bottom:clamp(25px,4.4vh,52px);font:600 clamp(11px,1vw,15px)/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.185em;text-transform:uppercase;color:var(--accent)}
+figcaption::before,figcaption::after{content:&quot;&quot;;height:1px;width:26px;background:currentColor;opacity:.55}
+h1{margin:0;font:400 clamp(42px,8.1vw,180px)/1.15 var(--serif);color:var(--ink);letter-spacing:-.029em;text-wrap:balance;font-kerning:none;font-variant-ligatures:none}
+em{font-style:italic;white-space:nowrap}
+h1.zh{font-size:clamp(35px,8.4vw,160px);letter-spacing:.015em;line-height:1.36}
+.zh em{font-style:normal}
+footer{padding:clamp(18px,4.2vh,44px) 0;justify-content:space-between;border-top:1px solid var(--rule)}
+.meta{gap:14px;white-space:nowrap;font-weight:550;font-size:15px}
+.meta b{font:500 13px/1.6 ui-monospace,monospace;color:var(--accent);letter-spacing:.05em}
+.meta b::after{content:&quot;&quot;;display:inline-block;height:12px;border-right:1px solid var(--rule);margin-left:14px;vertical-align:middle}
+footer p{color:var(--muted);margin:0;text-align:right;line-height:1.65}
+@media(max-width:620px){
+header{padding:20px 0}.credit{gap:6px;font-size:12px}.mark{width:21px}.tools{gap:6px}
+button{font-size:12px;height:36px;padding:0 12px;gap:5px}
+footer{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 0 24px}
+footer p{font-size:13px;text-align:left}
+h1{font-size:clamp(40px,12.4vw,75px)}
+h1.zh{font-size:10.4vw}
+}
+@media(max-height:470px){header,footer{padding:10px 0}main{padding-block:30px}figcaption{margin-bottom:14px}}
+#headline{white-space:pre;letter-spacing:-.025em;font-size:clamp(29px,9.55vw,174px)}
+#headline.zh{font-size:clamp(27px,10.1vw,156px)}
+.slot{display:inline-block;vertical-align:baseline;text-align:center;letter-spacing:inherit}
+.noise{color:var(--accent)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;div class=&quot;credit&quot;&gt;&lt;svg class=&quot;mark&quot; viewBox=&quot;0 0 38 29&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 0h9v9H5zM24 0h9v9h-9zM14.5 10h9v9h-9zM5 20h9v9H5zM24 20h9v9h-9z&quot;/&gt;&lt;/svg&gt;本站独立演示&lt;/div&gt;
+  &lt;div class=&quot;tools&quot;&gt;
+    &lt;button id=&quot;language&quot; type=&quot;button&quot; aria-label=&quot;切换中英文例句&quot;&gt;中文&lt;/button&gt;
+    &lt;button id=&quot;restart&quot; type=&quot;button&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot; stroke-width=&quot;1.65&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 4v5h5M3.4 8A7 7 0 1 1 4 14&quot;/&gt;&lt;/svg&gt;重播&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;figure&gt;&lt;figcaption&gt;Scramble&lt;/figcaption&gt;
+    &lt;h1 id=&quot;headline&quot;&gt;Slow down, &lt;em&gt;listen.&lt;/em&gt;&lt;/h1&gt;
+  &lt;/figure&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;&lt;div class=&quot;meta&quot;&gt;&lt;b&gt;04 / 05&lt;/b&gt;乱码解码&lt;/div&gt;&lt;p&gt;移入标题可重播，标点和空格始终不动。&lt;/p&gt;&lt;/footer&gt;
+&lt;script&gt;
+const heading=document.getElementById(&quot;headline&quot;);
+const language=document.getElementById(&quot;language&quot;);
+const restart=document.getElementById(&quot;restart&quot;);
+let chinese=false;
+const span=(name,text=&quot;&quot;)=&gt;{
+  const element=document.createElement(&quot;span&quot;);
+  element.className=name;
+  element.textContent=text;
+  return element;
+};
+let redraw,restore,resizeWait;
+const pool=&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz&quot;;
+const han=&quot;潮星霞林风叶海梢月光庭树长山云果灯桥岸杉岚漫春冬秋夏&quot;;
+function show(){
+  clearInterval(redraw);clearTimeout(restore);
+  const text=chinese?&quot;放慢脚步，听海。&quot;:&quot;Slow down, listen.&quot;;
+  const tailStart=chinese?5:11;
+  heading.setAttribute(&quot;aria-label&quot;,text);
+  heading.replaceChildren();
+  const tail=document.createElement(&quot;em&quot;);
+  const cells=[];
+  Array.from(text).forEach((ch,i)=&gt;{
+    if(i===tailStart)heading.append(tail);
+    const box=i&lt;tailStart?heading:tail;
+    if(!/[a-zA-Z\u4e00-\u9fff]/u.test(ch)){box.append(ch);return}
+    const node=span(&quot;slot&quot;,ch);
+    box.append(node);
+    cells.push({node,ch,italic:box===tail});
+  });
+  const widths=cells.map(c=&gt;c.node.getBoundingClientRect().width);
+  const probes=[];
+  for(const italic of [false,true]){
+    const holder=document.createElement(italic?&quot;em&quot;:&quot;span&quot;);
+    holder.style.cssText=&quot;position:absolute;left:0;top:0;visibility:hidden;width:0;height:0;overflow:hidden;white-space:nowrap&quot;;
+    const chars=Array.from(chinese?han:pool);
+    const glyphs=chars.map(ch=&gt;span(&quot;slot&quot;,ch));
+    holder.append(...glyphs);
+    heading.append(holder);
+    probes.push(glyphs.map((g,i)=&gt;({letter:chars[i],width:g.getBoundingClientRect().width})));
+    holder.remove();
+  }
+  cells.forEach((cell,i)=&gt;{
+    const w=widths[i];
+    cell.node.style.width=w+&quot;px&quot;;
+    cell.node.classList.add(&quot;noise&quot;);
+    cell.options=probes[Number(cell.italic)].filter(g=&gt;g.letter!==cell.ch)
+      .sort((a,b)=&gt;Math.abs(a.width-w)-Math.abs(b.width-w))
+      .slice(0,chinese?han.length:4).map(g=&gt;g.letter);
+  });
+  let done=0;
+  const cycle=()=&gt;{
+    for(let i=done;i&lt;cells.length;i++){
+      const c=cells[i], options=c.options.filter(x=&gt;x!==c.node.textContent);
+      c.node.textContent=options[Math.floor(Math.random()*options.length)];
+    }
+  };
+  const resolveLetter=()=&gt;{
+    const c=cells[done++];
+    c.node.textContent=c.ch;
+    c.node.classList.remove(&quot;noise&quot;);
+    if(done&lt;cells.length)restore=setTimeout(resolveLetter,80);
+    else clearInterval(redraw);
+  };
+  cycle();
+  redraw=setInterval(cycle,60);
+  restore=setTimeout(resolveLetter,400);
+}
+heading.addEventListener(&quot;mouseenter&quot;,show);
+window.addEventListener(&quot;resize&quot;,()=&gt;{clearTimeout(resizeWait);resizeWait=setTimeout(show,120)});
+function present(){
+  heading.classList.toggle(&quot;zh&quot;,chinese);
+  heading.lang=chinese?&quot;zh-CN&quot;:&quot;en&quot;;
+  language.textContent=chinese?&quot;EN&quot;:&quot;中文&quot;;
+  show();
+}
+language.addEventListener(&quot;click&quot;,()=&gt;{chinese=!chinese;present()});
+restart.addEventListener(&quot;click&quot;,present);
+present();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></body></html>

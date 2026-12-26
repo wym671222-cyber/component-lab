@@ -1882,6 +1882,16 @@ https://aiross.wang/projects/component-lab
 
 - [拖动右侧面板调宽、过半收起与回拉展开](https://aiross.wang/apps/component-lab/references/drag-collapse-panel.md)
 
+- [让主标题逐字升起并恢复原色](https://aiross.wang/apps/component-lab/references/headline-letter-rise.md)
+
+- [用细线和逐词遮罩揭示标题](https://aiross.wang/apps/component-lab/references/headline-word-mask.md)
+
+- [固定主标题前半句，循环打字显示末词](https://aiross.wang/apps/component-lab/references/headline-last-word-typewriter.md)
+
+- [让随机字符从左到右逐个还原标题](https://aiross.wang/apps/component-lab/references/headline-glyph-decode.md)
+
+- [用星号分隔标语，制作匀速循环跑马灯](https://aiross.wang/apps/component-lab/references/headline-star-marquee.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
