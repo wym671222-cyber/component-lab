@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用五个常用入口和分类下拉菜单精简导航</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;精简导航 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--ink:#382221;--rose:#a3233c;--grey:#714f49;--paper:#fffafa;--border:#ecdcd5;color:var(--ink);background:#f8f1e9;font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,&#x27;PingFang SC&#x27;,sans-serif}
+body,p,h1,h2,h3,figure,dl,dd{margin:0}
+body{display:grid;grid-template-columns:minmax(0,1fr);place-items:safe center;min-height:100vh;padding:32px}
+main{width:min(100%,900px);min-width:0}
+header,.row,.flex,.mark,.controls{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{margin-bottom:16px}
+.mark{gap:8px;font:bold 24px/1 Georgia,&#x27;Songti SC&#x27;,serif;letter-spacing:.08em}
+.mark em{font-weight:400;letter-spacing:-.035em;font-size:22px}
+.controls{font-size:12px;color:var(--grey)}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:inherit;cursor:pointer;min-height:44px;line-height:1.35;touch-action:manipulation}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #036898;outline-offset:2px}
+button:active{filter:brightness(.91)}
+#reset{font-size:13px;padding:0 12px;min-height:40px;border:1px solid #ccafa4;border-radius:25px}
+#reset:hover{background:white}
+.panel{background:#fffefb;border:1px solid #e4d1c6;border-radius:20px;box-shadow:0 12px 36px #5939240c}
+.pad{padding:40px}
+h1{font:800 clamp(27px,4vw,40px)/1.2 Georgia,&#x27;Songti SC&#x27;,serif;letter-spacing:.018em;margin:8px 0 12px}
+h2{font-size:20px;line-height:1.4}
+p{color:var(--grey);font-size:15px;line-height:1.7}
+.kicker{font-weight:700;font-size:12px;letter-spacing:.12em;color:var(--rose)}
+.btn{padding:0 20px;border-radius:11px;min-height:48px;background:var(--rose);color:#fff}
+.btn:hover{background:#871f33}
+.ghost{background:white;border:1px solid #dabeb5;color:var(--ink)}.ghost:hover{background:#fceee7}
+.draw{display:block;width:100%;height:100%}
+[hidden]{display:none!important}
+@media(max-width:780px){body{padding:20px}.pad{padding:24px}}
+@media(max-width:560px){body{padding:12px}.pad{padding:16px}header{margin-bottom:12px}.controls{gap:8px;font-size:11px}.mark{font-size:20px;gap:4px}.mark svg{width:30px}.mark em{font-size:18px}#reset{padding:0 12px;font-size:12px}.panel{border-radius:16px}p{font-size:14px}}
+@media(max-width:390px){.mark em{display:none}header{gap:8px}}
+
+main{max-width:810px}.panel{position:relative}
+.topnav{display:flex;gap:8px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--border)}
+.topnav button{padding:0 16px;border-radius:8px}
+.topnav button:hover,.secondary:hover{background:#f9eae4}
+.topnav [aria-current=page],#more[aria-expanded=true]{background:#fbe6e3;color:var(--rose)}
+#more{margin-left:auto}
+#more[aria-expanded=true] svg{transform:rotate(180deg)}
+#dropdown{position:absolute;z-index:1;top:64px;right:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;width:min(320px,calc(100% - 32px));background:white;border:1px solid var(--border);box-shadow:0 14px 45px #3912191a;border-radius:16px;padding:19px}
+.group h2{font-size:13px;letter-spacing:.05em;color:var(--rose);margin:4px 8px 8px}
+.secondary{display:flex;width:100%;justify-content:flex-start;padding:0 8px;border-radius:7px}
+.feature{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:20px}
+figure{border-radius:50%;overflow:hidden;aspect-ratio:1;background:#f9d8cf}
+h1{font-size:clamp(33px,5vw,50px)}
+.note{font-size:13px;padding:16px 24px;border-top:1px solid var(--border)}
+@media(max-width:640px){
+.topnav{padding:8px;gap:0;justify-content:space-between}
+.topnav button{padding:0 4px;min-width:40px;gap:4px;font-size:13px}
+#more{margin-left:0}#more svg{width:12px}
+#dropdown{top:56px;right:16px;gap:12px;padding:12px}
+.feature{grid-template-columns:1fr}
+figure{max-width:200px;margin:auto;width:72%}
+.note{padding:12px 16px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;header&gt;&lt;span class=&quot;mark&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;-28 -36 56 66&quot; width=&quot;36&quot; height=&quot;40&quot;&gt;&lt;g transform=&quot;translate(0 0) rotate(8) scale(1)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#be263b&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;莓间 &lt;em&gt;Miette&lt;/em&gt;&lt;/span&gt;&lt;div class=&quot;controls&quot;&gt;&lt;span&gt;本站独立演示&lt;/span&gt;&lt;button id=&quot;reset&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 10a9 9 0 1 1 2 8M3 4v6h6&quot;/&gt;&lt;/svg&gt;复位&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;nav aria-label=&quot;常用栏目&quot; class=&quot;topnav&quot;&gt;&lt;button class=&quot;primary&quot; data-freq=&quot;98&quot;&gt;新品&lt;/button&gt;&lt;button class=&quot;primary&quot; data-freq=&quot;81&quot;&gt;蛋糕&lt;/button&gt;&lt;button class=&quot;primary&quot; data-freq=&quot;70&quot;&gt;面包&lt;/button&gt;&lt;button class=&quot;primary&quot; data-freq=&quot;54&quot;&gt;饼干&lt;/button&gt;&lt;button class=&quot;primary&quot; data-freq=&quot;43&quot;&gt;礼盒&lt;/button&gt;&lt;button id=&quot;more&quot; aria-controls=&quot;dropdown&quot; aria-expanded=&quot;false&quot;&gt;更多&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M6 9l6 6 6-6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/nav&gt;
+&lt;nav id=&quot;dropdown&quot; aria-label=&quot;更多栏目&quot; hidden&gt;&lt;div class=&quot;group&quot;&gt;&lt;h2&gt;选购帮助&lt;/h2&gt;&lt;button class=&quot;secondary&quot; data-freq=&quot;30&quot;&gt;口味指南&lt;/button&gt;&lt;button class=&quot;secondary&quot; data-freq=&quot;26&quot;&gt;尺寸说明&lt;/button&gt;&lt;button class=&quot;secondary&quot; data-freq=&quot;22&quot;&gt;过敏原&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;group&quot;&gt;&lt;h2&gt;到店服务&lt;/h2&gt;&lt;button class=&quot;secondary&quot; data-freq=&quot;16&quot;&gt;门店时间&lt;/button&gt;&lt;button class=&quot;secondary&quot; data-freq=&quot;12&quot;&gt;取货须知&lt;/button&gt;&lt;button class=&quot;secondary&quot; data-freq=&quot;8&quot;&gt;包装回收&lt;/button&gt;&lt;/div&gt;&lt;/nav&gt;
+&lt;section class=&quot;pad feature&quot; aria-live=&quot;polite&quot;&gt;&lt;div&gt;&lt;div class=&quot;kicker&quot;&gt;莓间　/　烘焙手记&lt;/div&gt;&lt;h1 id=&quot;current&quot;&gt;新品&lt;/h1&gt;&lt;p id=&quot;blurb&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;figure&gt;&lt;svg class=&quot;draw&quot; viewBox=&quot;0 0 360 326&quot; role=&quot;img&quot; aria-label=&quot;手绘浆果夹层蛋糕&quot;&gt;
+&lt;rect width=&quot;360&quot; height=&quot;326&quot; fill=&quot;#f9d8cf&quot;/&gt;
+&lt;circle cx=&quot;178&quot; cy=&quot;158&quot; r=&quot;131&quot; fill=&quot;#fff&quot; opacity=&quot;.23&quot;/&gt;&lt;path d=&quot;M36 117q0 11 -10 14q10 2 10 14q0 -12 10 -14q-10 -3 -10 -14&quot; fill=&quot;#fff9e8&quot;/&gt;&lt;path d=&quot;M281 61q0 11 -10 14q10 2 10 14q0 -12 10 -14q-10 -3 -10 -14&quot; fill=&quot;#fff9e8&quot;/&gt;&lt;path d=&quot;M308 120q0 11 -10 14q10 2 10 14q0 -12 10 -14q-10 -3 -10 -14&quot; fill=&quot;#fff9e8&quot;/&gt;&lt;path d=&quot;M70 49q0 11 -10 14q10 2 10 14q0 -12 10 -14q-10 -3 -10 -14&quot; fill=&quot;#fff9e8&quot;/&gt;
+&lt;ellipse cx=&quot;186&quot; cy=&quot;251&quot; rx=&quot;147&quot; ry=&quot;49&quot; fill=&quot;#964537&quot; opacity=&quot;.12&quot;/&gt;
+&lt;ellipse cx=&quot;180&quot; cy=&quot;241&quot; rx=&quot;148&quot; ry=&quot;47&quot; fill=&quot;#d8a589&quot;/&gt;
+&lt;ellipse cx=&quot;180&quot; cy=&quot;237&quot; rx=&quot;148&quot; ry=&quot;47&quot; fill=&quot;#fff9ef&quot;/&gt;
+&lt;ellipse cx=&quot;180&quot; cy=&quot;234&quot; rx=&quot;137&quot; ry=&quot;42&quot; fill=&quot;none&quot; stroke=&quot;#cf4352&quot; opacity=&quot;.4&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;path d=&quot;M74 148h212v77c0 55 -212 55 -212 0z&quot; fill=&quot;#f8dbb8&quot;/&gt;&lt;path d=&quot;M74 151c0 55 212 55 212 0v16c0 55 -212 55 -212 0z&quot; fill=&quot;#df9c69&quot;/&gt;&lt;path d=&quot;M74 170c0 55 212 55 212 0v12c0 55 -212 55 -212 0z&quot; fill=&quot;#cf4352&quot;/&gt;&lt;path d=&quot;M74 194c0 55 212 55 212 0v16c0 55 -212 55 -212 0z&quot; fill=&quot;#df9c69&quot;/&gt;&lt;path d=&quot;M74 216c0 55 212 55 212 0v10c0 55 -212 55 -212 0z&quot; fill=&quot;#cf4352&quot;/&gt;
+&lt;path d=&quot;M75 145v81q0 20 52 33v-78z&quot; fill=&quot;#8a4128&quot; opacity=&quot;.16&quot;/&gt;
+&lt;ellipse cx=&quot;180&quot; cy=&quot;147&quot; rx=&quot;106&quot; ry=&quot;40&quot; fill=&quot;#fff7df&quot;/&gt;
+&lt;ellipse cx=&quot;180&quot; cy=&quot;147&quot; rx=&quot;83&quot; ry=&quot;28&quot; fill=&quot;#f8dbb8&quot;/&gt;
+&lt;ellipse cx=&quot;274.0&quot; cy=&quot;149.0&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;266.8&quot; cy=&quot;163.5&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;246.5&quot; cy=&quot;175.9&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;216.0&quot; cy=&quot;184.1&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;180.0&quot; cy=&quot;187.0&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;144.0&quot; cy=&quot;184.1&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;113.5&quot; cy=&quot;175.9&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;93.2&quot; cy=&quot;163.5&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;86.0&quot; cy=&quot;149.0&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;g transform=&quot;translate(122 129) rotate(-23) scale(0.77)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(156 109) rotate(21) scale(1)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(210 112) rotate(-14) scale(0.98)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(238 133) rotate(9) scale(0.85)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(165 143) rotate(-8) scale(0.88)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(198 146) rotate(18) scale(0.72)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;
+&lt;/svg&gt;&lt;/figure&gt;&lt;/section&gt;&lt;p class=&quot;note&quot;&gt;入口按示例访问频次排列。更多栏目按选购和到店服务分组。&lt;/p&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const get=id=&gt;document.getElementById(id);
+const nodes=selector=&gt;Array.from(document.querySelectorAll(selector));
+
+const blurbs=[&#x27;本周的新味道是草莓与香草。酸甜的果肉夹在两层松软的海绵蛋糕之间。&#x27;,&#x27;草莓奶油、柑橘慕斯与抹茶红豆，三种口味都备有六寸和八寸。&#x27;,&#x27;今日出炉的两款面包是奶油卷和莓果软欧。&#x27;,&#x27;杏仁瓦片和黄油曲奇，适合配一杯清茶。&#x27;,&#x27;小盒装有四块点心，大盒另配一套插画卡片。&#x27;,&#x27;喜欢果酸可以选草莓，想要淡淡的苦味可以选抹茶。&#x27;,&#x27;六寸适合四到六人，八寸适合六到八人。&#x27;,&#x27;这款示例蛋糕含有乳制品、小麦和鸡蛋。&#x27;,&#x27;示例门店每周三至周日上午十点到傍晚六点开放。&#x27;,&#x27;取货时确认口味、数量和包装，再接过蛋糕盒。&#x27;,&#x27;取下缎带后，洁净的纸盒可以压平回收。&#x27;];
+const more=get(&#x27;more&#x27;), drawer=get(&#x27;dropdown&#x27;), links=nodes(&#x27;.primary,.secondary&#x27;);
+function toggle(show){
+  drawer.hidden=!show;
+  more.setAttribute(&#x27;aria-expanded&#x27;,String(show));
+}
+function selectSection(index){
+  links.forEach((button,i)=&gt;{
+    if(index===i) button.setAttribute(&#x27;aria-current&#x27;,&#x27;page&#x27;);
+    else button.removeAttribute(&#x27;aria-current&#x27;);
+  });
+  get(&#x27;current&#x27;).textContent=links[index].textContent;
+  get(&#x27;blurb&#x27;).textContent=blurbs[index];
+  toggle(false);
+  if(index&gt;=5)more.focus();
+}
+links.forEach((b,i)=&gt;b.onclick=()=&gt;selectSection(i));
+more.onclick=()=&gt;toggle(drawer.hidden);
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;&amp;&amp;!drawer.hidden){toggle(false);more.focus()}});
+document.addEventListener(&#x27;click&#x27;,e=&gt;{if(!drawer.contains(e.target)&amp;&amp;!more.contains(e.target))toggle(false)});
+get(&#x27;reset&#x27;).onclick=()=&gt;selectSection(0);
+selectSection(0);
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

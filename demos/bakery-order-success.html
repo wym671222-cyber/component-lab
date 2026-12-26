@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>为下单成功页添加确认动效和后续操作</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;订单成功页 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--ink:#382221;--rose:#a3233c;--grey:#714f49;--paper:#fffafa;--border:#ecdcd5;color:var(--ink);background:#f8f1e9;font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,&#x27;PingFang SC&#x27;,sans-serif}
+body,p,h1,h2,h3,figure,dl,dd{margin:0}
+body{display:grid;grid-template-columns:minmax(0,1fr);place-items:safe center;min-height:100vh;padding:32px}
+main{width:min(100%,900px);min-width:0}
+header,.row,.flex,.mark,.controls{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{margin-bottom:16px}
+.mark{gap:8px;font:bold 24px/1 Georgia,&#x27;Songti SC&#x27;,serif;letter-spacing:.08em}
+.mark em{font-weight:400;letter-spacing:-.035em;font-size:22px}
+.controls{font-size:12px;color:var(--grey)}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:inherit;cursor:pointer;min-height:44px;line-height:1.35;touch-action:manipulation}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #036898;outline-offset:2px}
+button:active{filter:brightness(.91)}
+#reset{font-size:13px;padding:0 12px;min-height:40px;border:1px solid #ccafa4;border-radius:25px}
+#reset:hover{background:white}
+.panel{background:#fffefb;border:1px solid #e4d1c6;border-radius:20px;box-shadow:0 12px 36px #5939240c}
+.pad{padding:40px}
+h1{font:800 clamp(27px,4vw,40px)/1.2 Georgia,&#x27;Songti SC&#x27;,serif;letter-spacing:.018em;margin:8px 0 12px}
+h2{font-size:20px;line-height:1.4}
+p{color:var(--grey);font-size:15px;line-height:1.7}
+.kicker{font-weight:700;font-size:12px;letter-spacing:.12em;color:var(--rose)}
+.btn{padding:0 20px;border-radius:11px;min-height:48px;background:var(--rose);color:#fff}
+.btn:hover{background:#871f33}
+.ghost{background:white;border:1px solid #dabeb5;color:var(--ink)}.ghost:hover{background:#fceee7}
+.draw{display:block;width:100%;height:100%}
+[hidden]{display:none!important}
+@media(max-width:780px){body{padding:20px}.pad{padding:24px}}
+@media(max-width:560px){body{padding:12px}.pad{padding:16px}header{margin-bottom:12px}.controls{gap:8px;font-size:11px}.mark{font-size:20px;gap:4px}.mark svg{width:30px}.mark em{font-size:18px}#reset{padding:0 12px;font-size:12px}.panel{border-radius:16px}p{font-size:14px}}
+@media(max-width:390px){.mark em{display:none}header{gap:8px}}
+
+
+main{max-width:560px}
+.panel{text-align:center;padding:40px}
+#success{display:block;margin:0 auto 20px;width:100px;height:100px;animation:done .6s ease-out}
+@keyframes done{0%{transform:scale(.65);opacity:0}57%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+h1{font-size:32px;margin:0 0 8px}
+dl{padding:16px 20px;border-radius:12px;background:#fff3e8;margin:24px 0;display:grid;gap:12px}
+dl div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+dt{font-size:14px;color:var(--grey)}dd{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button[aria-expanded=true]{outline-offset:2px;outline:2px solid var(--rose)}
+.extra{padding-top:20px;margin-top:20px;border-top:1px dashed #d5bdb1;text-align:left}
+.extra h2{font-size:16px;margin-bottom:4px}
+@media(max-width:480px){.panel{padding:24px 16px}h1{font-size:28px}dl{padding:16px 12px}dl div{gap:8px}dd,dt{font-size:13px}.actions{gap:8px}.actions button{padding:0 8px}#success{width:88px;height:88px;margin-bottom:16px}}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;&lt;header&gt;&lt;span class=&quot;mark&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;-28 -36 56 66&quot; width=&quot;36&quot; height=&quot;40&quot;&gt;&lt;g transform=&quot;translate(0 0) rotate(8) scale(1)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#be263b&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;莓间 &lt;em&gt;Miette&lt;/em&gt;&lt;/span&gt;&lt;div class=&quot;controls&quot;&gt;&lt;span&gt;本站独立演示&lt;/span&gt;&lt;button id=&quot;reset&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 10a9 9 0 1 1 2 8M3 4v6h6&quot;/&gt;&lt;/svg&gt;复位&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;section class=&quot;panel&quot;&gt;
+&lt;svg role=&quot;img&quot; aria-label=&quot;下单成功&quot; id=&quot;success&quot; viewBox=&quot;0 0 100 100&quot;&gt;
+&lt;circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;50&quot; fill=&quot;#e2eeda&quot;/&gt;&lt;circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;39&quot; fill=&quot;#30654d&quot;/&gt;
+&lt;path d=&quot;M30 50l14 14 26-29&quot; stroke=&quot;white&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; fill=&quot;none&quot;/&gt;
+&lt;/svg&gt;
+&lt;h1&gt;下单成功&lt;/h1&gt;
+&lt;p&gt;演示订单已确认，点心即将出炉。&lt;/p&gt;
+&lt;dl&gt;&lt;div&gt;&lt;dt&gt;订单号&lt;/dt&gt;&lt;dd id=&quot;number&quot;&gt;MJ 0020 0417&lt;/dd&gt;&lt;/div&gt;
+&lt;div&gt;&lt;dt&gt;预计送达&lt;/dt&gt;&lt;dd id=&quot;arrival&quot;&gt;今天 15:00 – 15:30&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;order&quot; aria-controls=&quot;orderDetail&quot;&gt;查看订单&lt;/button&gt;&lt;button class=&quot;btn ghost&quot; id=&quot;shop&quot; aria-controls=&quot;shopDetail&quot;&gt;继续逛逛&lt;/button&gt;&lt;/div&gt;
+&lt;div role=&quot;status&quot;&gt;
+&lt;div id=&quot;orderDetail&quot; class=&quot;extra&quot; hidden&gt;&lt;h2&gt;草莓奶油蛋糕 · 1 份&lt;/h2&gt;&lt;p&gt;六寸，含一套餐具。示例金额为 ¥ 168。&lt;/p&gt;&lt;/div&gt;
+&lt;div id=&quot;shopDetail&quot; class=&quot;extra&quot; hidden&gt;&lt;h2&gt;今日甜点&lt;/h2&gt;&lt;p&gt;莓果分享盒、柠檬挞与杏仁饼干正在供应。&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const by=id=&gt;document.getElementById(id);
+
+function reveal(which){
+ [&#x27;order&#x27;,&#x27;shop&#x27;].forEach(key=&gt;{
+  by(key+&#x27;Detail&#x27;).hidden=key!==which;
+  by(key).setAttribute(&#x27;aria-expanded&#x27;,String(key===which));
+ });
+}
+[&#x27;order&#x27;,&#x27;shop&#x27;].forEach(key=&gt;by(key).onclick=()=&gt;reveal(by(key+&#x27;Detail&#x27;).hidden?key:&#x27;&#x27;));
+by(&#x27;reset&#x27;).onclick=()=&gt;{
+ reveal(&#x27;&#x27;);
+ const icon=by(&#x27;success&#x27;);
+ icon.style.animation=&#x27;none&#x27;;
+ icon.getBoundingClientRect();
+ icon.style.animation=&#x27;&#x27;;
+};
+reveal(&#x27;&#x27;);
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

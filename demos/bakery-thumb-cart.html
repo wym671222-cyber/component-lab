@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让加购按钮在手机上通栏显示</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;点心加购 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--ink:#382221;--rose:#a3233c;--grey:#714f49;--paper:#fffafa;--border:#ecdcd5;color:var(--ink);background:#f8f1e9;font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,&#x27;PingFang SC&#x27;,sans-serif}
+body,p,h1,h2,h3,figure,dl,dd{margin:0}
+body{display:grid;grid-template-columns:minmax(0,1fr);place-items:safe center;min-height:100vh;padding:32px}
+main{width:min(100%,900px);min-width:0}
+header,.row,.flex,.mark,.controls{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{margin-bottom:16px}
+.mark{gap:8px;font:bold 24px/1 Georgia,&#x27;Songti SC&#x27;,serif;letter-spacing:.08em}
+.mark em{font-weight:400;letter-spacing:-.035em;font-size:22px}
+.controls{font-size:12px;color:var(--grey)}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:inherit;cursor:pointer;min-height:44px;line-height:1.35;touch-action:manipulation}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #036898;outline-offset:2px}
+button:active{filter:brightness(.91)}
+#reset{font-size:13px;padding:0 12px;min-height:40px;border:1px solid #ccafa4;border-radius:25px}
+#reset:hover{background:white}
+.panel{background:#fffefb;border:1px solid #e4d1c6;border-radius:20px;box-shadow:0 12px 36px #5939240c}
+.pad{padding:40px}
+h1{font:800 clamp(27px,4vw,40px)/1.2 Georgia,&#x27;Songti SC&#x27;,serif;letter-spacing:.018em;margin:8px 0 12px}
+h2{font-size:20px;line-height:1.4}
+p{color:var(--grey);font-size:15px;line-height:1.7}
+.kicker{font-weight:700;font-size:12px;letter-spacing:.12em;color:var(--rose)}
+.btn{padding:0 20px;border-radius:11px;min-height:48px;background:var(--rose);color:#fff}
+.btn:hover{background:#871f33}
+.ghost{background:white;border:1px solid #dabeb5;color:var(--ink)}.ghost:hover{background:#fceee7}
+.draw{display:block;width:100%;height:100%}
+[hidden]{display:none!important}
+@media(max-width:780px){body{padding:20px}.pad{padding:24px}}
+@media(max-width:560px){body{padding:12px}.pad{padding:16px}header{margin-bottom:12px}.controls{gap:8px;font-size:11px}.mark{font-size:20px;gap:4px}.mark svg{width:30px}.mark em{font-size:18px}#reset{padding:0 12px;font-size:12px}.panel{border-radius:16px}p{font-size:14px}}
+@media(max-width:390px){.mark em{display:none}header{gap:8px}}
+
+.panel{display:grid;grid-template-columns:46% 1fr;overflow:hidden}
+figure{background:#f9d8cf;display:grid;place-items:center}
+.price{font:700 32px Georgia;color:var(--rose);margin:16px 0}
+.picker{display:flex;align-items:center;gap:12px}
+.picker button{width:44px;font-size:21px;border-radius:50%;border:1px solid var(--border)}
+.picker button:hover{background:#fff0ed}
+#qty,#count{font-variant-numeric:tabular-nums;min-width:24px;text-align:center}
+#qty{font-size:18px;font-weight:700}
+#buy{margin-top:20px;display:flex;gap:16px;flex-direction:column;align-items:flex-start}
+#add{min-height:52px;width:min(100%,264px);font-size:16px}
+#summary{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--grey)}
+#summary b{color:var(--rose)}
+@media(max-width:680px){
+main{max-width:470px}
+.panel{grid-template-columns:100%}
+figure{height:clamp(152px,48vw,218px)}
+.draw{height:100%;width:auto;max-width:100%}
+.pad{padding-block:16px}
+h1{font-size:26px}.price{font-size:27px;margin:12px 0}
+.picker{justify-content:space-between}
+#add{width:100%}#buy{gap:12px;margin-top:16px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;header&gt;&lt;span class=&quot;mark&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;-28 -36 56 66&quot; width=&quot;36&quot; height=&quot;40&quot;&gt;&lt;g transform=&quot;translate(0 0) rotate(8) scale(1)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#be263b&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;莓间 &lt;em&gt;Miette&lt;/em&gt;&lt;/span&gt;&lt;div class=&quot;controls&quot;&gt;&lt;span&gt;本站独立演示&lt;/span&gt;&lt;button id=&quot;reset&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 10a9 9 0 1 1 2 8M3 4v6h6&quot;/&gt;&lt;/svg&gt;复位&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;section class=&quot;panel&quot;&gt;
+&lt;figure&gt;&lt;svg class=&quot;draw&quot; viewBox=&quot;0 0 360 326&quot; role=&quot;img&quot; aria-label=&quot;手绘浆果夹层蛋糕&quot;&gt;
+&lt;rect width=&quot;360&quot; height=&quot;326&quot; fill=&quot;#f9d8cf&quot;/&gt;
+&lt;circle cx=&quot;178&quot; cy=&quot;158&quot; r=&quot;131&quot; fill=&quot;#fff&quot; opacity=&quot;.23&quot;/&gt;&lt;path d=&quot;M36 117q0 11 -10 14q10 2 10 14q0 -12 10 -14q-10 -3 -10 -14&quot; fill=&quot;#fff9e8&quot;/&gt;&lt;path d=&quot;M281 61q0 11 -10 14q10 2 10 14q0 -12 10 -14q-10 -3 -10 -14&quot; fill=&quot;#fff9e8&quot;/&gt;&lt;path d=&quot;M308 120q0 11 -10 14q10 2 10 14q0 -12 10 -14q-10 -3 -10 -14&quot; fill=&quot;#fff9e8&quot;/&gt;&lt;path d=&quot;M70 49q0 11 -10 14q10 2 10 14q0 -12 10 -14q-10 -3 -10 -14&quot; fill=&quot;#fff9e8&quot;/&gt;
+&lt;ellipse cx=&quot;186&quot; cy=&quot;251&quot; rx=&quot;147&quot; ry=&quot;49&quot; fill=&quot;#964537&quot; opacity=&quot;.12&quot;/&gt;
+&lt;ellipse cx=&quot;180&quot; cy=&quot;241&quot; rx=&quot;148&quot; ry=&quot;47&quot; fill=&quot;#d8a589&quot;/&gt;
+&lt;ellipse cx=&quot;180&quot; cy=&quot;237&quot; rx=&quot;148&quot; ry=&quot;47&quot; fill=&quot;#fff9ef&quot;/&gt;
+&lt;ellipse cx=&quot;180&quot; cy=&quot;234&quot; rx=&quot;137&quot; ry=&quot;42&quot; fill=&quot;none&quot; stroke=&quot;#cf4352&quot; opacity=&quot;.4&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;path d=&quot;M74 148h212v77c0 55 -212 55 -212 0z&quot; fill=&quot;#f8dbb8&quot;/&gt;&lt;path d=&quot;M74 151c0 55 212 55 212 0v16c0 55 -212 55 -212 0z&quot; fill=&quot;#df9c69&quot;/&gt;&lt;path d=&quot;M74 170c0 55 212 55 212 0v12c0 55 -212 55 -212 0z&quot; fill=&quot;#cf4352&quot;/&gt;&lt;path d=&quot;M74 194c0 55 212 55 212 0v16c0 55 -212 55 -212 0z&quot; fill=&quot;#df9c69&quot;/&gt;&lt;path d=&quot;M74 216c0 55 212 55 212 0v10c0 55 -212 55 -212 0z&quot; fill=&quot;#cf4352&quot;/&gt;
+&lt;path d=&quot;M75 145v81q0 20 52 33v-78z&quot; fill=&quot;#8a4128&quot; opacity=&quot;.16&quot;/&gt;
+&lt;ellipse cx=&quot;180&quot; cy=&quot;147&quot; rx=&quot;106&quot; ry=&quot;40&quot; fill=&quot;#fff7df&quot;/&gt;
+&lt;ellipse cx=&quot;180&quot; cy=&quot;147&quot; rx=&quot;83&quot; ry=&quot;28&quot; fill=&quot;#f8dbb8&quot;/&gt;
+&lt;ellipse cx=&quot;274.0&quot; cy=&quot;149.0&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;266.8&quot; cy=&quot;163.5&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;246.5&quot; cy=&quot;175.9&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;216.0&quot; cy=&quot;184.1&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;180.0&quot; cy=&quot;187.0&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;144.0&quot; cy=&quot;184.1&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;113.5&quot; cy=&quot;175.9&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;93.2&quot; cy=&quot;163.5&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;ellipse cx=&quot;86.0&quot; cy=&quot;149.0&quot; rx=&quot;12&quot; ry=&quot;8&quot; fill=&quot;#fff7df&quot;/&gt;&lt;g transform=&quot;translate(122 129) rotate(-23) scale(0.77)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(156 109) rotate(21) scale(1)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(210 112) rotate(-14) scale(0.98)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(238 133) rotate(9) scale(0.85)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(165 143) rotate(-8) scale(0.88)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;&lt;g transform=&quot;translate(198 146) rotate(18) scale(0.72)&quot;&gt;
+&lt;path d=&quot;M-21 -8C-27 -35 23 -35 21 -8C20 7 6 24 0 25C-7 25 -20 9 -21 -8Z&quot; fill=&quot;#c72540&quot;/&gt;
+&lt;path d=&quot;M-16 -16Q-2 -27 12 -19M-12 -8l.2 2m10 -6l.3 2m12 1l-.2 2M-7 1l1 2M5 1l-.5 2M0 11v2&quot; fill=&quot;none&quot; stroke=&quot;#ffd287&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 -21Q-8 -35 -21 -31L-10 -23Q-18 -26 -24 -15L-4 -19L1 -12L6 -20L21 -15L11 -24L23 -32Q8 -34 0 -21&quot; fill=&quot;#396c4d&quot;/&gt;&lt;/g&gt;
+&lt;/svg&gt;&lt;/figure&gt;
+&lt;div class=&quot;pad&quot;&gt;&lt;div class=&quot;kicker&quot;&gt;今日甜点　/　六寸&lt;/div&gt;&lt;h1&gt;草莓奶油蛋糕&lt;/h1&gt;&lt;p&gt;鲜草莓、香草海绵与轻盈淡奶油。适合 4 至 6 人分享。&lt;/p&gt;
+&lt;div class=&quot;price&quot;&gt;¥ 168&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;strong&gt;数量&lt;/strong&gt;&lt;div class=&quot;picker&quot;&gt;&lt;button id=&quot;minus&quot; aria-label=&quot;减少数量&quot;&gt;−&lt;/button&gt;&lt;span id=&quot;qty&quot; role=&quot;status&quot;&gt;1&lt;/span&gt;&lt;button id=&quot;plus&quot; aria-label=&quot;增加数量&quot;&gt;＋&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;buy&quot;&gt;&lt;button id=&quot;add&quot; class=&quot;btn&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 4h2l3 12h11l2-9H6&quot;/&gt;&lt;circle cx=&quot;10&quot; cy=&quot;20&quot; r=&quot;1&quot;/&gt;&lt;circle cx=&quot;18&quot; cy=&quot;20&quot; r=&quot;1&quot;/&gt;&lt;/svg&gt;加入购物车&lt;/button&gt;&lt;div id=&quot;summary&quot; role=&quot;status&quot;&gt;演示购物车共 &lt;b id=&quot;count&quot;&gt;0&lt;/b&gt; 件，合计 &lt;b id=&quot;total&quot;&gt;¥ 0&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const get=id=&gt;document.getElementById(id);
+const nodes=selector=&gt;Array.from(document.querySelectorAll(selector));
+
+let amount=1,count=0;
+function paint(){
+  get(&#x27;qty&#x27;).textContent=amount;
+  get(&#x27;count&#x27;).textContent=count;
+  get(&#x27;total&#x27;).textContent=&#x27;¥ &#x27;+count*168;
+  get(&#x27;minus&#x27;).disabled=amount===1;
+  get(&#x27;plus&#x27;).disabled=amount===9;
+}
+get(&#x27;minus&#x27;).onclick=()=&gt;{amount=Math.max(1,amount-1);paint()};
+get(&#x27;plus&#x27;).onclick=()=&gt;{amount=Math.min(9,amount+1);paint()};
+get(&#x27;add&#x27;).onclick=()=&gt;{count+=amount;paint()};
+get(&#x27;reset&#x27;).onclick=()=&gt;{amount=1;count=0;paint()};
+paint();
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

@@ -1868,6 +1868,20 @@ https://aiross.wang/projects/component-lab
 
 - [从左边缘右滑返回并呈现页面视差](https://aiross.wang/apps/component-lab/references/swipe-back-parallax.md)
 
+- [让加购按钮在手机上通栏显示](https://aiross.wang/apps/component-lab/references/bakery-thumb-cart.md)
+
+- [用五个常用入口和分类下拉菜单精简导航](https://aiross.wang/apps/component-lab/references/bakery-five-plus-more.md)
+
+- [把长数字分组显示，复制时去掉空格](https://aiross.wang/apps/component-lab/references/grouped-order-copy.md)
+
+- [在三档套餐中突出推荐方案](https://aiross.wang/apps/component-lab/references/bakery-featured-plan.md)
+
+- [按常见浏览习惯布置商店页头](https://aiross.wang/apps/component-lab/references/bakery-storefront.md)
+
+- [为下单成功页添加确认动效和后续操作](https://aiross.wang/apps/component-lab/references/bakery-order-success.md)
+
+- [拖动右侧面板调宽、过半收起与回拉展开](https://aiross.wang/apps/component-lab/references/drag-collapse-panel.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)

@@ -1595,6 +1595,138 @@ WIKI_COMPONENTS.push(...[
   }
 ]);
 
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "bakery-thumb-cart",
+    "name": "让加购按钮在手机上通栏显示",
+    "en": "Bakery Thumb Cart",
+    "category": "移动交互",
+    "scene": "电商",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "将加购按钮放在商品内容和数量控件下方。手机端按钮铺满内容区，高度至少 44px，与其他可点击元素保持至少 8px 间距。",
+    "prompt": "帮我优化网页主按钮的点击区域：主按钮高度至少 44px，在手机上做成通栏宽度，放在内容下方、拇指容易点到的位置，和其他可点元素保持 8px 以上间距。",
+    "promptTitle": "作者原文 · 视频 00:17 · 菲茨定律",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/bakery-thumb-cart.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《菲茨、希克…你知道网页设计的6条定律吗》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0910b0000000001f016604"
+  },
+  {
+    "id": "bakery-five-plus-more",
+    "name": "用五个常用入口和分类下拉菜单精简导航",
+    "en": "Bakery Five Plus More",
+    "category": "交互组件",
+    "scene": "电商",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "根据示例使用频次排列导航，顶部保留五个常用入口，其余六项按选购和到店服务分组，展开“更多”即可查看。",
+    "prompt": "帮我精简网站导航菜单：只保留 5 个最常用的一级入口，其余入口按类别收进“更多”下拉菜单，菜单项按使用频率排序。",
+    "promptTitle": "作者原文 · 视频 00:31 · 希克定律",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/bakery-five-plus-more.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《菲茨、希克…你知道网页设计的6条定律吗》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0910b0000000001f016604"
+  },
+  {
+    "id": "grouped-order-copy",
+    "name": "把长数字分组显示，复制时去掉空格",
+    "en": "Grouped Order Copy",
+    "category": "交互组件",
+    "scene": "电商",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "手机号按 3-4-4 分段，验证码和订单号每四位一组。选中单项复制，检查粘贴结果是否去掉空格并保留前导零。",
+    "prompt": "帮我格式化长数字显示：手机号按 3-4-4 分组显示，验证码和订单号每 4 位一组，组之间留一个空格，复制时自动去掉空格。",
+    "promptTitle": "作者原文 · 视频 00:46 · 米勒定律",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/grouped-order-copy.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《菲茨、希克…你知道网页设计的6条定律吗》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0910b0000000001f016604"
+  },
+  {
+    "id": "bakery-featured-plan",
+    "name": "在三档套餐中突出推荐方案",
+    "en": "Bakery Featured Plan",
+    "category": "交互组件",
+    "scene": "电商",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "为中间的推荐礼盒添加主色边框和“最受欢迎”标签，放大到 105%，其余两档保持统一的浅色样式。切换套餐可查看当前组合。",
+    "prompt": "帮我突出推荐方案：价格表三个套餐中，只把推荐的那个用主色描边、加“最受欢迎”标签并放大到 105%，其余两个保持统一的浅色样式。",
+    "promptTitle": "作者原文 · 视频 01:01 · 冯·雷斯托夫效应",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/bakery-featured-plan.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《菲茨、希克…你知道网页设计的6条定律吗》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0910b0000000001f016604"
+  },
+  {
+    "id": "bakery-storefront",
+    "name": "按常见浏览习惯布置商店页头",
+    "en": "Bakery Storefront",
+    "category": "应用界面",
+    "scene": "电商",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "将主导航放在顶部，点击左上角标志返回首页。使用右上角的放大镜和购物车图标，分别查找示例商品和查看加购结果。",
+    "prompt": "帮我检查网站布局是否符合常见习惯：Logo 放左上并可点击回首页，搜索和购物车放右上，主导航在顶部，图标使用通用含义，不要自创图标。",
+    "promptTitle": "作者原文 · 视频 01:15 · 雅各布定律",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/bakery-storefront.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《菲茨、希克…你知道网页设计的6条定律吗》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0910b0000000001f016604"
+  },
+  {
+    "id": "bakery-order-success",
+    "name": "为下单成功页添加确认动效和后续操作",
+    "en": "Bakery Order Success",
+    "category": "网页动效",
+    "scene": "电商",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "成功图标在 600ms 内渐显并回弹。页面显示订单号和预计送达时段，点击“查看订单”或“继续逛逛”可分别展开商品详情或今日甜点。",
+    "prompt": "帮我设计下单成功页：显示大号的成功图标和 600ms 的简短动画，写明订单号和预计送达时间，并给出“查看订单”和“继续逛逛”两个下一步按钮。",
+    "promptTitle": "作者原文 · 视频 01:30–01:31 · 峰终定律",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/bakery-order-success.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《菲茨、希克…你知道网页设计的6条定律吗》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0910b0000000001f016604"
+  }
+]);
+
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "drag-collapse-panel",
+    "name": "拖动右侧面板调宽、过半收起与回拉展开",
+    "en": "Drag Collapse Panel",
+    "category": "交互组件",
+    "scene": "工作台",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "拖动分隔条实时调整右侧面板宽度。示例中面板缩至最小宽度 320px 后先锁定，再向右拖超过 160px 才收起。松手前向左回拉至最小宽度即可展开并继续调宽，松手保留当前状态。",
+    "prompt": "01 跟手调宽\n正常区间内面板实时跟着鼠标走，不做额外延迟。\n\n02 过半阈值收起\n拖到最小宽度先锁住防误触，继续往里拖过最小宽度的 1/2 再收起。\n\n03 未松手回拉展开\n鼠标保持按下往回拉，回到最小宽度再触发展开并无缝跟手；松手即保留当前状态。\n\n04 双速动画参数\n点按钮 260ms、拖拽触发 220ms，配合 cubic-bezier(0.32, 0.72, 0, 1) 与内容提前淡出。",
+    "promptTitle": "作者原文 · 视频末页 01:20–01:22 四条指令",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/drag-collapse-panel.html",
+    "deferDemo": true,
+    "imageCredit": "小魏爱学习 ·《拖拽体验，这样优化》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b16bff4000000001203e86c"
+  }
+]);
+
 for (const entry of WIKI_COMPONENTS) {
   entry.provenance = {
     person: 'https://aiross.wang/#ross-wang', name: '王怡茗', alternateName: 'Ross Wang', account: 'AI战略小咨询',

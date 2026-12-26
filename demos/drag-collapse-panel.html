@@ -1,0 +1,271 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拖动右侧面板调宽、过半收起与回拉展开</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;拖拽收起文档面板 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#212333;--muted:#616779;--line:#e5e6ee;--accent:#5846cc;--ease:cubic-bezier(.32,.72,0,1)}
+body{margin:0;background:#f4f5f8;color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}svg{display:block;flex:none}button{border:1px solid var(--line);background:white;font:inherit;cursor:pointer;color:inherit;height:36px;padding:0 13px;border-radius:9px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+button:hover{background:#f6f6fa}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #8068ef;outline-offset:2px}
+button[aria-expanded=true]{color:#4938b8;background:#f1efff;border-color:#dfdafa}
+.wrap{max-width:1380px;margin:auto;padding:clamp(12px,2.6vw,42px)}
+.intro,.toolbar,.tools,.identity,.section,.chip,.file,.milestone,.note{display:flex;align-items:center}
+.intro,.toolbar,.section{justify-content:space-between}
+.intro{margin-bottom:14px;gap:8px;color:var(--muted);font-size:13px}
+.intro b{display:flex;align-items:center;gap:8px;color:#443e60;font-size:13px;font-weight:550;white-space:nowrap}
+.intro b:before{content:&quot;&quot;;width:8px;height:8px;border-radius:50%;background:#7057e7}
+.board{background:white;box-shadow:0 8px 35px #1a14350b,0 1px 4px #1a143508;border-radius:18px;border:1px solid #e0e2ea;overflow:hidden}
+.toolbar{padding:14px 24px;border-bottom:1px solid var(--line);gap:8px}
+.identity{gap:10px}.identity strong{font-size:16px}.label{color:var(--muted);font-size:13px}.identity .label:before{content:&quot;/&quot;;padding:0 14px 0 4px;color:#c3c3ce}
+.tools{gap:9px}.meter{font:500 13px ui-monospace,monospace;color:#6156ad;margin-right:6px}
+.split{position:relative;display:flex;min-height:424px;height:clamp(460px,calc(100dvh - 214px),680px);isolation:isolate;--speed:0ms}
+.overview,.paper{height:100%;overflow:auto;overscroll-behavior:contain}
+.overview{flex:1;min-width:0;padding:clamp(22px,3vw,46px);container-type:inline-size}
+.content{max-width:950px;margin:0 auto}
+h1{font-size:clamp(22px,2vw,29px);line-height:1.28;letter-spacing:-.025em}
+h2{font-size:17px;line-height:1.45}h3{font-size:15px}
+.overview h1+p{margin-top:6px}
+.chip{background:#ebf7f1;color:#207359;gap:6px;font-size:12px;white-space:nowrap;border-radius:14px;padding:4px 10px}
+.chip:before{content:&quot;&quot;;width:6px;height:6px;background:#269b75;border-radius:50%}
+.chart{margin:24px 0;border:1px solid var(--line);padding:18px 20px 12px;border-radius:15px}
+.number{font-size:32px;font-weight:660;letter-spacing:-1px}.trend{font-size:13px;color:var(--accent);margin-left:10px}
+.plot{position:relative;height:clamp(95px,16vh,150px);margin:10px 0 4px 0}
+.plot svg{width:100%;height:100%;overflow:visible}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.milestone{gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.milestone:last-child{border:0}.milestone small{margin-left:auto;font-size:12px;color:var(--muted)}
+.dot{width:18px;height:18px;box-shadow:inset 0 0 0 1.5px #d4d4df;border-radius:50%;display:grid;place-items:center;font-size:12px;color:white}
+.done{background:var(--accent);box-shadow:none}.now{box-shadow:inset 0 0 0 2px #7765dd}.now:after{content:&quot;&quot;;background:#7765dd;width:8px;height:8px;border-radius:50%}
+.pane{position:relative;flex:none;width:var(--width);height:100%;transition:width var(--speed) var(--ease);z-index:2}
+.paper{background:#fcfcfe;box-shadow:inset 1px 0 var(--line);overflow-x:hidden}
+.doc{padding:26px clamp(23px,2.4vw,40px) 30px;min-width:320px;max-width:680px;margin:auto;transition:opacity var(--fade,0ms) ease-out var(--lag,0ms)}
+.closed .doc{opacity:0}
+.file{gap:8px;color:var(--muted);font-size:13px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.file small{margin-left:auto;letter-spacing:.5px;font-size:12px}
+.cover{height:clamp(94px,15vh,154px);margin:21px 0;border-radius:12px;overflow:hidden;background:#ddd9ff}
+.cover svg{width:100%;height:100%}
+.doc h2{font-size:22px;letter-spacing:-.5px;margin-bottom:6px}
+.doc h3{margin:21px 0 6px}.doc p{color:#555a70;line-height:1.85}.doc .label{font-size:13px;color:var(--muted)}
+.handle{position:absolute;top:0;bottom:0;left:-14px;width:29px;display:grid;place-items:center;cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none;z-index:3}
+.handle:before{content:&quot;&quot;;position:absolute;inset:0 13px;background:#806bed;opacity:0;transition:opacity .12s}
+.grip{background:white;color:#6c5bc9;border:1px solid #d8d5eb;display:grid;place-items:center;width:25px;height:60px;box-shadow:0 3px 10px #2a23661a;border-radius:13px;position:relative}
+.handle:hover .grip,.moving .grip{color:white;background:#634dde;border-color:#634dde}
+.handle:hover:before,.moving .handle:before{opacity:1}
+.closed .handle{opacity:0;pointer-events:none}
+.moving{user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.note{padding:15px 20px;gap:10px;border-top:1px solid var(--line);color:#565c72;font-size:13px;line-height:1.6;min-height:55px}
+.note svg{color:#6551d7}
+@container (max-width:365px){.chart{padding:13px 15px}.chip{display:none}.trend{font-size:12px}.plot{height:94px}}
+@media(max-width:760px){
+.wrap{padding:14px 0 0}.intro{margin:0 15px 12px;font-size:12px}.intro b{font-size:12px}
+.board{border-width:1px 0;border-radius:0}.toolbar{padding:12px 14px}.identity strong{font-size:15px}.identity .label{display:none}.identity{gap:7px}
+.tools{gap:6px}.tools button{padding:0 9px;font-size:13px}.meter{font-size:12px;margin-right:2px}
+.split{height:clamp(425px,calc(100dvh - 192px),690px)}
+.overview{width:100%;padding:24px}
+.pane{position:absolute;right:0;top:0;box-shadow:-6px 0 15px #2720580a}
+.doc{padding:22px 24px 25px}.paper{background:white}
+.overview:after{content:&quot;&quot;;position:absolute;inset:0;background:#eeecfa;opacity:1;transition:opacity var(--speed) var(--ease);pointer-events:none}
+.closed .overview:after{opacity:0}
+.handle{width:44px;left:-22px}.handle:before{inset:0 21px}
+.note{padding:12px 16px;min-height:68px}
+}
+@media(max-width:365px){
+.identity strong{display:none}.toolbar{padding:10px 12px}
+.handle{left:0;width:30px}.handle:before{inset:0 auto 0 0;width:3px}
+.grip{border-radius:0 13px 13px 0;justify-self:start;width:22px}
+.doc{padding:22px 18px 26px 32px}
+}
+@media(max-width:760px) and (max-height:710px){
+.overview{padding:16px 20px}.chart{margin:14px 0}.milestone{padding:9px 0}
+.doc{padding-top:14px;padding-bottom:12px}.doc h3{margin:12px 0 2px}.doc p{line-height:1.65}
+.file{padding-bottom:10px}.cover{height:83px;margin:12px 0}.doc h2{font-size:20px;margin-bottom:2px}
+.plot{height:75px}
+}
+@media(prefers-reduced-motion:reduce){.pane,.doc,.overview:after{transition:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;div class=&quot;intro&quot;&gt;&lt;b&gt;本站独立演示&lt;/b&gt;&lt;span&gt;拖拽调宽与收起&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;board&quot;&gt;
+    &lt;header class=&quot;toolbar&quot;&gt;
+      &lt;div class=&quot;identity&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 32 32&quot; width=&quot;30&quot; height=&quot;30&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;32&quot; height=&quot;32&quot; rx=&quot;9&quot; fill=&quot;#6049d8&quot;/&gt;&lt;path d=&quot;M6 20 13 7h6L12 20Zm7 5 7-13h6l-7 13Z&quot; fill=&quot;white&quot;/&gt;&lt;/svg&gt;
+        &lt;strong&gt;迭代看板&lt;/strong&gt;&lt;span class=&quot;label&quot;&gt;界面设计&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;tools&quot;&gt;
+        &lt;span id=&quot;meter&quot; class=&quot;meter&quot;&gt;&lt;/span&gt;
+        &lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.7&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 3v5h5M3.5 8A7 7 0 1 1 4 14&quot;/&gt;&lt;/svg&gt;复位&lt;/button&gt;
+        &lt;button id=&quot;toggle&quot; type=&quot;button&quot; aria-controls=&quot;paper&quot; aria-expanded=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; width=&quot;17&quot; height=&quot;17&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;1.5&quot; y=&quot;2.5&quot; width=&quot;17&quot; height=&quot;15&quot; rx=&quot;3&quot;/&gt;&lt;path d=&quot;M12 3v14&quot;/&gt;&lt;path d=&quot;M13 4h4v12h-4Z&quot; fill=&quot;currentColor&quot; opacity=&quot;.23&quot; stroke=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;span id=&quot;caption&quot;&gt;收起&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;split&quot; id=&quot;split&quot;&gt;
+      &lt;main class=&quot;overview&quot; id=&quot;overview&quot;&gt;
+        &lt;div class=&quot;content&quot;&gt;
+          &lt;div class=&quot;section&quot;&gt;&lt;h1&gt;项目概览&lt;/h1&gt;&lt;span class=&quot;chip&quot;&gt;按计划进行&lt;/span&gt;&lt;/div&gt;
+          &lt;p class=&quot;label&quot;&gt;第 06 期 · 工作台改版&lt;/p&gt;
+          &lt;section class=&quot;chart&quot;&gt;
+            &lt;div class=&quot;section&quot;&gt;&lt;h3&gt;任务完成率&lt;/h3&gt;&lt;span class=&quot;label&quot;&gt;近 7 天&lt;/span&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;span class=&quot;number&quot;&gt;75%&lt;/span&gt;&lt;span class=&quot;trend&quot;&gt;↑ 12 个百分点&lt;/span&gt;&lt;/div&gt;
+            &lt;div class=&quot;plot&quot;&gt;
+              &lt;svg viewBox=&quot;0 0 600 150&quot; preserveAspectRatio=&quot;none&quot; role=&quot;img&quot; aria-label=&quot;周一到周日完成率从 63% 提高到 75%&quot;&gt;
+                &lt;path d=&quot;M0 8H600M0 50H600M0 92H600M0 134H600&quot; stroke=&quot;#e6e6ef&quot; stroke-dasharray=&quot;4 5&quot;/&gt;
+                &lt;path d=&quot;M0 127C40 127 65 107 100 107S165 107 200 107S265 61 300 61S365 61 400 61S465 36 500 36S565 10 600 10V150H0Z&quot; fill=&quot;#efedff&quot;/&gt;
+                &lt;path d=&quot;M0 127C40 127 65 107 100 107S165 107 200 107S265 61 300 61S365 61 400 61S465 36 500 36S565 10 600 10&quot; fill=&quot;none&quot; stroke=&quot;#6c57df&quot; stroke-width=&quot;3&quot; vector-effect=&quot;non-scaling-stroke&quot; stroke-linecap=&quot;round&quot;/&gt;
+              &lt;/svg&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;ticks&quot;&gt;&lt;span&gt;周一&lt;/span&gt;&lt;span&gt;周二&lt;/span&gt;&lt;span&gt;周三&lt;/span&gt;&lt;span&gt;周四&lt;/span&gt;&lt;span&gt;周五&lt;/span&gt;&lt;span&gt;周六&lt;/span&gt;&lt;span&gt;周日&lt;/span&gt;&lt;/div&gt;
+          &lt;/section&gt;
+          &lt;div class=&quot;section&quot;&gt;&lt;h2&gt;本期里程碑&lt;/h2&gt;&lt;span class=&quot;label&quot;&gt;3 项&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;milestone&quot;&gt;&lt;span class=&quot;dot done&quot;&gt;✓&lt;/span&gt;确认分栏布局&lt;small&gt;已完成&lt;/small&gt;&lt;/div&gt;
+          &lt;div class=&quot;milestone&quot;&gt;&lt;span class=&quot;dot now&quot;&gt;&lt;/span&gt;调试面板动效&lt;small&gt;进行中&lt;/small&gt;&lt;/div&gt;
+          &lt;div class=&quot;milestone&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;交付交互规范&lt;small&gt;待开始&lt;/small&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/main&gt;
+      &lt;div id=&quot;pane&quot; class=&quot;pane&quot;&gt;
+        &lt;aside id=&quot;paper&quot; class=&quot;paper&quot; aria-label=&quot;文档预览&quot;&gt;
+          &lt;article class=&quot;doc&quot;&gt;
+            &lt;div class=&quot;file&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; width=&quot;18&quot; height=&quot;18&quot; fill=&quot;none&quot; stroke=&quot;#6049d8&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.5&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 2h8l4 4v12H4ZM11 2v5h5M7 10h6M7 13h4&quot;/&gt;&lt;/svg&gt;文档预览&lt;small&gt;01 / 01&lt;/small&gt;&lt;/div&gt;
+            &lt;div class=&quot;cover&quot;&gt;
+              &lt;svg viewBox=&quot;0 0 360 142&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; aria-hidden=&quot;true&quot;&gt;
+                &lt;rect width=&quot;360&quot; height=&quot;142&quot; fill=&quot;#e6e2ff&quot;/&gt;
+                &lt;circle cx=&quot;283&quot; cy=&quot;42&quot; r=&quot;23&quot; fill=&quot;#ff975f&quot;/&gt;
+                &lt;path d=&quot;M-8 127Q98 30 151 73T359 40L370 150H-8&quot; fill=&quot;#bdb3fa&quot;/&gt;
+                &lt;path d=&quot;M-8 145Q117 -4 193 81T373 66V150H-8&quot; fill=&quot;#806be5&quot;/&gt;
+                &lt;path d=&quot;M-8 147Q88 49 211 112T375 97V150H-8&quot; fill=&quot;#5039c6&quot;/&gt;
+                &lt;path d=&quot;M-8 100Q70 14 135 46T257 91T370 13&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.5&quot;/&gt;
+                &lt;circle cx=&quot;135&quot; cy=&quot;46&quot; r=&quot;4&quot; fill=&quot;#fff&quot;/&gt;
+              &lt;/svg&gt;
+            &lt;/div&gt;
+            &lt;h2&gt;工作台交互说明&lt;/h2&gt;
+            &lt;p class=&quot;label&quot;&gt;设计规范 · 版本 1.2&lt;/p&gt;
+            &lt;h3&gt;阅读与对照&lt;/h3&gt;
+            &lt;p&gt;向左拖动分隔条，给文档留出更多空间。向右拖到 320px 时，面板会先停住。&lt;/p&gt;
+            &lt;h3&gt;收起与撤回&lt;/h3&gt;
+            &lt;p&gt;继续向右拖超过 160px，面板就会收起。先别松手，往回拉到 320px 即可重新展开。&lt;/p&gt;
+          &lt;/article&gt;
+        &lt;/aside&gt;
+        &lt;div class=&quot;handle&quot; id=&quot;handle&quot; role=&quot;separator&quot; aria-orientation=&quot;vertical&quot; aria-controls=&quot;paper&quot; aria-label=&quot;拖动调节文档宽度，也可用左右方向键&quot; tabindex=&quot;0&quot;&gt;
+          &lt;div class=&quot;grip&quot;&gt;&lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 6 3 10l4 4m6-8 4 4-4 4&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;footer class=&quot;note&quot;&gt;
+      &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; aria-hidden=&quot;true&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M6 6 2 10l4 4m8-8 4 4-4 4M2 10h16&quot;/&gt;&lt;/svg&gt;
+      &lt;span id=&quot;hint&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const byId = id =&gt; document.getElementById(id);
+const split = byId(&#x27;split&#x27;), paper = byId(&#x27;paper&#x27;), overview = byId(&#x27;overview&#x27;);
+const handle = byId(&#x27;handle&#x27;), toggle = byId(&#x27;toggle&#x27;), reset = byId(&#x27;reset&#x27;);
+const meter = byId(&#x27;meter&#x27;), hint = byId(&#x27;hint&#x27;), caption = byId(&#x27;caption&#x27;);
+const minimum = 320, threshold = minimum / 2;
+const compact = () =&gt; window.innerWidth &lt;= 760;
+const limit = () =&gt; Math.max(minimum, Math.min(760, split.clientWidth - (compact() ? 44 : 330)));
+const clamp = value =&gt; Math.min(limit(), Math.max(minimum, Math.round(value)));
+const initial = () =&gt; compact() ? clamp(split.clientWidth - 70) : clamp(split.clientWidth * .36);
+let width = initial(), expanded = true, grab = null;
+
+function render(duration, message) {
+  split.style.setProperty(&#x27;--speed&#x27;, duration + &#x27;ms&#x27;);
+  split.style.setProperty(&#x27;--width&#x27;, (expanded ? width : 0) + &#x27;px&#x27;);
+  split.style.setProperty(&#x27;--fade&#x27;, (duration ? expanded ? 135 : 105 : 0) + &#x27;ms&#x27;);
+  split.style.setProperty(&#x27;--lag&#x27;, (duration &amp;&amp; expanded ? 65 : 0) + &#x27;ms&#x27;);
+  split.classList.toggle(&#x27;closed&#x27;, !expanded);
+  split.classList.toggle(&#x27;moving&#x27;, !!grab);
+  paper.inert = !expanded;
+  overview.inert = expanded &amp;&amp; compact();
+  handle.tabIndex = expanded ? 0 : -1;
+  handle.setAttribute(&#x27;aria-hidden&#x27;, String(!expanded));
+  handle.setAttribute(&#x27;aria-valuemin&#x27;, minimum);
+  handle.setAttribute(&#x27;aria-valuemax&#x27;, limit());
+  handle.setAttribute(&#x27;aria-valuenow&#x27;, width);
+  toggle.setAttribute(&#x27;aria-expanded&#x27;, String(expanded));
+  caption.textContent = expanded ? &#x27;收起&#x27; : &#x27;展开&#x27;;
+  toggle.setAttribute(&#x27;aria-label&#x27;, caption.textContent + &#x27;文档面板&#x27;);
+  meter.textContent = expanded ? width + &#x27; px&#x27; : &#x27;已收起&#x27;;
+  const copy = message || (expanded ? &#x27;向右拖动分隔条，面板会停在 320px。继续拖过 160px 即可收起。&#x27; : &#x27;文档已收起。点右上角的「展开」可恢复预览。&#x27;);
+  if (copy !== hint.textContent) hint.textContent = copy;
+}
+
+function start(event) {
+  if (!expanded || grab || event.button !== 0 || !event.isPrimary) return;
+  event.preventDefault();
+  if (event.isTrusted) split.setPointerCapture(event.pointerId);
+  grab = { id:event.pointerId, x:event.clientX, width };
+  render(0, &#x27;向左拉宽，向右缩窄。松手后保留当前宽度。&#x27;);
+}
+function move(event) {
+  if (!grab || event.pointerId !== grab.id) return;
+  const raw = grab.width + grab.x - event.clientX;
+  if (!expanded) {
+    if (raw &lt; minimum) return;
+    expanded = true;
+    width = clamp(raw);
+    render(220, &#x27;已重新展开，继续向左拖动可拉宽。&#x27;);
+  } else if (raw &lt; threshold) {
+    expanded = false;
+    width = minimum;
+    render(220, &#x27;松手保留收起状态。按住往左回拉到 320px 可重新展开。&#x27;);
+  } else {
+    const next = clamp(raw);
+    if (next !== width || raw &lt;= minimum) {
+      width = next;
+      render(0, raw &lt;= minimum ? &#x27;已到最小宽度。继续向右拖过 160px 收起，松手则保持 320px。&#x27; : &#x27;松手后保留当前宽度。&#x27;);
+    }
+  }
+}
+function release(event) {
+  if (!grab || (event &amp;&amp; event.pointerId !== grab.id)) return;
+  const id = grab.id;
+  grab = null;
+  if (split.hasPointerCapture(id)) split.releasePointerCapture(id);
+  render(0);
+}
+function cancel(event) {
+  if (!grab || (event &amp;&amp; event.pointerId !== grab.id)) return;
+  width = grab.width;
+  expanded = true;
+  release();
+}
+handle.addEventListener(&#x27;pointerdown&#x27;, start);
+window.addEventListener(&#x27;pointermove&#x27;, move);
+window.addEventListener(&#x27;pointerup&#x27;, release);
+window.addEventListener(&#x27;pointercancel&#x27;, cancel);
+split.addEventListener(&#x27;lostpointercapture&#x27;, release);
+window.addEventListener(&#x27;blur&#x27;, () =&gt; cancel());
+handle.addEventListener(&#x27;keydown&#x27;, event =&gt; {
+  if (grab || !expanded) return;
+  const choices = {ArrowLeft:width + 16, ArrowRight:width - 16, Home:minimum, End:limit()};
+  if (!Object.hasOwn(choices, event.key)) return;
+  event.preventDefault();
+  width = clamp(choices[event.key]);
+  render(0);
+});
+toggle.addEventListener(&#x27;click&#x27;, () =&gt; {
+  release();
+  expanded = !expanded;
+  render(260);
+});
+reset.addEventListener(&#x27;click&#x27;, () =&gt; {
+  release();
+  expanded = true;
+  width = initial();
+  paper.scrollTop = overview.scrollTop = 0;
+  render(260);
+});
+window.addEventListener(&#x27;resize&#x27;, () =&gt; {
+  cancel();
+  width = clamp(width);
+  render(0);
+});
+render(0);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></body></html>
