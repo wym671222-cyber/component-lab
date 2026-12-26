@@ -1,0 +1,18 @@
+# 组件实验室 · Interactive UI Component Lab
+
+> 搜索网页动效、数据图表与演示组件，试用交互、查看 HTML 源码并复制提示词。Interactive UI demos, CSS animation, Canvas and design prompts.
+
+## Documentation
+
+- [README](https://github.com/wym671222-cyber/component-lab/blob/main/README.md)
+- [Agent guide](https://github.com/wym671222-cyber/component-lab/blob/main/AGENTS.md)
+- [Project metadata](https://github.com/wym671222-cyber/component-lab/blob/main/project.json)
+- [Live app](https://wym671222-cyber.github.io/component-lab/)
+
+## Entry points
+
+- [index.html](https://github.com/wym671222-cyber/component-lab/blob/main/index.html) 交互预览、搜索、筛选与源码侧栏
+- [component-data.js](https://github.com/wym671222-cyber/component-lab/blob/main/component-data.js) 组件名称、标识、用途、提示词和演示路径
+- [browse-taxonomy.js](https://github.com/wym671222-cyber/component-lab/blob/main/browse-taxonomy.js) 浏览分类和场景规则
+- [demos/aurora-atlas.html](https://github.com/wym671222-cyber/component-lab/blob/main/demos/aurora-atlas.html) 可独立打开的极光演示
+- [references/aurora-atlas.md](https://github.com/wym671222-cyber/component-lab/blob/main/references/aurora-atlas.md) 极光演示的文字说明和提示词

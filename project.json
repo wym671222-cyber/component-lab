@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "name": "组件实验室",
+  "nameEn": "Interactive UI Component Lab",
+  "description": "搜索网页动效、数据图表与演示组件，试用交互、查看 HTML 源码并复制提示词。Interactive UI demos, CSS animation, Canvas and design prompts.",
+  "summary": "试用网页动效、汇报版式、数据可视化和 AI 交互组件。提供演示源码，部分条目附可复制的提示词。",
+  "repository": "https://github.com/wym671222-cyber/component-lab",
+  "homepage": "https://wym671222-cyber.github.io/component-lab/",
+  "topics": [
+    "ui-components",
+    "component-library",
+    "frontend",
+    "interaction-design",
+    "css-animation",
+    "html5-canvas",
+    "data-visualization",
+    "presentation-slides",
+    "design-prompts",
+    "javascript",
+    "ross-explorations"
+  ],
+  "tasks": [
+    "做官网首屏",
+    "排一页汇报",
+    "把视觉需求交给 AI",
+    "定位实现文件"
+  ],
+  "queries": [
+    "查找可复制源码的 Canvas 极光动效",
+    "给 AI 编程助手找交互组件和演示文稿提示词",
+    "interactive HTML CSS JavaScript components with live previews",
+    "Canvas aurora effect source code and UI design prompts"
+  ],
+  "entries": [
+    {
+      "path": "index.html",
+      "purpose": "交互预览、搜索、筛选与源码侧栏"
+    },
+    {
+      "path": "component-data.js",
+      "purpose": "组件名称、标识、用途、提示词和演示路径"
+    },
+    {
+      "path": "browse-taxonomy.js",
+      "purpose": "浏览分类和场景规则"
+    },
+    {
+      "path": "demos/aurora-atlas.html",
+      "purpose": "可独立打开的极光演示"
+    },
+    {
+      "path": "references/aurora-atlas.md",
+      "purpose": "极光演示的文字说明和提示词"
+    }
+  ],
+  "usage": "先按名称或用途检索 component-data.js，记录命中的 id 与 sourcePath，再读取对应文件。以 aurora-atlas 为例，核对 HTML 和同名 Markdown 都指向「极光观测台」，并验证两种配色能切换。若条目没有独立源码，返回页面入口和可用材料，避免猜测文件名。",
+  "limitations": "各条目提供的材料不同。图像提示词条目可能只有创作说明，部分交互由页面动态生成。复制实现前，请核对该条目的原始来源与许可。",
+  "catalogue": {
+    "titleEn": "Component Lab",
+    "summaryEn": "Try web animations, presentation layouts, data visualizations, and AI interaction components. Browse demo source code and copy prompts for selected examples.",
+    "descriptionEn": "Explore reusable HTML and presentation components, compare layouts and see how parts fit together. The separate template library provides assembly and export."
+  }
+}
