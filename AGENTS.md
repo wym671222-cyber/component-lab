@@ -11,7 +11,7 @@ Interactive UI Component Lab · 搜索网页动效、数据图表与演示组件
 
 ## 入口与定位
 
-[在线项目](https://wym671222-cyber.github.io/component-lab/)　·　[机器可读清单](project.json)
+[个人主页](https://aiross.wang/projects/component-lab)　·　[在线项目](https://aiross.wang/apps/component-lab/)　·　[示例](https://aiross.wang/apps/component-lab/demos/aurora-atlas.html)　·　[机器可读清单](project.json)
 
 - [index.html](./index.html)　交互预览、搜索、筛选与源码侧栏
 - [component-data.js](./component-data.js)　组件名称、标识、用途、提示词和演示路径
@@ -23,10 +23,10 @@ Interactive UI Component Lab · 搜索网页动效、数据图表与演示组件
 
 先按名称或用途检索 component-data.js，记录命中的 id 与 sourcePath，再读取对应文件。以 aurora-atlas 为例，核对 HTML 和同名 Markdown 都指向「极光观测台」，并验证两种配色能切换。若条目没有独立源码，返回页面入口和可用材料，避免猜测文件名。
 
-1. 在顶部搜索「极光观测台」，找到带有星空和山脊的卡片。
-2. 在预览中切换「碧绿」和「紫罗兰」，观察光带颜色如何变化。
-3. 点「提示词」阅读绘制要求，用「查看 Markdown」取原文，或点「复制提示词」交给编程助手。
-4. 关闭侧栏，点「源码」，对照 Canvas 绘制逻辑和按钮状态，修改配色后再预览。
+1. 在组件实验室搜「极光观测台」，点击「碧绿」和「紫罗兰」来回切换。留意光带变色时，山脊和星点的位置。
+2. 打开「提示词」，找出控制颜色的要求，再找出控制山脊、星点和光带层次的要求。
+3. 把提示词复制给编程助手，把配色要求改成「把紫罗兰换成日落橙，保留碧绿、两层山脊和原来的按钮位置。」
+4. 打开「源码」对照原版。缩小窗口，再用键盘切换颜色，看看按钮上的选中状态有没有跟着变。
 
 ## 边界
 

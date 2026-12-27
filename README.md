@@ -1,34 +1,37 @@
-[![组件实验室 · Interactive UI Component Lab](ross-guide/cover.svg)](https://wym671222-cyber.github.io/component-lab/)
+# [![组件实验室 · Interactive UI Component Lab · 动手试一组网页动效](ross-guide/cover.svg)](https://aiross.wang/apps/component-lab/)
 
-# 组件实验室 · Interactive UI Component Lab
+**[动手试一组网页动效 ↗](https://aiross.wang/apps/component-lab/)** · [个人主页](https://aiross.wang/projects/component-lab) · [GitHub 版](https://wym671222-cyber.github.io/component-lab/)
 
-**[在线体验 ↗](https://wym671222-cyber.github.io/component-lab/)**　·　[使用示例](#使用示例)　·　[Agent 指南](AGENTS.md)　·　[全部探索](https://wym671222-cyber.github.io/ross-explorations/)
+同一把键盘，鼠标从左上角划过，有的会朝你转过来，有的会从指针下方露出底色。你更想把哪一种放在产品页上？在组件实验室，先把鼠标移进卡片试一试，再打开它的源码，看看这点手感是怎么做出来的。
 
-给网页做开场、给汇报找版式，或者想把某个交互讲清楚给 AI 听，都可以先在这里试一个能运行的例子。找到喜欢的效果后，可以对照演示、实现代码和提示词，决定复用哪一部分。
+[![组件实验室界面全览](ross-guide/overview.png)](https://aiross.wang/apps/component-lab/)
 
-[![组件实验室界面全览](ross-guide/overview.png)](https://wym671222-cyber.github.io/component-lab/)
+试试在第一排最后三张卡片上画同一个圈。键盘的朝向、点阵的位移和底色铺开的方向，分别跟着指针发生了什么变化？
 
-先选「类别」缩小技术范围，再用「场景」挑用途。第一行的极光、指针旋转、点阵和悬停效果都能直接在卡片里试。
+## 给极光换个颜色，山脊还要动吗？
 
-## 适合做什么
+1. 在[组件实验室](https://aiross.wang/apps/component-lab/#aurora-atlas)搜「极光观测台」，点击「碧绿」和「紫罗兰」来回切换。留意光带变色时，山脊和星点的位置。
+2. 打开「提示词」，找出控制颜色的要求，再找出控制山脊、星点和光带层次的要求。
+3. 把提示词复制给编程助手，把配色要求改成「把紫罗兰换成日落橙，保留碧绿、两层山脊和原来的按钮位置。」
+4. 打开「源码」对照原版。缩小窗口，再用键盘切换颜色，看看按钮上的选中状态有没有跟着变。
 
-| 如果你想 | 可以这样用 |
+[![组件实验室 · 给极光换个颜色，山脊还要动吗？](ross-guide/detail.png)](https://aiross.wang/apps/component-lab/#aurora-atlas)
+
+左边是切到紫罗兰的预览，右边列出了颜色之外的要求。比如读者开启「减少动态效果」后，极光应当静止，配色按钮仍然能用。
+
+> 把喜欢的效果拆成两列。**想改的**是光带配色，**要保留的**是夜空层次、按钮位置和键盘操作。这样拿到第一版就知道该检查哪里。
+
+## 还能怎样用
+
+| 想解决的问题 | 可以从这里开始 |
 | --- | --- |
-| 做官网首屏 | 按网页动效和官网场景筛选，直接比较粒子、光带和指针响应。 |
-| 排一页汇报 | 从演示组件、数据可视化和演示汇报场景中找版式，查看信息层级和布局代码。 |
-| 把视觉需求交给 AI | 从带有提示词的条目取出 Markdown，保留交互状态和适配要求，换成自己的主题。 |
-| 定位实现文件 | 从具体条目的源码入口查看 HTML，或按目录中的文件路径打开独立演示。 |
+| 给产品页选交互 | 在「官网」场景里比较跟随、悬停和点击。选中一个，再用自己的产品图试试。 |
+| 让汇报里的数字更好读 | 切到「数据可视化」或「演示组件」，看哪种版式能让观众先看到关键数字，再读到解释。 |
+| 让 AI 复现一种手感 | 点「提示词」看交互细节，点「源码」找实现。两份材料可以分别交给设计和开发同事。 |
 
-## 使用示例
+### 只想把极光单独打开，需要下载整个组件库吗？
 
-1. 在顶部搜索「极光观测台」，找到带有星空和山脊的卡片。
-2. 在预览中切换「碧绿」和「紫罗兰」，观察光带颜色如何变化。
-3. 点「提示词」阅读绘制要求，用「查看 Markdown」取原文，或点「复制提示词」交给编程助手。
-4. 关闭侧栏，点「源码」，对照 Canvas 绘制逻辑和按钮状态，修改配色后再预览。
-
-![组件实验室操作示例](ross-guide/detail.png)
-
-右侧写明了光带层数、两种配色、键盘操作与减少动效时的表现。可以只改其中一条要求，再与左侧原版比较。
+可以直接打开[独立演示](https://aiross.wang/apps/component-lab/demos/aurora-atlas.html)。这个例子的样式和绘制逻辑都在[一个 HTML 文件](./demos/aurora-atlas.html)里。
 
 ## 使用范围
 
@@ -36,9 +39,11 @@
 
 ## 本地预览
 
-下载本仓库并在仓库根目录执行以下命令，用浏览器打开 [本地预览](http://127.0.0.1:8080/component-lab/)。
+在 macOS 或 Linux 上准备 Git 和 Python 3，复制下面整段命令，即可预览仓库里的静态页面。启动后打开 [本地预览](http://127.0.0.1:8080/component-lab/)，按 `Ctrl+C` 停止。
 
 ```sh
+git clone --depth 1 https://github.com/wym671222-cyber/component-lab.git
+cd component-lab
 site=$(mktemp -d)
 ln -s "$PWD/." "$site/component-lab"
 python3 -m http.server 8080 --bind 127.0.0.1 --directory "$site"
@@ -54,7 +59,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory "$site"
 - [demos/aurora-atlas.html](./demos/aurora-atlas.html)　可独立打开的极光演示
 - [references/aurora-atlas.md](./references/aurora-atlas.md)　极光演示的文字说明和提示词
 
-可检索的任务包括 「查找可复制源码的 Canvas 极光动效」、「给 AI 编程助手找交互组件和演示文稿提示词」。
+可检索的任务包括「查找可复制源码的 Canvas 极光动效」、「给 AI 编程助手找交互组件和演示文稿提示词」。
 
 interactive HTML CSS JavaScript components with live previews · Canvas aurora effect source code and UI design prompts
 
@@ -63,3 +68,5 @@ interactive HTML CSS JavaScript components with live previews · Canvas aurora e
 ## 来源与许可
 
 部分版式参考 [html-ppt-skill](https://github.com/lewislulu/html-ppt-skill) 与 [frontend-slides](https://github.com/zarazhangrui/frontend-slides)。署名与许可保留在 index.html 和 [oil-ui-LICENSE.txt](oil-ui-LICENSE.txt) 中。
+
+**[打开「组件实验室」↗](https://aiross.wang/apps/component-lab/)**　·　[个人主页](https://aiross.wang/projects/component-lab)　·　[全部探索](https://wym671222-cyber.github.io/ross-explorations/)
