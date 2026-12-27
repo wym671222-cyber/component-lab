@@ -1,21 +1,21 @@
-# [![组件实验室 · Interactive UI Component Lab · 动手试一组网页动效](ross-guide/cover.svg)](https://aiross.wang/apps/component-lab/)
+# [![组件实验室 · Interactive UI Component Lab · 试试网页动效](ross-guide/cover.svg)](https://aiross.wang/apps/component-lab/)
 
-**[动手试一组网页动效 ↗](https://aiross.wang/apps/component-lab/)** · [个人主页](https://aiross.wang/projects/component-lab) · [GitHub 版](https://wym671222-cyber.github.io/component-lab/)
+**[试试网页动效 ↗](https://aiross.wang/apps/component-lab/)** · [个人主页](https://aiross.wang/projects/component-lab) · [GitHub 版](https://wym671222-cyber.github.io/component-lab/)
 
-同一把键盘，鼠标从左上角划过，有的会朝你转过来，有的会从指针下方露出底色。你更想把哪一种放在产品页上？在组件实验室，先把鼠标移进卡片试一试，再打开它的源码，看看这点手感是怎么做出来的。
+同一张键盘产品图，能做出几种手感？把鼠标从左上角划过，一张卡片里的键盘会朝你转过来，另一张会从指针下方露出底色。在组件实验室选出你更喜欢的那一种，点「源码」就能看它是怎么做出来的。
 
 [![组件实验室界面全览](ross-guide/overview.png)](https://aiross.wang/apps/component-lab/)
 
 试试在第一排最后三张卡片上画同一个圈。键盘的朝向、点阵的位移和底色铺开的方向，分别跟着指针发生了什么变化？
 
-## 给极光换个颜色，山脊还要动吗？
+## 极光换色，山脊动不动？
 
 1. 在[组件实验室](https://aiross.wang/apps/component-lab/#aurora-atlas)搜「极光观测台」，点击「碧绿」和「紫罗兰」来回切换。留意光带变色时，山脊和星点的位置。
 2. 打开「提示词」，找出控制颜色的要求，再找出控制山脊、星点和光带层次的要求。
-3. 把提示词复制给编程助手，把配色要求改成「把紫罗兰换成日落橙，保留碧绿、两层山脊和原来的按钮位置。」
+3. 复制提示词交给编程助手，只改配色要求。「请把紫罗兰换成日落橙，保留碧绿、两层山脊和原来的按钮位置。」
 4. 打开「源码」对照原版。缩小窗口，再用键盘切换颜色，看看按钮上的选中状态有没有跟着变。
 
-[![组件实验室 · 给极光换个颜色，山脊还要动吗？](ross-guide/detail.png)](https://aiross.wang/apps/component-lab/#aurora-atlas)
+[![组件实验室 · 极光换色，山脊动不动？](ross-guide/detail.png)](https://aiross.wang/apps/component-lab/#aurora-atlas)
 
 左边是切到紫罗兰的预览，右边列出了颜色之外的要求。比如读者开启「减少动态效果」后，极光应当静止，配色按钮仍然能用。
 
