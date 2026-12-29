@@ -2138,6 +2138,14 @@ https://aiross.wang/projects/component-lab
 
 - [滚动让点阵圆环炸开成光束](https://aiross.wang/apps/component-lab/references/ring-beam-scroll.md)
 
+- [用月轮和紫晶切面衬托仙侠标题](https://aiross.wang/apps/component-lab/references/moonlit-facet-script.md)
+
+- [把珠光蛇鳞融进行草标题](https://aiross.wang/apps/component-lab/references/pearl-serpent-cursive.md)
+
+- [用玫瑰金卷草和深红珐琅装饰婚恋标题](https://aiross.wang/apps/component-lab/references/rose-gold-vows.md)
+
+- [用香槟金细边和粉色缎带写甜宠标题](https://aiross.wang/apps/component-lab/references/satin-gold-wedding.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
