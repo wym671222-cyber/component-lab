@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>滚动拆开音箱，再逐件装回</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;一只音箱的内部&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;color:#1a2723;background:#e7e8e2;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,sans-serif;height:300vh;overscroll-behavior:none}
+main{position:fixed;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,5vmin,56px);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{align-items:flex-start}h1{font-size:clamp(24px,4.6vmin,48px);line-height:1.16;letter-spacing:0;margin:8px 0 0;text-wrap:balance;font-weight:640}
+p{margin:0;line-height:1.5;font-size:clamp(14px,2.1vmin,18px)}small,.num{font:500 clamp(12px,1.6vmin,15px)/1.4 ui-monospace,monospace;letter-spacing:.06em}small{display:block;letter-spacing:.02em}
+button{font:inherit;font-size:14px;min-height:44px;border:1px solid currentColor;border-radius:36px;padding:0 20px;background:transparent;color:inherit;cursor:pointer;flex:none}button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+footer{display:block}#state{font-size:clamp(18px,3vmin,32px);font-weight:580;line-height:1.3}
+#rail{height:3px;background:#bfc1b9;margin:12px 0 8px}#fill{background:#c24c1e;height:100%;transform-origin:left}
+@media(max-height:500px){main{padding:12px 16px}h1{font-size:20px;margin-top:4px}#state{font-size:16px}#rail{margin:6px 0}small{font-size:11px}}
+
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;main id=&quot;stage&quot; data-mode=&quot;scroll&quot;&gt;&lt;canvas id=&quot;art&quot; aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;
+&lt;header&gt;&lt;div&gt;&lt;small&gt;01  /  FIELD 　本站独立演示&lt;/small&gt;&lt;h1&gt;一只音箱的内部&lt;/h1&gt;&lt;/div&gt;&lt;button id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/header&gt;
+
+&lt;footer&gt;&lt;div class=&quot;line&quot;&gt;&lt;div id=&quot;state&quot;&gt;&lt;/div&gt;&lt;div class=&quot;num&quot; id=&quot;value&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div id=&quot;rail&quot;&gt;&lt;div id=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;向下滚动拆开音箱，继续滚动逐件装回。&lt;/p&gt;&lt;/footer&gt;&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const get=id=&gt;document.getElementById(id),stage=get(&#x27;stage&#x27;),art=get(&#x27;art&#x27;),state=get(&#x27;state&#x27;),value=get(&#x27;value&#x27;),reset=get(&#x27;reset&#x27;),fill=get(&#x27;fill&#x27;),c=art.getContext(&#x27;2d&#x27;);
+const clamp=x=&gt;Math.max(0,Math.min(1,x)),ease=t=&gt;t*t*(3-2*t),soft=x=&gt;ease(clamp(x)),tau=Math.PI*2;
+let w=0,h=0,room=0,middle=0;
+function screen(){
+ w=stage.clientWidth;h=stage.clientHeight;
+ const pixel=Math.min(2,devicePixelRatio||1,2200/Math.max(w,h));
+ art.width=Math.round(w*pixel);art.height=Math.round(h*pixel);
+ c.setTransform(art.width/w,0,0,art.height/h,0,0);
+ const first=document.querySelector(&#x27;header&#x27;).getBoundingClientRect().bottom;
+ const last=document.querySelector(&#x27;footer&#x27;).getBoundingClientRect().top;
+ middle=(first+last)/2;room=last-first;resizeArt();draw()
+}
+function caption(label,p){
+ state.textContent=label;value.textContent=Math.round(p*100)+&#x27;%&#x27;;fill.style.transform=&#x27;scaleX(&#x27;+p+&#x27;)&#x27;;
+}
+const progress=()=&gt;clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-h));
+
+function resizeArt(){}
+function oval(y,r,b,paint){
+ c.fillStyle=paint;c.beginPath();c.ellipse(0,y,r,b,0,0,tau);c.fill();
+}
+function steel(r,swatch){
+ const g=c.createLinearGradient(-r,0,r,0);swatch.forEach((v,i)=&gt;g.addColorStop(i/(swatch.length-1),v));return g
+}
+const light=[&#x27;#777f79&#x27;,&#x27;#e0e4db&#x27;,&#x27;#f9faf3&#x27;,&#x27;#cbd1c8&#x27;,&#x27;#aab1aa&#x27;,&#x27;#76807b&#x27;,&#x27;#454e4c&#x27;,&#x27;#aeb7b0&#x27;];
+const dark=[&#x27;#1b2425&#x27;,&#x27;#515b58&#x27;,&#x27;#414c48&#x27;,&#x27;#353e39&#x27;,&#x27;#162622&#x27;,&#x27;#091613&#x27;,&#x27;#29342e&#x27;];
+function ring(y,r,d,swatch,face){
+ const b=r*.257;const tone=steel(r,swatch);
+ oval(y+d,r,b,tone);c.fillStyle=tone;c.fillRect(-r,y,r*2,d);
+ oval(y,r,b,&#x27;#fcfff7&#x27;);oval(y+1,r-1,b,face)
+}
+function draw(){
+ const p=progress(),stretch=soft(p/.42),settle=i=&gt;soft((p-.51-i*.15)/.17);
+ const gap=[0,1,2,3].map(i=&gt;i===0?0:stretch*(1-settle(i-1)));
+ const base=42*gap.reduce((a,b)=&gt;a+b,0)-22;
+ const z=[0,1,2,3].map(i=&gt;base-68-gap.slice(0,i+1).reduce((a,b)=&gt;a+b,0)*84);
+ const y=[z[0]+113,z[1]+66,z[2]+32,z[3]+5];
+ c.clearRect(0,0,w,h);c.save();
+ c.translate(w/2,middle);const k=Math.min(w/384,room/544,1.55);
+ c.scale(k,k);
+ c.save();c.scale(1,.25);
+ const shadow=c.createRadialGradient(2,(y[0]+75)*4,20,2,(y[0]+75)*4,165);
+ shadow.addColorStop(0,&#x27;#19392e60&#x27;);shadow.addColorStop(1,&#x27;#25382e00&#x27;);oval((y[0]+75)*4,165,165,shadow);c.restore();
+ c.setLineDash([4,5]);c.strokeStyle=&#x27;#677570&#x27;;c.beginPath();c.moveTo(0,y[3]);c.lineTo(0,y[0]);c.stroke();c.setLineDash([]);
+ ring(y[0]+34,114,14,dark,&#x27;#1d2926&#x27;);ring(y[0],122,40,light,&#x27;#a3aba5&#x27;);oval(y[0],105,26,&#x27;#303b36&#x27;);
+ c.fillStyle=&#x27;#0b1714&#x27;;c.fillRect(-15,y[0]+47,30,5);c.fillStyle=&#x27;#e46123&#x27;;c.fillRect(34,y[0]+46,5,5);
+ ring(y[1],119,46,dark,&#x27;#576660&#x27;);oval(y[1]+1,107,27,&#x27;#0a1414&#x27;);
+ for(let i=-45;i&lt;=45;i++){const x=118*Math.sin(i/29),b=30.6*Math.cos(i/29);c.fillStyle=&#x27;#050b0b88&#x27;;c.fillRect(x,y[1]+b+2,1,41)}
+ ring(y[2]+15,95,18,dark,&#x27;#111&#x27;);ring(y[2],118,16,[&#x27;#722813&#x27;,&#x27;#f77237&#x27;,&#x27;#ff9452&#x27;,&#x27;#dc511e&#x27;,&#x27;#943010&#x27;],&#x27;#ed6d30&#x27;);
+ oval(y[2],109,28,&#x27;#14221f&#x27;);oval(y[2],101,26,steel(100,dark));oval(y[2],94,23,&#x27;#131e1b&#x27;);oval(y[2],87,21,steel(88,dark));oval(y[2]-2,53,16,steel(53,light));
+ ring(y[3],122,24,light,&#x27;#e2e5dd&#x27;);
+ for(let j=-10;j&lt;=10;j++)for(let i=-18;i&lt;=18;i++){
+ let x=i*6.1+(j%2)*3.05;const oy=j*2.65;
+ if(x*x+oy*oy*15&lt;111*111){c.fillStyle=&#x27;#38433e&#x27;;c.beginPath();c.ellipse(x,y[3]+oy,1.95,.86,0,0,tau);c.fill()}
+ }
+ c.fillStyle=&#x27;#26312c&#x27;;c.font=&#x27;bold 9px monospace&#x27;;c.textAlign=&#x27;center&#x27;;c.fillText(&#x27;F I E L D&#x27;,0,y[3]+46);c.restore();
+ caption(p&lt;.015?&#x27;整机&#x27;:p&lt;.42?&#x27;沿轴拆开&#x27;:p&lt;.51?&#x27;网罩 · 振膜 · 箱体 · 底座&#x27;:p&lt;.68?&#x27;装入箱体&#x27;:p&lt;.83?&#x27;放入振膜&#x27;:p&lt;.98?&#x27;扣上网罩&#x27;:&#x27;装配完成&#x27;,p);
+ stage.dataset.test=y.map(x=&gt;x.toFixed(2)).join(&#x27;,&#x27;)
+}
+
+addEventListener(&#x27;scroll&#x27;,draw,{passive:true});
+reset.addEventListener(&#x27;click&#x27;,()=&gt;{scrollTo(0,0);draw()});
+
+addEventListener(&#x27;resize&#x27;,screen);screen();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让按钮伸出触手追随指针</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;会抓人的墨团&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;color:#191724;background:#ffd44d;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,sans-serif;height:100vh;overscroll-behavior:none}
+main{position:fixed;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,5vmin,56px);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{align-items:flex-start}h1{font-size:clamp(24px,4.6vmin,48px);line-height:1.16;letter-spacing:0;margin:8px 0 0;text-wrap:balance;font-weight:640}
+p{margin:0;line-height:1.5;font-size:clamp(14px,2.1vmin,18px)}small,.num{font:500 clamp(12px,1.6vmin,15px)/1.4 ui-monospace,monospace;letter-spacing:.06em}small{display:block;letter-spacing:.02em}
+button{font:inherit;font-size:14px;min-height:44px;border:1px solid currentColor;border-radius:36px;padding:0 20px;background:transparent;color:inherit;cursor:pointer;flex:none}button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+footer{display:block}#state{font-size:clamp(18px,3vmin,32px);font-weight:580;line-height:1.3}
+#rail{height:3px;background:#19172440;margin:12px 0 8px}#fill{background:#191724;height:100%;transform-origin:left}
+@media(max-height:500px){main{padding:12px 16px}h1{font-size:20px;margin-top:4px}#state{font-size:16px}#rail{margin:6px 0}small{font-size:11px}}
+
+main{touch-action:none;user-select:none;-webkit-user-select:none}
+#key{position:absolute;left:50%;top:50%;margin:-36px 0 0 -110px;width:220px;height:72px;border:0;background:#191724;color:#fff9e9;font-weight:650;font-size:22px}
+#key:focus-visible{outline-color:#191724}
+@media(max-width:540px),(max-height:520px){#key{margin:-28px 0 0 -74px;width:148px;height:56px;font-size:18px}}
+
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;main id=&quot;stage&quot; data-mode=&quot;touch&quot;&gt;&lt;canvas id=&quot;art&quot; aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;
+&lt;header&gt;&lt;div&gt;&lt;small&gt;04  /  INK 　本站独立演示&lt;/small&gt;&lt;h1&gt;会抓人的墨团&lt;/h1&gt;&lt;/div&gt;&lt;button id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/header&gt;
+&lt;button id=&quot;key&quot; aria-pressed=&quot;false&quot;&gt;试着靠近&lt;/button&gt;
+&lt;footer&gt;&lt;div class=&quot;line&quot;&gt;&lt;div id=&quot;state&quot;&gt;&lt;/div&gt;&lt;div class=&quot;num&quot; id=&quot;value&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div id=&quot;rail&quot;&gt;&lt;div id=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;移近或按住拖动。离远一点，触手就会松开。&lt;/p&gt;&lt;/footer&gt;&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const get=id=&gt;document.getElementById(id),stage=get(&#x27;stage&#x27;),art=get(&#x27;art&#x27;),state=get(&#x27;state&#x27;),value=get(&#x27;value&#x27;),reset=get(&#x27;reset&#x27;),fill=get(&#x27;fill&#x27;),c=art.getContext(&#x27;2d&#x27;);
+const clamp=x=&gt;Math.max(0,Math.min(1,x)),ease=t=&gt;t*t*(3-2*t),soft=x=&gt;ease(clamp(x)),tau=Math.PI*2;
+let w=0,h=0,room=0,middle=0;
+function screen(){
+ w=stage.clientWidth;h=stage.clientHeight;
+ const pixel=Math.min(2,devicePixelRatio||1,2200/Math.max(w,h));
+ art.width=Math.round(w*pixel);art.height=Math.round(h*pixel);
+ c.setTransform(art.width/w,0,0,art.height/h,0,0);
+ const first=document.querySelector(&#x27;header&#x27;).getBoundingClientRect().bottom;
+ const last=document.querySelector(&#x27;footer&#x27;).getBoundingClientRect().top;
+ middle=(first+last)/2;room=last-first;resizeArt();draw()
+}
+function caption(label,p){
+ state.textContent=label;value.textContent=Math.round(p*100)+&#x27;%&#x27;;fill.style.transform=&#x27;scaleX(&#x27;+p+&#x27;)&#x27;;
+}
+const progress=()=&gt;clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-h));
+
+const ink=&#x27;#191724&#x27;,key=get(&#x27;key&#x27;),star=document.querySelector(&#x27;h1&#x27;);
+let dx=0,dy=0,force=0,held=false,armed=false;
+function resizeArt(){dx=dy=force=0}
+function dot(x,y,r,col){
+ c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=col;c.fill()
+}
+function draw(){
+ const X=w/2,Y=h/2;
+ const reach=Math.hypot(dx,dy);
+ const a=Math.atan2(dy,dx),ux=Math.cos(a),uy=Math.sin(a);
+ const cx=force*ux*Math.min(12,reach*.14),cy=force*uy*Math.min(12,reach*.14);
+ c.clearRect(0,0,w,h);c.save();c.translate(X,Y);
+ const b=Math.min(w*.32,room*.34);
+ for(let i=0;i&lt;10;i++){
+  const angle=i*tau/10+.17;
+  const x=Math.cos(angle)*b*1.22+cx*(.75+i*.2);
+  const y=Math.sin(angle)*Math.min(room*.39,b*1.26)+cy*(.75+i*.2);
+  const s=Math.min(1,w/480,room/360);
+  c.save();c.translate(x,y);c.scale(s,s);c.rotate(angle+force*.45*(i%2?1:-1));
+  if(i%3===0){
+   c.beginPath();for(let k=0;k&lt;16;k++){const t=tau*k/16,r=k%2?8:22;c.lineTo(Math.cos(t)*r,Math.sin(t)*r)}
+   c.closePath();c.fillStyle=i%2?ink:&#x27;#fd5d3e&#x27;;c.fill()
+  }else if(i%3===1){
+   c.lineWidth=6;c.strokeStyle=i%2?&#x27;#fd5d3e&#x27;:ink;c.beginPath();
+   c.moveTo(-19,6);c.bezierCurveTo(-5,-32,4,32,20,-6);c.stroke()
+  }else{
+   dot(0,0,14,ink);dot(0,0,8,&#x27;#ffd44d&#x27;)
+  }
+  c.restore()
+ }
+ const r=key.offsetHeight/2,half=key.offsetWidth/2;
+ key.style.transform=&#x27;translate(&#x27;+cx+&#x27;px,&#x27;+cy+&#x27;px)&#x27;;
+ star.style.transform=&#x27;translate(&#x27;+cx*.56+&#x27;px,&#x27;+cy*.35+&#x27;px)&#x27;;
+ const edge=Math.min(half/Math.max(.01,Math.abs(ux)),r/Math.max(.01,Math.abs(uy)));
+ const end=Math.max(0,(reach-10)*force),start=Math.min(edge*.56,end*.45);
+ if(force&gt;.001&amp;&amp;end&gt;edge*.68){
+  c.rotate(a);
+  c.fillStyle=ink;c.strokeStyle=ink;c.lineCap=&#x27;round&#x27;;
+  for(let side of [-1,1]){
+   const t=Math.min(1,(end-start)/68);
+   c.beginPath();c.moveTo(start,side*7);
+   c.bezierCurveTo(start+24,side*(4+45*t),end-24,side*(8+30*t),end+10,side*10);
+   c.bezierCurveTo(end+6,side*18,start+36,side*20,start,-side*9);c.closePath();c.fill();
+   dot(end+10,side*10,3,ink)
+  }
+  c.beginPath();c.moveTo(start,-25);c.bezierCurveTo(start+20,-20,start+22,-3,end,-6);
+  c.lineTo(end,6);c.bezierCurveTo(start+23,3,start+21,18,start,25);c.fill();
+  dot(end,0,8,ink);
+ }
+ c.restore();
+ key.textContent=armed?&#x27;松开我&#x27;:&#x27;试着靠近&#x27;;
+ caption(force&gt;.06?&#x27;触手跟随中&#x27;:armed?&#x27;等待下一次靠近&#x27;:&#x27;静候指针&#x27;,force);
+ stage.dataset.test=[cx.toFixed(1),cy.toFixed(1),end.toFixed(1),star.style.transform].join(&#x27;|&#x27;)
+}
+function aim(e){
+ dx=e.clientX-w/2;dy=e.clientY-h/2;
+ const distance=Math.hypot(Math.max(0,Math.abs(dx)-key.offsetWidth/2),Math.max(0,Math.abs(dy)-key.offsetHeight/2));
+ force=1-soft((distance-69)/62);draw()
+}
+function release(){dx=dy=force=0;held=false;draw()}
+stage.addEventListener(&#x27;pointermove&#x27;,e=&gt;{if(e.pointerType!==&#x27;touch&#x27;||held)aim(e)});
+stage.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if(e.target===reset)return;held=true;aim(e)});
+stage.addEventListener(&#x27;pointerup&#x27;,e=&gt;{held=false;if(e.pointerType!==&#x27;mouse&#x27;)release()});
+stage.addEventListener(&#x27;pointerleave&#x27;,release);
+stage.addEventListener(&#x27;pointercancel&#x27;,release);
+key.addEventListener(&#x27;click&#x27;,()=&gt;{armed=!armed;key.setAttribute(&#x27;aria-pressed&#x27;,String(armed));if(armed){dx=Math.min(128,w*.36);dy=-67;force=1;draw()}else release()});
+reset.addEventListener(&#x27;click&#x27;,()=&gt;{armed=false;key.setAttribute(&#x27;aria-pressed&#x27;,&#x27;false&#x27;);release()});
+
+addEventListener(&#x27;resize&#x27;,screen);screen();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

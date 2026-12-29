@@ -2126,6 +2126,18 @@ https://aiross.wang/projects/component-lab
 
 - [用冰蓝蕾丝写出 Frost 花体字](https://aiross.wang/apps/component-lab/references/frost-ice-lace-script.md)
 
+- [滚动拆开音箱，再逐件装回](https://aiross.wang/apps/component-lab/references/speaker-scroll-reassembly.md)
+
+- [让照片随滚动泛起水波，融入下一屏](https://aiross.wang/apps/component-lab/references/tide-scroll-dissolve.md)
+
+- [让按钮伸出触手追随指针](https://aiross.wang/apps/component-lab/references/ink-grasp-button.md)
+
+- [悬停展开竖条山景画廊](https://aiross.wang/apps/component-lab/references/ridge-hover-gallery.md)
+
+- [用 ASCII 字符逐帧重画旋转圆环](https://aiross.wang/apps/component-lab/references/ascii-orbit-shading.md)
+
+- [滚动让点阵圆环炸开成光束](https://aiross.wang/apps/component-lab/references/ring-beam-scroll.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)

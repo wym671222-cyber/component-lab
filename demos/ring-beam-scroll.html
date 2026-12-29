@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>滚动让点阵圆环炸开成光束</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;微粒光束&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--accent:#ffbd89;--bg:#100f18}
+body{margin:0;background:var(--bg);color:#fbfaf5;font:15px/1.5 -apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,sans-serif;min-height:100vh;display:grid;align-items:center}
+main{width:min(100%,1040px);min-width:0;margin:auto;padding:clamp(16px,4vw,40px)}
+header,footer,.controls{display:flex;gap:8px;align-items:center;justify-content:space-between}
+header{margin-bottom:20px}h1{font-size:clamp(21px,3vw,32px);margin:0;line-height:1.25;letter-spacing:.02em;font-weight:550}
+small{font-size:12px;color:var(--accent)}button{border-radius:24px;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;border:1px solid #fff5;padding:8px 16px;min-height:44px;touch-action:manipulation}
+button:focus-visible,#stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer{margin-top:16px;flex-wrap:wrap}p{margin:0;color:#c1c9d3;font-size:14px;text-wrap:pretty}
+#stage{width:100%;height:clamp(216px,min(54vh,65vw),488px);position:relative}
+#stage&gt;canvas{display:block;width:100%;height:100%}
+#action{background:var(--accent);color:var(--bg);border-color:transparent}
+@media(max-width:500px){header{margin-bottom:16px}footer{gap:12px}button{padding:8px 12px}small{font-size:11px}}
+
+#stage{background:#06060e;border-radius:12px;touch-action:none;cursor:ns-resize;overflow:hidden}
+.track{position:absolute;bottom:16px;left:16px;right:16px;height:2px;background:#fff2}
+#bar{height:100%;background:var(--accent);width:0}
+
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h1&gt;微粒光束&lt;/h1&gt;&lt;small&gt;本站独立演示&lt;/small&gt;&lt;/header&gt;
+&lt;div id=&quot;stage&quot; role=&quot;slider&quot; aria-label=&quot;光束展开程度&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; tabindex=&quot;0&quot;&gt;&lt;canvas&gt;&lt;/canvas&gt;&lt;div class=&quot;track&quot;&gt;&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;footer&gt;&lt;p&gt;向下滚动或上滑散开，反向收拢。&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;action&quot;&gt;散开&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&quot;use strict&quot;;
+const stage=document.getElementById(&quot;stage&quot;), reset=document.getElementById(&quot;reset&quot;),action=document.getElementById(&quot;action&quot;);
+const reduced=matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches;
+
+const canvas=stage.querySelector(&quot;canvas&quot;),ctx=canvas.getContext(&quot;2d&quot;),bar=document.getElementById(&quot;bar&quot;);
+let progress=0,target=0,seed=159,grab=null,w,h;
+const rand=()=&gt;{seed=(seed*16807)%2147483647;return seed/2147483647};
+const pts=Array.from({length:3400},()=&gt;{
+ const ang=rand()*Math.PI*2,r=.722+.148*(rand()+rand()-.85);
+ return [Math.cos(ang)*r,Math.sin(ang)*r,2*rand()-1,(rand()-.5)*Math.pow(rand(),3),rand()*6.28,rand()];
+});
+const draw=()=&gt;{
+ const r=Math.min(h*.406,w*.365),p=progress,spread=Math.sin(p*Math.PI),mix=p*p*(3-2*p);
+ ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2-4);ctx.globalCompositeOperation=&quot;lighter&quot;;
+ const glow=ctx.createRadialGradient(0,0,0,0,0,1);glow.addColorStop(0,&quot;#ff9d4a8f&quot;);glow.addColorStop(.16,&quot;#f53d2d58&quot;);glow.addColorStop(.63,&quot;#74298228&quot;);glow.addColorStop(1,&quot;#140b3000&quot;);
+ ctx.save();ctx.scale(r*(1-mix)+mix*w*.64,r*(1-mix)+mix*h*.21);ctx.fillStyle=glow;ctx.globalAlpha=.15+.85*p;ctx.fillRect(-1,-1,2,2);ctx.restore();
+ for(const [x,y,tx,ty,phi,k] of pts){
+    const shake=spread*r*(k*.58+.12),dx=shake*Math.cos(phi+p*5),dy=shake*Math.sin(phi+p*8);
+    const X=x*r*(1-mix)+mix*tx*w*.496+dx;
+    const Y=y*r*(1-mix)+mix*ty*r*.34+dy;
+    ctx.globalAlpha=.24+.63*k;
+    ctx.fillStyle=k&gt;.84?&quot;#ffe1ac&quot;:k&gt;.45?&quot;#ff682e&quot;:k&gt;.2?&quot;#d53318&quot;:&quot;#8f63ff&quot;;
+    const sz=.58+k*1.36;
+    ctx.fillRect(X,Y,sz+mix*k**6*7,sz*(1-.46*p));
+ }
+ ctx.restore();bar.style.width=p*100+&quot;%&quot;;stage.setAttribute(&quot;aria-valuenow&quot;,Math.round(p*100));action.textContent=target&gt;=.5?&quot;收拢&quot;:&quot;散开&quot;;
+};
+const resize=()=&gt;{w=stage.clientWidth;h=stage.clientHeight;canvas.width=w*2;canvas.height=h*2;ctx.scale(2,2);draw()};
+let pending=false;
+const animate=()=&gt;{const diff=target-progress;progress=reduced||Math.abs(diff)&lt;.002?target:progress+diff*.135;draw();pending=target!==progress;if(pending)requestAnimationFrame(animate)};
+const moveTo=p=&gt;{target=Math.max(0,Math.min(1,p));if(!pending){pending=true;animate()}};
+stage.addEventListener(&quot;wheel&quot;,e=&gt;{
+ const sign=Math.sign(e.deltaY);if(!sign||e.ctrlKey||sign&gt;0&amp;&amp;target===1||sign&lt;0&amp;&amp;target===0)return;
+ e.preventDefault();moveTo(target+e.deltaY*(e.deltaMode?20:1)/360);
+},{passive:false});
+stage.addEventListener(&quot;pointerdown&quot;,e=&gt;{grab=[e.clientY,target];if(stage.hasPointerCapture(e.pointerId)===false&amp;&amp;e.isTrusted)stage.setPointerCapture(e.pointerId)});
+stage.addEventListener(&quot;pointermove&quot;,e=&gt;{if(grab)moveTo(grab[1]+(grab[0]-e.clientY)/(.7*h))});
+for(const name of [&quot;pointerup&quot;,&quot;pointercancel&quot;,&quot;lostpointercapture&quot;])stage.addEventListener(name,()=&gt;{grab=null});
+stage.addEventListener(&quot;keydown&quot;,e=&gt;{const key=e.key;if([&quot;ArrowDown&quot;,&quot;ArrowUp&quot;,&quot;Home&quot;,&quot;End&quot;].includes(key)){e.preventDefault();moveTo(key===&quot;Home&quot;?0:key===&quot;End&quot;?1:target+(key===&quot;ArrowDown&quot;?.1:-.1))}});
+action.onclick=()=&gt;moveTo(target&gt;=.5?0:1);
+reset.onclick=()=&gt;{target=progress=0;grab=null;draw()};
+addEventListener(&quot;resize&quot;,resize);resize();
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

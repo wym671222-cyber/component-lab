@@ -4934,6 +4934,147 @@ WIKI_COMPONENTS.push(...[
   }
 ]);
 
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "speaker-scroll-reassembly",
+    "name": "滚动拆开音箱，再逐件装回",
+    "en": "Speaker Scroll Reassembly",
+    "category": "网页动效",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "向下滚动，音箱沿中轴分成四层。继续向下，箱体先落座，振膜、网罩依次合拢。",
+    "prompt": "为【产品】制作滚动控制的爆炸视图。首屏显示完整产品，向下滚动时沿装配轴拉开零件，在间距最大处停留一小段滚动距离。继续向下，让每件零件按装配顺序落回相邻部件，直到恢复最初的外形。向上滚动可倒看全过程。\n\n本站独立演示采用圆柱音箱。将网罩、振膜、箱体和底座分层绘制，拆开时保留轴线。装回时以底座为起点，依次让箱体、振膜和网罩就位。让部件随视口缩放，进度、阶段名与画面同步，提供复位按钮。",
+    "promptTitle": "独立制作词 · 整理版",
+    "variants": [
+      {
+        "title": "作者原文 · 正文首个问题",
+        "text": "往下滚，产品拆成零件，再一件件合回去。这个效果叫什么？"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/speaker-scroll-reassembly.html",
+    "deferDemo": true,
+    "imageCredit": "Leo边减边设计 ·《网站设计师必懂的10种特效👌第1期》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2a869c000000001203cf81"
+  },
+  {
+    "id": "tide-scroll-dissolve",
+    "name": "让照片随滚动泛起水波，融入下一屏",
+    "en": "Tide Scroll Dissolve",
+    "category": "网页动效",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "画面先起伏，再与下一张交叠，最后恢复平静。本站用两幅自绘山湖图演示。",
+    "prompt": "在【首屏照片】和【下一屏照片】之间做一次跟随页面滚动的液态转场。向下滑时让第一张图像水波一样晃动，画面各处错开相位。再逐渐融入第二张图，把波幅平滑降到零，停在清晰的下一屏。向上滚动时沿原路径返回。\n\n本站以两幅自绘山湖图代替照片。按水平细条取样，分别改变横向与纵向偏移，画面两侧留出取样余量。让日落的山影和帆船在波纹中融入月夜，标题和操作提示保持稳定。",
+    "promptTitle": "独立制作词 · 整理版",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 3 项字幕",
+        "text": "往下面滑\n照片像水波一样晃\n然后再融入了下一屏"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/tide-scroll-dissolve.html",
+    "deferDemo": true,
+    "imageCredit": "Leo边减边设计 ·《网站设计师必懂的10种特效👌第1期》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2a869c000000001203cf81"
+  },
+  {
+    "id": "ink-grasp-button",
+    "name": "让按钮伸出触手追随指针",
+    "en": "Ink Grasp Button",
+    "category": "交互组件",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "指针刚离开按钮，墨色触手仍会跟过去。标题和周围的图形一起偏移，远离后复原。",
+    "prompt": "为【主按钮】做毒液按钮效果。指针移近时，让按钮边缘向指针伸出柔软的触手。指针越过按钮边界后，触手仍要跟随一小段距离。让标题和周围装饰朝同一方向移动，远离时收回触手并恢复页面布局。\n\n本站用曲线绘制三条墨色触手。按钮本体只轻微移动，文字保持清楚。让星形、圆环和曲线按不同幅度跟随。触屏可按住拖动，松手恢复。也能直接点按钮预览，再点复位回到初始状态。",
+    "promptTitle": "独立制作词 · 整理版",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 4 项字幕",
+        "text": "它会长出触手抓住你的鼠标\n页面其他地方也跟着你动"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/ink-grasp-button.html",
+    "deferDemo": true,
+    "imageCredit": "Leo边减边设计 ·《网站设计师必懂的10种特效👌第1期》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2a869c000000001203cf81"
+  },
+  {
+    "id": "ridge-hover-gallery",
+    "name": "悬停展开竖条山景画廊",
+    "en": "Ridge Hover Gallery",
+    "category": "网页动效",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "鼠标移到哪幅山景，那一幅就横向展开，邻图同步收窄。移出画廊后，四幅图恢复等宽。",
+    "prompt": "把【四幅山景】排成一行等高的竖条。鼠标悬停时，当前图在约 480 毫秒内平滑拉开，其他三幅同时收窄，画廊总宽度保持不变。居中裁切每幅图，让山峰始终清晰可见。\n\n指针转到相邻图片时直接切换展开对象，离开整个画廊后自动恢复等宽。键盘聚焦或触屏轻点也能展开。保留编号和复位按钮，窄屏下收起的图条仍要方便点选。",
+    "promptTitle": "本站整理版 · 悬停展开竖条山景画廊",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 7 项字幕",
+        "text": "鼠标放在一张图片上面\n就把它拉开\n其他几张挤一挤 给它让位"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/ridge-hover-gallery.html",
+    "deferDemo": true,
+    "imageCredit": "Leo边减边设计 ·《网站设计师必懂的10种特效👌第1期》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2a869c000000001203cf81"
+  },
+  {
+    "id": "ascii-orbit-shading",
+    "name": "用 ASCII 字符逐帧重画旋转圆环",
+    "en": "Ascii Orbit Shading",
+    "category": "网页动效",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "圆环转动时，每个字符随表面的明暗变化。暂停后逐帧查看，可以看清轮廓、遮挡和高光的变化。",
+    "prompt": "把【旋转圆环】画成等宽 ASCII 字符动画。每帧计算曲面的朝向、投影和遮挡，为网格中可见的点选择疏密不同的字符，用色阶加强明暗。每次清空画布，再按新位置和亮度重画字符。\n\n保持圆环居中，按可用空间调整网格密度。显示当前帧号，提供暂停、播放、下一帧和复位按钮。复位停在第零帧，开启减少动态效果时静止起步。",
+    "promptTitle": "本站整理版 · 用 ASCII 字符逐帧重画旋转圆环",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 8 项字幕",
+        "text": "每一帧都用字符重画"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/ascii-orbit-shading.html",
+    "deferDemo": true,
+    "imageCredit": "Leo边减边设计 ·《网站设计师必懂的10种特效👌第1期》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2a869c000000001203cf81"
+  },
+  {
+    "id": "ring-beam-scroll",
+    "name": "滚动让点阵圆环炸开成光束",
+    "en": "Ring Beam Scroll",
+    "category": "网页动效",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "圆环由微小亮点组成。滚动时，亮点先抖动散开，再聚成横贯画面的光束。反向操作可还原圆环。",
+    "prompt": "用细小发光粒子勾勒【圆环】，让每个点都有固定的初始坐标、扩散方向和光束落点。向下滚动时，用滚动量控制变化进度。前半段让亮点向四周抖散，后半段逐渐收窄纵向距离，把亮点汇聚到水平光束上。\n\n反向滚动时沿原路收回。触屏上滑展开、下滑还原，也可用散开和收拢按钮切换。显示进度，复位时每个点都回到原位。",
+    "promptTitle": "本站整理版 · 滚动让点阵圆环炸开成光束",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 10 项字幕",
+        "text": "图片用很小的点画出来\n一滚动就炸成了一道光"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/ring-beam-scroll.html",
+    "deferDemo": true,
+    "imageCredit": "Leo边减边设计 ·《网站设计师必懂的10种特效👌第1期》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2a869c000000001203cf81"
+  }
+]);
+
 for (const entry of WIKI_COMPONENTS) {
   entry.provenance = {
     person: 'https://aiross.wang/#ross-wang', name: '王怡茗', alternateName: 'Ross Wang', account: 'AI战略小咨询',

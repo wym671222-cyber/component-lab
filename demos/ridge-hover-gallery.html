@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>悬停展开竖条山景画廊</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;山脊手风琴&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--accent:#e7d5bc;--bg:#121b21}
+body{margin:0;background:var(--bg);color:#fbfaf5;font:15px/1.5 -apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,sans-serif;min-height:100vh;display:grid;align-items:center}
+main{width:min(100%,1040px);min-width:0;margin:auto;padding:clamp(16px,4vw,40px)}
+header,footer,.controls{display:flex;gap:8px;align-items:center;justify-content:space-between}
+header{margin-bottom:20px}h1{font-size:clamp(21px,3vw,32px);margin:0;line-height:1.25;letter-spacing:.02em;font-weight:550}
+small{font-size:12px;color:var(--accent)}button{border-radius:24px;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;border:1px solid #fff5;padding:8px 16px;min-height:44px;touch-action:manipulation}
+button:focus-visible,#stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer{margin-top:16px;flex-wrap:wrap}p{margin:0;color:#c1c9d3;font-size:14px;text-wrap:pretty}
+#stage{width:100%;height:clamp(216px,min(54vh,65vw),488px);position:relative}
+#stage&gt;canvas{display:block;width:100%;height:100%}
+#action{background:var(--accent);color:var(--bg);border-color:transparent}
+@media(max-width:500px){header{margin-bottom:16px}footer{gap:12px}button{padding:8px 12px}small{font-size:11px}}
+
+#stage{display:flex;gap:8px;height:clamp(304px,57vh,480px)}
+.peak{position:relative;overflow:hidden;isolation:isolate;border:0;min-width:0;padding:0;flex:1 1 0%;transition:flex-grow .48s cubic-bezier(.22,.7,.26,1);border-radius:8px;background:#30404a}
+.peak[aria-pressed=true]{flex-grow:4.6}
+.peak canvas{position:absolute;height:100%;width:auto;left:50%;top:0;transform:translateX(-50%);z-index:-1}
+.peak span{display:block;position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font:14px/1.4 Menlo,monospace;color:#fff}
+@media(max-width:520px){#stage{gap:4px}.peak[aria-pressed=true]{flex-grow:3.15}.peak span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.peak{transition:none}}
+
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h1&gt;山脊手风琴&lt;/h1&gt;&lt;small&gt;本站独立演示&lt;/small&gt;&lt;/header&gt;
+&lt;div id=&quot;stage&quot; role=&quot;group&quot; aria-label=&quot;山景画廊&quot;&gt;&lt;/div&gt;
+&lt;footer&gt;&lt;p&gt;悬停展开，移出收回。触屏轻点切换。&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&quot;use strict&quot;;
+const stage=document.getElementById(&quot;stage&quot;), reset=document.getElementById(&quot;reset&quot;),action=document.getElementById(&quot;action&quot;);
+const reduced=matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches;
+
+const palettes=[
+ [&quot;#40759f&quot;,&quot;#ffedcd&quot;,&quot;#fff8cf&quot;,&quot;#d4f5f7&quot;,&quot;#91abba&quot;,&quot;#506c83&quot;,&quot;#23465e&quot;,&quot;#112537&quot;],
+ [&quot;#b95847&quot;,&quot;#ffdc9b&quot;,&quot;#fff6bc&quot;,&quot;#ffefcf&quot;,&quot;#f8b476&quot;,&quot;#ae665e&quot;,&quot;#713849&quot;,&quot;#2a2333&quot;],
+ [&quot;#08375d&quot;,&quot;#7bcecf&quot;,&quot;#f9f9cd&quot;,&quot;#acf7e8&quot;,&quot;#599caa&quot;,&quot;#207486&quot;,&quot;#154761&quot;,&quot;#0b2139&quot;],
+ [&quot;#4b436a&quot;,&quot;#faac9b&quot;,&quot;#fff1d3&quot;,&quot;#eedbe8&quot;,&quot;#c497b8&quot;,&quot;#8f6c9e&quot;,&quot;#504770&quot;,&quot;#1d203d&quot;]
+];
+const names=[&quot;晴雪&quot;,&quot;残照&quot;,&quot;月升&quot;,&quot;暮霭&quot;],panels=[];
+const selectPeak=k=&gt;panels.forEach((p,i)=&gt;p.setAttribute(&quot;aria-pressed&quot;,String(i===k)));
+const landscape=(canvas,i)=&gt;{
+ const c=canvas.getContext(&quot;2d&quot;),p=palettes[i];
+ canvas.width=1920;canvas.height=960;c.scale(2,2);
+ let seed=8473+i*309;
+ const rnd=()=&gt;{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const polygon=(color,points)=&gt;{
+    c.fillStyle=color;c.beginPath();for(const [x,y] of points)c.lineTo(x,y);c.closePath();c.fill();
+ };
+ const sky=c.createLinearGradient(0,0,0,320);sky.addColorStop(0,p[0]);sky.addColorStop(1,p[1]);
+ c.fillStyle=sky;c.fillRect(0,0,960,480);
+ if(i&gt;=2){for(let k=0;k&lt;150;k++){c.fillStyle=&quot;#fff9&quot;;c.fillRect(960*rnd(),150*rnd(),1,1)}}
+ const x=480+[18,-14,9,-19][i],y=[110,89,101,80][i];
+ c.fillStyle=p[2];c.beginPath();c.arc(x,y,[21,42,23,35][i],0,Math.PI*2);c.fill();
+ for(let k=0;k&lt;26;k++){c.fillStyle=&quot;#fffae138&quot;;c.fillRect(960*rnd(),125+110*rnd(),22+140*rnd(),1+rnd()*2)}
+ const ridge=(x,y,x2,y2,rough)=&gt;{
+    if(x2-x&lt;4) return [[x,y]];
+    const mx=(x+x2)/2,my=(y+y2)/2+(rnd()-.5)*rough;
+    return [...ridge(x,y,mx,my,rough*.57),...ridge(mx,my,x2,y2,rough*.57)];
+ };
+ const line=(points,color,rough)=&gt;{
+    let pts=[];for(let j=1;j&lt;points.length;j++)pts.push(...ridge(...points[j-1],...points[j],rough));
+    polygon(color,[...pts,points.at(-1),[960,480],[0,480]]);
+ };
+ line([[0,230],[305,167],[483,230],[691,150],[960,222]],p[4],86);
+ const tx=480+[-13,7,-14,10][i],ty=[154,181,142,184][i];
+ line([[0,269],[240,229],[360,274],[tx,ty],[577,258],[709,191],[960,290]],p[5],49);
+ const summit=[tx,ty];
+ for(let j=0;j&lt;32;j++){
+   const a=tx-111+j*7,b=ty+90+Math.abs(j-16)*2;
+   polygon(j&lt;16?(j%3===1?p[3]:p[4]):(j%3===1?p[4]:p[5]),[summit,[a+9,b],[a,b+18*rnd()]]);
+ }
+ for(let j=0;j&lt;16;j++){
+   const a=tx-94+j*12,b=ty+58+Math.abs(j-8)*4;
+   polygon(j&lt;9?p[3]:p[4],[summit,[a,b-26*rnd()],[a+9,b*rnd()*.18+b*.87]]);
+ }
+ line([[0,268],[310,237],[480,315+i*7],[725,228],[960,315]],p[6],52);
+ for(let j=0;j&lt;6;j++){c.fillStyle=&quot;#fff1&quot;;c.fillRect(300+rnd()*250,321+rnd()*27,rnd()*200,2)}
+ const floor=x=&gt;352+23*Math.sin(x*.013+i*4)+16*Math.cos(x*.029+1);
+ let pts=[];for(let a=0;a&lt;=960;a+=3)pts.push([a,floor(a)]);polygon(p[7],[...pts,[960,480],[0,480]]);
+ for(let j=0;j&lt;420;j++){const a=960*rnd(),b=floor(a)+6,h=4+rnd()**3*48;for(let l=0;l&lt;3;l++){const s=h*(.085+.04*l);polygon(p[7],[[a,b-h*(1-.25*l)],[a-s,b-h*(.5-.25*l)],[a+s,b-h*(.5-.25*l)]])}}
+};
+palettes.forEach((p,i)=&gt;{
+ const panel=document.createElement(&quot;button&quot;),canvas=document.createElement(&quot;canvas&quot;),label=document.createElement(&quot;span&quot;);
+ panel.className=&quot;peak&quot;;panel.setAttribute(&quot;aria-label&quot;,names[i]);label.textContent=&quot;0&quot;+(i+1);panel.append(canvas,label);stage.append(panel);panels.push(panel);
+ landscape(canvas,i);panel.addEventListener(&quot;pointerenter&quot;,e=&gt;{if(e.pointerType===&quot;mouse&quot;)selectPeak(i)});
+ panel.addEventListener(&quot;click&quot;,()=&gt;selectPeak(i));panel.addEventListener(&quot;focus&quot;,()=&gt;selectPeak(i));
+});
+stage.addEventListener(&quot;pointerleave&quot;,e=&gt;{if(e.pointerType===&quot;mouse&quot;)selectPeak(-1)});
+stage.addEventListener(&quot;focusout&quot;,e=&gt;{if(!stage.contains(e.relatedTarget))selectPeak(-1)});
+stage.addEventListener(&quot;keydown&quot;,e=&gt;{if(e.key===&quot;Escape&quot;)selectPeak(-1)});
+reset.onclick=()=&gt;selectPeak(-1);selectPeak(-1);
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让照片随滚动泛起水波，融入下一屏</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;山影入潮&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;color:#fff6df;background:#283445;font-family:-apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,sans-serif;height:300vh;overscroll-behavior:none}
+main{position:fixed;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,5vmin,56px);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{align-items:flex-start}h1{font-size:clamp(24px,4.6vmin,48px);line-height:1.16;letter-spacing:0;margin:8px 0 0;text-wrap:balance;font-weight:640}
+p{margin:0;line-height:1.5;font-size:clamp(14px,2.1vmin,18px)}small,.num{font:500 clamp(12px,1.6vmin,15px)/1.4 ui-monospace,monospace;letter-spacing:.06em}small{display:block;letter-spacing:.02em}
+button{font:inherit;font-size:14px;min-height:44px;border:1px solid currentColor;border-radius:36px;padding:0 20px;background:transparent;color:inherit;cursor:pointer;flex:none}button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+footer{display:block}#state{font-size:clamp(18px,3vmin,32px);font-weight:580;line-height:1.3}
+#rail{height:3px;background:#ffffff52;margin:12px 0 8px}#fill{background:#ffdfad;height:100%;transform-origin:left}
+@media(max-height:500px){main{padding:12px 16px}h1{font-size:20px;margin-top:4px}#state{font-size:16px}#rail{margin:6px 0}small{font-size:11px}}
+header,footer{text-shadow:0 1px 8px #05102277}button{background:#14233c40}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;main id=&quot;stage&quot; data-mode=&quot;scroll&quot;&gt;&lt;canvas id=&quot;art&quot; aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;
+&lt;header&gt;&lt;div&gt;&lt;small&gt;03  /  TIDE 　本站独立演示&lt;/small&gt;&lt;h1&gt;山影入潮&lt;/h1&gt;&lt;/div&gt;&lt;button id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/header&gt;
+
+&lt;footer&gt;&lt;div class=&quot;line&quot;&gt;&lt;div id=&quot;state&quot;&gt;&lt;/div&gt;&lt;div class=&quot;num&quot; id=&quot;value&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div id=&quot;rail&quot;&gt;&lt;div id=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;向下滚动，看暮色随波纹融入夜幕。&lt;/p&gt;&lt;/footer&gt;&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const get=id=&gt;document.getElementById(id),stage=get(&#x27;stage&#x27;),art=get(&#x27;art&#x27;),state=get(&#x27;state&#x27;),value=get(&#x27;value&#x27;),reset=get(&#x27;reset&#x27;),fill=get(&#x27;fill&#x27;),c=art.getContext(&#x27;2d&#x27;);
+const clamp=x=&gt;Math.max(0,Math.min(1,x)),ease=t=&gt;t*t*(3-2*t),soft=x=&gt;ease(clamp(x)),tau=Math.PI*2;
+let w=0,h=0,room=0,middle=0;
+function screen(){
+ w=stage.clientWidth;h=stage.clientHeight;
+ const pixel=Math.min(2,devicePixelRatio||1,2200/Math.max(w,h));
+ art.width=Math.round(w*pixel);art.height=Math.round(h*pixel);
+ c.setTransform(art.width/w,0,0,art.height/h,0,0);
+ const first=document.querySelector(&#x27;header&#x27;).getBoundingClientRect().bottom;
+ const last=document.querySelector(&#x27;footer&#x27;).getBoundingClientRect().top;
+ middle=(first+last)/2;room=last-first;resizeArt();draw()
+}
+function caption(label,p){
+ state.textContent=label;value.textContent=Math.round(p*100)+&#x27;%&#x27;;fill.style.transform=&#x27;scaleX(&#x27;+p+&#x27;)&#x27;;
+}
+const progress=()=&gt;clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-h));
+
+let screens=[];
+function paint(n){
+ const layer=document.createElement(&#x27;canvas&#x27;);
+ const margin=Math.ceil(art.width*.076);
+ const W=layer.width=art.width+2*margin,H=layer.height=art.height;
+ const g=layer.getContext(&#x27;2d&#x27;);
+ let seed=n?831:917;
+ const random=()=&gt;{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const sunset=[&#x27;#342c52&#x27;,&#x27;#bf5f4f&#x27;,&#x27;#fdac64&#x27;,&#x27;#fee7b2&#x27;],evening=[&#x27;#0b162d&#x27;,&#x27;#194563&#x27;,&#x27;#77aac3&#x27;,&#x27;#c2e9ec&#x27;];
+ const tones=n?evening:sunset,lake=.64*H;
+ const sky=g.createLinearGradient(0,0,0,lake);
+ tones.forEach((v,i)=&gt;sky.addColorStop(i/3,v));g.fillStyle=sky;g.fillRect(0,0,W,H);
+ const sx=W*(n?.35:.66),sy=H*(n?.28:.32),r=Math.min(W,H)*(n?.047:.087);
+ const glow=g.createRadialGradient(sx,sy,r*.5,sx,sy,r*3);
+ glow.addColorStop(0,&#x27;#fffad660&#x27;);glow.addColorStop(1,&#x27;#fffad600&#x27;);
+ g.fillStyle=glow;g.fillRect(0,0,W,H);
+ if(n)for(let j=0;j&lt;220;j++){g.globalAlpha=random()*.8;g.fillStyle=&#x27;#dbf1ff&#x27;;g.fillRect(random()*W,random()*H*.46,1.8,1.8)}
+ g.globalAlpha=1;g.fillStyle=n?&#x27;#efffea&#x27;:&#x27;#fff1b8&#x27;;g.beginPath();g.arc(sx,sy,r,0,tau);g.fill();
+ const hills=n?[&#x27;#6889a3&#x27;,&#x27;#3d6281&#x27;,&#x27;#264766&#x27;,&#x27;#0b2b46&#x27;]:[&#x27;#dd845d&#x27;,&#x27;#ad5650&#x27;,&#x27;#75383e&#x27;,&#x27;#342338&#x27;];
+ hills.forEach((tone,j)=&gt;{
+  g.fillStyle=tone;g.beginPath();g.moveTo(0,lake);
+  let jitter=0;
+  for(let x=0;x&lt;=W;x+=1){
+   const t=(n?1-x/W:x/W),ph=1.47*j+.7;
+   jitter=.925*jitter+(random()-.5)*.002;
+   const ridge=H*(.434+j*.062+.05*Math.sin(t*6+ph)+.025*Math.sin(t*17+ph)+.009*Math.cos(t*48-ph)+jitter);
+   g.lineTo(x,Math.min(lake,ridge));
+  }
+  g.lineTo(W,lake);g.closePath();g.fill();
+ });
+ g.save();g.beginPath();g.rect(0,lake,W,H-lake);g.clip();g.translate(0,2*lake);g.scale(1,-1);g.drawImage(layer,0,0);g.restore();
+ for(let y=Math.ceil(lake);y&lt;H;y+=2){
+   const z=(y-lake)/(H-lake);
+   const dx=(random()-.5)*W*(.021+z*.07);
+   g.drawImage(layer,0,y,W,2,dx,y,W,2);
+   g.fillStyle=n?&#x27;#09223469&#x27;:&#x27;#602d3f64&#x27;;g.fillRect(0,y,W,2);
+   g.fillStyle=n?&#x27;#daedff44&#x27;:&#x27;#ffde9366&#x27;;const light= (random()-.5)*r*(.8+z);
+   if(random()&gt;.3)g.fillRect(sx+light,y,r*random()*.9,1.4);
+ }
+ g.fillStyle=n?&#x27;#081728&#x27;:&#x27;#2b1e2a&#x27;;const a=n?.638:.365,b=.762;
+ g.save();g.translate(W*a,H*b);const size=Math.min(W,H)/780;g.scale(size,size);
+ g.beginPath();g.moveTo(-66,0);g.lineTo(60,0);g.lineTo(43,10);g.lineTo(-43,10);g.fill();
+ g.fillRect(4,-114,2,116);g.fillStyle=n?&#x27;#95bbc3&#x27;:&#x27;#ffe2aa&#x27;;g.beginPath();g.moveTo(1,-105);g.lineTo(1,-5);g.lineTo(-52,-5);g.quadraticCurveTo(-24,-47,1,-105);g.fill();
+ g.beginPath();g.moveTo(11,-87);g.lineTo(11,-6);g.lineTo(45,-6);g.fill();g.restore();
+ const fade=g.createLinearGradient(0,0,0,H);fade.addColorStop(0,&#x27;#14162cbb&#x27;);fade.addColorStop(.29,&#x27;#13172f00&#x27;);fade.addColorStop(.72,&#x27;#13172f00&#x27;);fade.addColorStop(1,&#x27;#06142def&#x27;);
+ g.fillStyle=fade;g.fillRect(0,0,W,H);
+ return {layer,margin}
+}
+function resizeArt(){screens=[paint(0),paint(1)]}
+function draw(){
+ const p=progress(),wave=Math.sin(p*Math.PI)**1.35,blend=soft((p-.31)/.55);
+ c.save();c.setTransform(1,0,0,1,0,0);
+ const H=art.height,W=art.width;
+ screens.forEach(({layer,margin},i)=&gt;{
+  if((i===0&amp;&amp;blend===1)||(i===1&amp;&amp;blend===0))return;
+  c.globalAlpha=i?blend:1;
+  if(wave&lt;.002){c.drawImage(layer,-margin,0);return}
+  for(let y=0;y&lt;H;y+=2){
+   const u=y/H,k=u*25-p*18+i*2.2;
+   const ox=margin*wave*(.68*Math.sin(k)+.26*Math.sin(2.44*k+p*5));
+   const oy=Math.sin(k*.68+p*4)*H*.029*wave*Math.sin(Math.PI*u);
+   c.drawImage(layer,margin+ox,y+oy,W,2,0,y,W,2)
+  }
+ });
+ c.restore();
+ caption(p&lt;.02?&#x27;日落之前&#x27;:p&lt;.31?&#x27;暮色起伏&#x27;:p&lt;.86?&#x27;日月交叠&#x27;:p&lt;.98?&#x27;潮水渐平&#x27;:&#x27;月上湖心&#x27;,p);
+ stage.dataset.test=[wave.toFixed(3),blend.toFixed(3)].join(&#x27;,&#x27;)
+}
+
+addEventListener(&#x27;scroll&#x27;,draw,{passive:true});
+reset.addEventListener(&#x27;click&#x27;,()=&gt;{scrollTo(0,0);draw()});
+
+addEventListener(&#x27;resize&#x27;,screen);screen();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

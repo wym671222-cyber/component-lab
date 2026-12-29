@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用 ASCII 字符逐帧重画旋转圆环</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;ASCII 轨道&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--accent:#a5ffca;--bg:#0d1d1c}
+body{margin:0;background:var(--bg);color:#fbfaf5;font:15px/1.5 -apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,sans-serif;min-height:100vh;display:grid;align-items:center}
+main{width:min(100%,1040px);min-width:0;margin:auto;padding:clamp(16px,4vw,40px)}
+header,footer,.controls{display:flex;gap:8px;align-items:center;justify-content:space-between}
+header{margin-bottom:20px}h1{font-size:clamp(21px,3vw,32px);margin:0;line-height:1.25;letter-spacing:.02em;font-weight:550}
+small{font-size:12px;color:var(--accent)}button{border-radius:24px;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;border:1px solid #fff5;padding:8px 16px;min-height:44px;touch-action:manipulation}
+button:focus-visible,#stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer{margin-top:16px;flex-wrap:wrap}p{margin:0;color:#c1c9d3;font-size:14px;text-wrap:pretty}
+#stage{width:100%;height:clamp(216px,min(54vh,65vw),488px);position:relative}
+#stage&gt;canvas{display:block;width:100%;height:100%}
+#action{background:var(--accent);color:var(--bg);border-color:transparent}
+@media(max-width:500px){header{margin-bottom:16px}footer{gap:12px}button{padding:8px 12px}small{font-size:11px}}
+
+#stage{background:#031411;border-radius:12px;isolation:isolate}
+output{position:absolute;bottom:12px;right:16px;color:#86b8a8;font:12px Menlo,monospace}
+
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h1&gt;ASCII 轨道&lt;/h1&gt;&lt;small&gt;本站独立演示&lt;/small&gt;&lt;/header&gt;
+&lt;div id=&quot;stage&quot;&gt;&lt;canvas aria-label=&quot;等宽字符组成的旋转圆环&quot;&gt;&lt;/canvas&gt;&lt;output&gt;&lt;/output&gt;&lt;/div&gt;
+&lt;footer&gt;&lt;p&gt;每帧用字符重画。暂停后可逐帧查看。&lt;/p&gt;&lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;step&quot;&gt;下一帧&lt;/button&gt;&lt;button id=&quot;action&quot;&gt;暂停&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&quot;use strict&quot;;
+const stage=document.getElementById(&quot;stage&quot;), reset=document.getElementById(&quot;reset&quot;),action=document.getElementById(&quot;action&quot;);
+const reduced=matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches;
+
+const canvas=stage.querySelector(&quot;canvas&quot;),ctx=canvas.getContext(&quot;2d&quot;),meter=stage.querySelector(&quot;output&quot;),step=document.getElementById(&quot;step&quot;);
+const chars=&quot;.,-:;!+~=x*oO8#%$&quot;;
+let frame=0,playing=!reduced,w,h,last=0;
+const draw=()=&gt;{
+ const dx=Math.max(4.5,Math.min(7.2,w/104)),dy=dx*1.44;
+ const cols=Math.floor(w/dx),rows=Math.floor(h/dy),radius=Math.min(h*.365,w*.31);
+ const z=new Float32Array(rows*cols).fill(-3),light=new Int8Array(rows*cols).fill(-1);
+ const a=.86+.82*Math.sin(frame*.037),b=frame*.018+.29;
+ const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ for(let i=0;i&lt;280;i++){
+   const u=i*Math.PI/140,cu=Math.cos(u),su=Math.sin(u);
+   for(let j=0;j&lt;92;j++){
+     const v=j*Math.PI/46,cv=Math.cos(v),sv=Math.sin(v),r=.71+.285*cv;
+     const x=r*cu,y=r*su*ca-.285*sv*sa,d=r*su*sa+.285*sv*ca;
+     const scale=radius*3.6/(3.6-d);
+     const col=Math.floor(cols/2+scale*(cb*x-sb*y)/dx),row=Math.floor(rows/2+scale*(sb*x+cb*y)/dy);
+     if(col&lt;0||col&gt;=cols||row&lt;0||row&gt;=rows)continue;
+     const k=col+row*cols;
+     if(d&lt;=z[k])continue;
+     z[k]=d;
+     const nx=cv*cu,ny=cv*su*ca-sv*sa,nz=cv*su*sa+sv*ca;
+     const value=.5+.5*(-.38*(cb*nx-sb*ny)-.65*(sb*nx+cb*ny)+.65*nz);
+     light[k]=Math.min(chars.length-1,Math.max(0,Math.floor(value*chars.length)));
+   }
+ }
+ ctx.clearRect(0,0,w,h);ctx.font=(dx*1.53)+&quot;px Menlo,monospace&quot;;ctx.textBaseline=&quot;middle&quot;;ctx.textAlign=&quot;center&quot;;
+ for(let k=0;k&lt;light.length;k++){
+   const v=light[k];if(v&lt;0)continue;
+   ctx.fillStyle=[&quot;#3b8376&quot;,&quot;#46bc9f&quot;,&quot;#88edd0&quot;,&quot;#c3ffbb&quot;,&quot;#fbffd9&quot;][Math.floor(v*5/chars.length)];
+   ctx.fillText(chars[v],(w-cols*dx)/2+(k%cols+.5)*dx,(h-rows*dy)/2+(Math.floor(k/cols)+.5)*dy);
+ }
+ meter.textContent=&quot;F &quot;+String(frame).padStart(3,&quot;0&quot;);
+};
+const resize=()=&gt;{w=stage.clientWidth;h=stage.clientHeight;canvas.width=2*w;canvas.height=2*h;ctx.scale(2,2);draw()};
+const toggle=v=&gt;{playing=v;action.textContent=playing?&quot;暂停&quot;:&quot;播放&quot;};
+const tick=t=&gt;{if(playing&amp;&amp;t-last&gt;=50){last=t;frame++;draw()} requestAnimationFrame(tick)};
+action.onclick=()=&gt;toggle(!playing);
+step.onclick=()=&gt;{toggle(false);frame++;draw()};
+reset.onclick=()=&gt;{toggle(false);frame=0;draw()};
+resize();toggle(playing);addEventListener(&quot;resize&quot;,resize);requestAnimationFrame(tick);
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>
