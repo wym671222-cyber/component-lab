@@ -2092,6 +2092,32 @@ WIKI_COMPONENTS.push(...[
   }
 ]);
 
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "six-palettes-60-30-10",
+    "name": "按 60%、30%、10% 比较六组网页配色",
+    "en": "Six Palettes 60 30 10",
+    "category": "演示组件",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "切换六组网页配色，对照图例核验主色、辅助色与强调色的面积占比。比例和色名取自 A BLUE DOT 🔵 的公开正文，色号与角色分配由本站试配。",
+    "prompt": "用三个等高、紧贴的色块比较网页配色。主色占 60%，辅助色占 30%，强调色占 10%。把色名、试配色号和实测比例放在色块外，便于检查各色的面积。\n\n按主色、辅助色、强调色的顺序提供六组试配方案。\n1. 玫红、奶油黄、深宝蓝\n2. 翠绿、象牙白、朱红\n3. 亮宝蓝、纯白、酸橙绿\n4. 海军蓝、奶油色、珊瑚红\n5. 午夜黑、纯白、酸橙绿\n6. 森林绿、沙米色、电光紫\n\n选择方案后同步更新色块和图例。保留复位按钮，能回到第一组。在窄屏上把图例改成纵向排列。标明色号和角色分配均由演示者试配。",
+    "promptTitle": "六组配色对照（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 正文配色比例与六组色名",
+        "text": "主色占60%、辅助色30%、剩下10%，留给亮眼的强调色\n\t\n1️⃣玫红+奶油黄+深宝蓝\n2️⃣翠绿+象牙白+朱红\n3️⃣亮宝蓝+纯白+酸橙绿\n4️⃣海军蓝+奶油色+珊瑚红\n5️⃣午夜黑+纯白+酸橙绿\n6️⃣森林绿+沙米色+电光紫"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/six-palettes-60-30-10.html",
+    "deferDemo": true,
+    "imageCredit": "A BLUE DOT 🔵 ·《审美提升｜让你的网站设计更吸睛》 · 本站独立演示 https://www.xiaohongshu.com/explore/6afdb0a6000000001f014634"
+  }
+]);
+
 for (const entry of WIKI_COMPONENTS) {
   entry.provenance = {
     person: 'https://aiross.wang/#ross-wang', name: '王怡茗', alternateName: 'Ross Wang', account: 'AI战略小咨询',

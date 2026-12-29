@@ -1914,6 +1914,8 @@ https://aiross.wang/projects/component-lab
 
 - [用逐行缩进的细笔行草生成手札题字](https://aiross.wang/apps/component-lab/references/tea-and-days-title.md)
 
+- [按 60%、30%、10% 比较六组网页配色](https://aiross.wang/apps/component-lab/references/six-palettes-60-30-10.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
