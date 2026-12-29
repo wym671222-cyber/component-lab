@@ -1,0 +1,425 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用 Anime.js 展开卡片详情，每隔 65 毫秒显示一项内容</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src &#x27;none&#x27;; connect-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;风景手札 · 从卡片展开详情&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: #F3F4F1;
+  color: #1C2326;
+  font-family: &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+h1, h2, p { margin: 0; }
+main { max-width: 1040px; margin: 0 auto; padding: 56px 32px; }
+h1 { font-size: 36px; line-height: 1.3; }
+.notice { margin-top: 12px; font-weight: 600; }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+}
+.status { min-width: 0; color: #4C575B; font-variant-numeric: tabular-nums; }
+button { color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #1D5FD1; outline-offset: 3px; }
+.reset, .close {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid #1C2326;
+  border-radius: 8px;
+}
+.reset { flex: none; background: transparent; }
+.close { justify-self: start; margin-top: 12px; background: #1C2326; color: #FFFFFF; }
+.stage { display: grid; min-height: 380px; margin-top: 16px; }
+.list, .panel { grid-area: 1 / 1; min-width: 0; }
+.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.stage[data-state=&quot;open&quot;] .list { visibility: hidden; }
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: #FFFFFF;
+  text-align: left;
+}
+.thumb { display: block; flex: 1; width: 100%; min-height: 200px; }
+.label { display: block; padding: 16px 20px 20px; }
+.label strong, .label span { display: block; }
+.label strong { font-size: 18px; }
+.label span { color: #4C575B; font-size: 14px; }
+.panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+.media { min-height: 200px; transform-origin: 0 0; }
+.copy {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 40px;
+}
+.copy h2 { font-size: 28px; line-height: 1.35; }
+.copy p { color: #4C575B; }
+.lake {
+  background:
+    radial-gradient(ellipse 10% 14% at 70% 28%, #FFF3D1 98%, transparent 100%),
+    linear-gradient(to bottom, #C4DBE2 0% 50%, #557F8D 50% 58%, #8FB5C0 58% 100%);
+}
+.dune {
+  background:
+    radial-gradient(ellipse 70% 40% at 15% 100%, #A94B2B 99%, transparent 100%),
+    radial-gradient(ellipse 80% 46% at 88% 105%, #D06F38 99%, transparent 100%),
+    radial-gradient(ellipse 13% 18% at 55% 46%, #FFF0C9 98%, transparent 100%),
+    linear-gradient(to bottom, #F5C57D, #EF9F5B);
+}
+.harbor {
+  background:
+    radial-gradient(ellipse 9% 12% at 74% 24%, #F5E6B8 98%, transparent 100%),
+    linear-gradient(#F0E3CF, #F0E3CF) 28% 62% / 7% 46% no-repeat,
+    linear-gradient(to bottom, #17264A 0% 70%, #2F5573 70% 100%);
+}
+.copy p, .params { text-wrap: balance; }
+.notice span { white-space: nowrap; }
+.params { margin-top: 24px; color: #4C575B; font-size: 14px; }
+@media (max-width: 700px) {
+  main { padding: 32px 16px; }
+  h1 { font-size: 26px; }
+  .toolbar { align-items: flex-start; flex-direction: column; gap: 12px; margin-top: 24px; }
+  .stage { min-height: 0; }
+  .list { grid-template-columns: minmax(0, 1fr); align-self: start; gap: 12px; }
+  .card { flex-direction: row; min-height: 112px; }
+  .thumb { flex: 0 0 96px; width: 96px; min-height: 112px; }
+  .label { flex: 1; min-width: 0; align-self: center; padding: 12px 16px; }
+  .panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: 200px 1fr; }
+  .copy { align-content: start; padding: 24px 20px; }
+  .copy h2 { font-size: 24px; }
+  .notice { font-size: 15px; }
+}
+@media (max-width: 360px) {
+  main { padding-top: 24px; }
+  .panel { grid-template-rows: 176px 1fr; }
+  .media { min-height: 176px; }
+}
+
+body { background:#f4f3ed; color:#192f36; line-height:1.6; }
+main { padding-top:40px; padding-bottom:32px; }
+h1,.label strong,.copy h2 { font-family:&quot;Songti SC&quot;,&quot;STSong&quot;,serif; font-weight:700; letter-spacing:.04em; }
+.notice,.credit,.params,.status,.label span,.copy p {color:#435e62;}
+.notice {font-weight:400;margin-top:8px;text-wrap:pretty;}
+.card,.panel { background:#fffefb;box-shadow:0 1px 2px #1a251c14,0 10px 24px #11262909; }
+.card { border:1px solid #15262b0c; }
+.label strong {font-size:21px;}
+.label span {margin-top:4px;}
+.label{padding-block:16px;}
+.toolbar {margin-top:24px;font-size:14px;}
+.close {background:#154e4e;border-color:#154e4e; }
+.reset {border-color:#9cb7b2;}
+.reset:hover,.reset:focus-visible {background:#ddede9;}
+.close:hover,.close:focus-visible {background:#0f393b;}
+.card:hover,.card:focus-visible {outline:2px solid #30756b;outline-offset:3px;}
+.thumb, .media {position:relative;overflow:hidden;isolation:isolate;}
+.lake {background:
+  radial-gradient(ellipse 28% 1.2% at 67% 64%,#ffecd5ad 0%,transparent 100%),
+  radial-gradient(ellipse 12% 2.5% at 68% 74%,#ffe6ccaa,transparent 100%),
+  linear-gradient(transparent 54%, #b0d6d6 54%, #6099a3 98%),
+  radial-gradient(circle at 68% 34%,#fff2cc 0% 10%,transparent 10.5%),
+  linear-gradient(#86b7bf,#f2dfbf 54%);}
+.lake::before,.lake::after {content:&quot;&quot;;position:absolute;inset:0; background:#326d81a8;clip-path:polygon(0% 29%,18% 42%,25% 38%,54% 50%,81% 36%,100% 41%,100% 54%,0% 54%);}
+.lake::after{background:#174959cf; clip-path:polygon(0% 40%,40% 53%,50% 48%,69% 54%,100% 44%,100% 55%,0% 55%);}
+.harbor {background:
+ radial-gradient(circle at 74% 26%,#fcecc3 0% 7%,transparent 7.2%),
+ radial-gradient(ellipse 32% 2% at 72% 82%,#9daaba,transparent 100%),
+ linear-gradient(#14264a,#395581 69%,#194561 69%,#142845);}
+.harbor::before{content:&quot;&quot;;position:absolute;inset:0;background:#fff0c8;clip-path:polygon(22% 72%,25% 44%,24% 44%,24% 42%,25% 42%,25% 36%,23% 36%,28% 32%,33% 36%,31% 36%,31% 42%,32% 42%,32% 44%,31% 44%,34% 72%);}
+.harbor::after{content:&quot;&quot;;position:absolute;inset:0;background:#0a1c34;clip-path:polygon(0 61%,33% 69%,61% 76%,47% 78%,0% 75%);}
+.dune {background:
+ radial-gradient(ellipse 86% 46% at 6% 108%,#87392e 99.6%,transparent 100%),
+ radial-gradient(ellipse 84% 52% at 95% 101%,#bc5635 99.6%,transparent 100%),
+ radial-gradient(ellipse 94% 51% at 15% 100%,#e88d49 99.6%,transparent 100%),
+ radial-gradient(circle at 53% 49%,#fff4ca 0 15%,transparent 15.4%),
+ linear-gradient(#f7c879,#ffad61 58%,#e0703b);}
+.readout {margin-top:24px;line-height:1.6;}
+.params {margin-top:0;font-size:15px;}
+.credit {margin-top:4px;font-size:13px;}
+.credit span{white-space:nowrap;}
+@media(max-width:700px){
+  main{padding:24px 16px;}
+  .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:16px;}
+  .stage{margin-top:12px;}
+  .status {font-size:13px;word-break:keep-all;} .credit,.params,.notice {text-wrap:balance;}
+  .copy{padding:20px;gap:8px;}
+  .close{margin-top:8px;}
+  .label strong{font-size:18px;}
+  .label{padding:12px 16px;}
+  .readout{margin-top:16px;}
+  .credit{margin-top:8px;}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;header&gt;
+    &lt;h1&gt;风景手札&lt;/h1&gt;
+    &lt;p class=&quot;notice&quot;&gt;点开卡片，看标题、说明和按钮依次出现。&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;div class=&quot;toolbar&quot;&gt;
+    &lt;p class=&quot;status&quot; id=&quot;status&quot; aria-live=&quot;polite&quot;&gt;状态：已关闭&lt;/p&gt;
+    &lt;button class=&quot;reset&quot; id=&quot;reset&quot; type=&quot;button&quot;&gt;复位&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;stage&quot; id=&quot;stage&quot; data-state=&quot;closed&quot;&gt;
+    &lt;div class=&quot;list&quot; id=&quot;list&quot;&gt;
+      &lt;button class=&quot;card&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;panel&quot;&gt;
+        &lt;span class=&quot;thumb lake&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;label&quot;&gt;&lt;strong&gt;晨雾湖面&lt;/strong&gt;&lt;span&gt;清晨，水面很静&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;card&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;panel&quot;&gt;
+        &lt;span class=&quot;thumb dune&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;label&quot;&gt;&lt;strong&gt;沙丘落日&lt;/strong&gt;&lt;span&gt;傍晚，光线变暖&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;card&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;panel&quot;&gt;
+        &lt;span class=&quot;thumb harbor&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;label&quot;&gt;&lt;strong&gt;月下灯塔&lt;/strong&gt;&lt;span&gt;入夜，海面转暗&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;section class=&quot;panel&quot; id=&quot;panel&quot; aria-labelledby=&quot;detail-title&quot; hidden&gt;
+      &lt;div class=&quot;media&quot; id=&quot;media&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;copy&quot;&gt;
+        &lt;h2 id=&quot;detail-title&quot;&gt;&lt;/h2&gt;
+        &lt;p id=&quot;detail-text&quot;&gt;&lt;/p&gt;
+        &lt;button class=&quot;close&quot; id=&quot;close&quot; type=&quot;button&quot;&gt;关闭详情&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;readout&quot;&gt;&lt;p class=&quot;params&quot; id=&quot;params&quot;&gt;&lt;/p&gt;
+    &lt;p class=&quot;credit&quot;&gt;&lt;span&gt;本站独立演示 · Anime.js 4.1.2 离线制作，&lt;/span&gt;&lt;span&gt;浏览器原生重放关键帧。&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+&quot;use strict&quot;;
+
+// Offline animation samples. Values are taken every 5 ms.
+const SAMPLES = {&quot;panel&quot;:[0,0.028569676,0.056589952,0.084066163,0.111003641,0.137407722,0.163283739,0.188637026,0.213472918,0.237796747,0.261613848,0.284929556,0.307749203,0.330078125,0.351921655,0.373285126,0.394173873,0.414593231,0.434548532,0.454045111,0.473088302,0.491683439,0.509835856,0.527550886,0.544833864,0.561690124,0.578125,0.594143825,0.609751934,0.624954661,0.63975734,0.654165304,0.668183887,0.681818424,0.695074249,0.707956695,0.720471097,0.732622788,0.744417103,0.755859375,0.766954939,0.777709128,0.788127276,0.798214718,0.807976787,0.817418817,0.826546142,0.835364097,0.843878015,0.852093231,0.860015077,0.867648889,0.875,0.882073744,0.888875455,0.895410467,0.901684115,0.907701731,0.91346865,0.918990207,0.924271734,0.929318567,0.934136038,0.938729482,0.943104233,0.947265625,0.951218992,0.954969667,0.958522986,0.961884281,0.965058887,0.968052138,0.970869367,0.973515909,0.975997098,0.978318268,0.980484752,0.982501885,0.984375,0.986109432,0.987710514,0.989183581,0.990533967,0.991767005,0.992888029,0.993902374,0.994815373,0.995632361,0.996358671,0.996999637,0.997560594,0.998046875,0.998463814,0.998816746,0.999111004,0.999351922,0.999544834,0.999695074,0.999807977,0.999888875,0.999943104,0.999975997,0.999992888,0.999999111,1],&quot;entries&quot;:[[0,16],[0.0353,15.4353],[0.0697,14.8841],[0.1034,14.3462],[0.1362,13.8214],[0.1682,13.3096],[0.1993,12.8105],[0.2297,12.3241],[0.2594,11.8501],[0.2882,11.3885],[0.3163,10.939],[0.3437,10.5015],[0.3703,10.0758],[0.3961,9.6618],[0.4213,9.2593],[0.4457,8.8681],[0.4695,8.4881],[0.4926,8.1191],[0.5149,7.7609],[0.5367,7.4135],[0.5577,7.0766],[0.5781,6.75],[0.5979,6.4336],[0.617,6.1273],[0.6356,5.8309],[0.6535,5.5442],[0.6708,5.267],[0.6875,4.9993],[0.7037,4.7407],[0.7193,4.4913],[0.7343,4.2507],[0.7488,4.0189],[0.7628,3.7957],[0.7762,3.5809],[0.7891,3.3744],[0.8015,3.1759],[0.8134,2.9854],[0.8248,2.8027],[0.8358,2.6276],[0.8463,2.4599],[0.8563,2.2995],[0.8659,2.1463],[0.875,2],[0.8837,1.8605],[0.892,1.7277],[0.8999,1.6013],[0.9074,1.4813],[0.9145,1.3674],[0.9213,1.2595],[0.9277,1.1574],[0.9337,1.061],[0.9394,0.9701],[0.9447,0.8846],[0.9497,0.8042],[0.9544,0.7289],[0.9589,0.6584],[0.963,0.5926],[0.9668,0.5313],[0.9703,0.4745],[0.9736,0.4218],[0.9767,0.3732],[0.9795,0.3284],[0.982,0.2874],[0.9844,0.25],[0.9865,0.216],[0.9884,0.1852],[0.9902,0.1574],[0.9917,0.1326],[0.9931,0.1106],[0.9943,0.0911],[0.9954,0.0741],[0.9963,0.0593],[0.9971,0.0466],[0.9978,0.0359],[0.9983,0.027],[0.9988,0.0197],[0.9991,0.0138],[0.9994,0.0093],[0.9996,0.0058],[0.9998,0.0034],[0.9999,0.0017],[1,0.0007],[1,0.0002],[1,0],[1,0]],&quot;starts&quot;:[180,245,310]};
+const MOTION = Object.freeze({
+  expandMs: 520,
+  textMs: 420,
+  textStartMs: SAMPLES.starts[0],
+  staggerMs: SAMPLES.starts[1] - SAMPLES.starts[0],
+  closeMs: 280,
+  fadeOutMs: 120,
+  easing: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;
+});
+const FULL_INSET = &quot;inset(0px 0px 0px 0px round 16px)&quot;;
+const DETAILS = [
+  { art: &quot;lake&quot;, title: &quot;晨雾湖面&quot;, text: &quot;朝阳越过远山，倒影落在湖面。水鸟扑着翅膀，从雾里飞过。&quot; },
+  { art: &quot;dune&quot;, title: &quot;沙丘落日&quot;, text: &quot;落日停在两座沙丘之间。前景颜色更深，把视线留给中间那一小块亮光。&quot; },
+  { art: &quot;harbor&quot;, title: &quot;月下灯塔&quot;, text: &quot;灯塔立在海岸线上，月亮升到另一边。远处的船沿着灯光，慢慢驶入港湾。&quot; }
+];
+const STATE_TEXT = { closed: &quot;已关闭&quot;, opening: &quot;展开中&quot;, open: &quot;已展开&quot;, closing: &quot;关闭中&quot; };
+
+const stage = document.getElementById(&quot;stage&quot;);
+const list = document.getElementById(&quot;list&quot;);
+const panel = document.getElementById(&quot;panel&quot;);
+const media = document.getElementById(&quot;media&quot;);
+const detailTitle = document.getElementById(&quot;detail-title&quot;);
+const detailText = document.getElementById(&quot;detail-text&quot;);
+const closeButton = document.getElementById(&quot;close&quot;);
+const resetButton = document.getElementById(&quot;reset&quot;);
+const statusText = document.getElementById(&quot;status&quot;);
+const paramsText = document.getElementById(&quot;params&quot;);
+const cards = Array.from(document.querySelectorAll(&quot;.card&quot;));
+const items = [detailTitle, detailText, closeButton];
+const reducedMotion = window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;);
+
+let state = &quot;closed&quot;;
+let activeIndex = -1;
+let openCount = 0;
+let running = [];
+
+function setState(next) {
+  state = next;
+  stage.dataset.state = next;
+  const parts = [next === &quot;closed&quot; ? &quot;状态：已关闭&quot; : STATE_TEXT[next]];
+  if (next !== &quot;closed&quot;) parts.push(DETAILS[activeIndex].title);
+  if (openCount &gt; 0) parts.push(`第 ${openCount} 次`);
+  statusText.textContent = parts.join(&quot; · &quot;);
+  cards.forEach((card, index) =&gt; {
+    card.setAttribute(&quot;aria-expanded&quot;, String(next !== &quot;closed&quot; &amp;&amp; index === activeIndex));
+  });
+}
+
+function cancelRunning() {
+  running.forEach((animation) =&gt; animation.cancel());
+  running = [];
+}
+
+function whenFinished(animations) {
+  return Promise.all(animations.map((animation) =&gt; animation.finished))
+    .then(() =&gt; true, () =&gt; false);
+}
+
+function getCardEdges() {
+  const outer = panel.getBoundingClientRect();
+  const inner = cards[activeIndex].getBoundingClientRect();
+  const edges = [
+    inner.top - outer.top,
+    outer.right - inner.right,
+    outer.bottom - inner.bottom,
+    inner.left - outer.left
+  ].map((edge) =&gt; Math.max(0, edge));
+  return edges;
+}
+
+function getCardInset(edges=getCardEdges(), progress=0) {
+  edges=edges.map(length=&gt;(length*(1-progress))+&quot;px&quot;);
+  return `inset(${edges.join(&quot; &quot;)} round 16px)`;
+}
+
+
+function getThumbGeometry() {
+  const start = cards[activeIndex].querySelector(&quot;.thumb&quot;).getBoundingClientRect();
+  const end = media.getBoundingClientRect();
+  return [start.left - end.left, start.top - end.top, start.width / end.width, start.height / end.height];
+}
+
+function getThumbTransform(geometry=getThumbGeometry(), progress=0) {
+  const [x,y,sx,sy]=geometry;
+  const remaining=1-progress;
+  return `translate(${x*remaining}px, ${y*remaining}px) scale(${sx*remaining+progress}, ${sy*remaining+progress})`;
+}
+
+function revealItem(item, index) {
+  const frames=SAMPLES.entries.map(([opacity,dy])=&gt;({opacity,transform:`translateY(${dy}px)`}));
+  return item.animate(frames, {
+    id: `detail-text-${index + 1}`,
+    duration: MOTION.textMs,
+    delay: SAMPLES.starts[index],
+    easing: &quot;linear&quot;,
+    fill: &quot;backwards&quot;
+  });
+}
+
+function keepStageInView() {
+  if (stage.getBoundingClientRect().top &lt; 0) {
+    stage.scrollIntoView({ block: &quot;start&quot;, behavior: reducedMotion.matches ? &quot;auto&quot; : &quot;smooth&quot; });
+  }
+}
+
+async function openDetail(index) {
+  if (state !== &quot;closed&quot;) return;
+  activeIndex = index;
+  openCount += 1;
+  const detail = DETAILS[index];
+  media.className = `media ${detail.art}`;
+  detailTitle.textContent = detail.title;
+  detailText.textContent = detail.text;
+  panel.hidden = false;
+  setState(&quot;opening&quot;);
+  closeButton.focus({ preventScroll: true });
+  list.inert = true;
+
+  if (reducedMotion.matches) {
+    setState(&quot;open&quot;);
+    keepStageInView();
+    return;
+  }
+
+  const timing = { duration: MOTION.expandMs, easing: &quot;linear&quot; };
+  const edges = getCardEdges();
+  const photo = getThumbGeometry();
+  const maskFrames = SAMPLES.panel.map(k=&gt;({clipPath:getCardInset(edges,k)}));
+  const photoFrames = SAMPLES.panel.map(k=&gt;({transform:getThumbTransform(photo,k)}));
+  running = [
+    panel.animate(maskFrames, { ...timing, id: &quot;detail-expand&quot; }),
+    media.animate(photoFrames, { ...timing, id: &quot;detail-media&quot; }),
+    ...items.map(revealItem)
+  ];
+  keepStageInView();
+  if (await whenFinished(running)) setState(&quot;open&quot;);
+}
+
+function finishClose() {
+  panel.hidden = true;
+  cancelRunning();
+  list.inert = false;
+  setState(&quot;closed&quot;);
+  cards[activeIndex].focus({ preventScroll: true });
+}
+
+async function closeDetail() {
+  if (state !== &quot;opening&quot; &amp;&amp; state !== &quot;open&quot;) return;
+  const currentClip = getComputedStyle(panel).clipPath;
+  const startClip = currentClip === &quot;none&quot; ? FULL_INSET : currentClip;
+  const startMedia = getComputedStyle(media).transform;
+  const startItems = items.map((item) =&gt; {
+    const style = getComputedStyle(item);
+    return { opacity: style.opacity, transform: style.transform };
+  });
+  cancelRunning();
+  setState(&quot;closing&quot;);
+
+  if (reducedMotion.matches) {
+    finishClose();
+    return;
+  }
+
+  const timing = { duration: MOTION.closeMs, easing: MOTION.easing, fill: &quot;forwards&quot; };
+  running = [
+    panel.animate([{ clipPath: startClip }, { clipPath: getCardInset() }], timing),
+    media.animate([{ transform: startMedia }, { transform: getThumbTransform() }], timing),
+    ...items.map((item, index) =&gt; item.animate([
+      startItems[index],
+      { opacity: 0, transform: startItems[index].transform }
+    ], { duration: MOTION.fadeOutMs, easing: &quot;ease-out&quot;, fill: &quot;forwards&quot; }))
+  ];
+  if (await whenFinished(running)) finishClose();
+}
+
+function resetDemo() {
+  panel.hidden = true;
+  cancelRunning();
+  list.inert = false;
+  activeIndex = -1;
+  openCount = 0;
+  setState(&quot;closed&quot;);
+}
+
+function handlePanelKey(event) {
+  if (event.key === &quot;Escape&quot;) closeDetail();
+}
+
+function showParams() {
+  const starts = items.map((item, index) =&gt; MOTION.textStartMs + index * MOTION.staggerMs);
+  paramsText.textContent = `展开 ${MOTION.expandMs} ms，先快后慢。三项间隔 ${MOTION.staggerMs} ms，依次在 ${starts.join(&quot; / &quot;)} ms 浮现。`;
+}
+
+cards.forEach((card, index) =&gt; {
+  card.addEventListener(&quot;click&quot;, () =&gt; openDetail(index));
+});
+closeButton.addEventListener(&quot;click&quot;, closeDetail);
+resetButton.addEventListener(&quot;click&quot;, resetDemo);
+panel.addEventListener(&quot;keydown&quot;, handlePanelKey);
+showParams();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></body></html>

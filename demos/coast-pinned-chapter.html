@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>滚动图文时钉住当前分区标题</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src data:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;分区标题钉住 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+:root{--paper:#f8f5ed;--ink:#13374a;--soft:#49616a;--rule:#c7d2cf;--hot:#a83e26}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,sans-serif;font-size:16px;line-height:1.5}
+main{width:min(100%,1192px);margin:auto;padding:36px 48px}
+nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{padding-bottom:16px;border-bottom:1px solid var(--rule);font-size:14px;letter-spacing:.04em}
+nav b{color:var(--hot)}
+header{padding:40px 0 36px;gap:32px}
+p,figure,figcaption,h1,h2,h3{margin:0}
+h1,h2,h3{font-weight:550;line-height:1.24}
+h1{font-size:clamp(36px,5.8vw,72px);letter-spacing:.04em}
+header p{font-size:16px;max-width:300px;line-height:1.8;color:var(--soft)}
+button{font:inherit;color:inherit;background:transparent;cursor:pointer}
+button:focus-visible{outline:3px solid #1163b0;outline-offset:3px}
+button.control{border:1px solid #94aeaa;border-radius:24px;padding:8px 20px;font-size:14px;min-height:44px}
+button.control:hover{background:var(--ink);color:white}
+svg{display:block;width:100%;height:auto}
+@media (max-width:720px){
+main{padding:20px}
+nav{font-size:13px;padding-bottom:12px}
+header{flex-direction:column;align-items:flex-start;gap:12px;padding:24px 0}
+header p{font-size:14px;line-height:1.6}
+button.control{font-size:13px;min-height:40px;padding:8px 16px}
+}
+@media (max-width:360px){main{padding:16px}}
+
+header{padding:64px 0}
+section{display:grid;grid-template-columns:1fr 1.36fr;align-items:start;gap:64px;border-top:1px solid var(--ink);padding:32px 0 80px}
+.anchor{position:sticky;top:32px;align-self:start}
+.anchor b{display:block;color:var(--hot);font-weight:600;margin-bottom:12px;letter-spacing:.06em;font-size:14px}
+.anchor h2{font-size:clamp(30px,4.8vw,64px);letter-spacing:.04em}
+figure+figure{margin-top:64px}
+figcaption{margin-top:20px}
+.line{display:flex;align-items:baseline;gap:16px;justify-content:space-between}
+time{color:var(--hot);font-variant-numeric:tabular-nums}
+h3{font-size:clamp(22px,2vw,32px)}
+figure p{margin-top:8px;line-height:1.8;color:var(--soft)}
+footer{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:40px 0 12px;gap:16px}
+@media (max-width:720px){
+main{padding-bottom:24px}
+header{padding:28px 0}
+section{display:block;padding:0 0 48px}
+.anchor{top:0;padding:16px 0;background:var(--paper);display:flex;align-items:baseline;gap:16px}
+.anchor b{font-size:13px;margin:0}
+.anchor h2{font-size:26px}
+figure+figure{margin-top:36px}
+figcaption{margin-top:16px}
+figure p{font-size:15px;line-height:1.65}
+time{font-size:14px}
+footer{font-size:14px;padding-top:24px}
+}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;main&gt;
+&lt;nav&gt;&lt;b&gt;本站独立演示&lt;/b&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot; class=&quot;control&quot;&gt;复位&lt;/button&gt;&lt;/nav&gt;
+&lt;header&gt;&lt;h1&gt;沿海的一天&lt;/h1&gt;&lt;p&gt;向下滚动，标题会停在原地。&lt;br&gt;进入下一段时，标题随之切换。&lt;/p&gt;&lt;/header&gt;&lt;section id=&quot;s1&quot;&gt;&lt;div class=&quot;anchor&quot;&gt;&lt;b&gt;第 01 段&lt;/b&gt;&lt;h2&gt;晨光入海&lt;/h2&gt;&lt;/div&gt;&lt;div class=&quot;photos&quot;&gt;&lt;figure&gt;&lt;svg viewBox=&quot;0 0 480 336&quot; role=&quot;img&quot; aria-label=&quot;朝阳与石滩&quot;&gt;
+&lt;rect width=&quot;480&quot; height=&quot;336&quot; fill=&quot;#f6ae84&quot;/&gt;
+&lt;circle cx=&quot;184&quot; cy=&quot;155&quot; r=&quot;76&quot; fill=&quot;#fff0b5&quot;/&gt;
+&lt;path d=&quot;M0 119h49q18-26 56-21q20 3 38 23h64q6 0 7 7H0zm285-30h24q8-18 31-20q25-3 47 19h21q1-5 10-4l42 12H285z&quot; fill=&quot;#ffdbad&quot;/&gt;
+&lt;path d=&quot;M0 136l45 2 36 20 16 2 92 37h113l44-17 42-33 55-7 37-20v101H0z&quot; fill=&quot;#b85b4c&quot;/&gt;
+&lt;path fill=&quot;#428298&quot; d=&quot;M0 189h480v147H0z&quot;/&gt;
+&lt;path d=&quot;M150 189h63l-16 4 45 3-34 5 11 7-36 3 74 6-37 5 25 6-120 5 45-6-48-7 36-8-40-5 40-7-24-6z&quot; fill=&quot;#ffdb9f&quot;/&gt;&lt;path d=&quot;M121 191h8&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M308 198h39&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M45 206h26&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M232 214h13&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M419 221h44&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M156 229h31&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M343 237h18&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M80 244h49&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M267 252h36&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M4 260h23&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M191 267h10&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M378 275h41&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M115 283h28&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M302 290h15&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M39 298h46&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M226 306h33&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M413 313h20&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M150 321h51&quot; fill=&quot;none&quot; stroke=&quot;#f5e1cd&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;g transform=&quot;translate(305 120) scale(0.65)&quot; fill=&quot;none&quot; stroke-width=&quot;4&quot; stroke=&quot;#183a4a&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M0 0q14-3 23 10q7-13 24-14m-12 31q8-3 16 5q9-11 18-9&quot;/&gt;&lt;/g&gt;
+&lt;path fill=&quot;#225970&quot; d=&quot;M0 237l58-16 37-4 70 21-57 14-31 4-77 14zm480 8-89-12-73 9-23 8-59 14 37 19 207 7z&quot;/&gt;
+&lt;path fill=&quot;#163947&quot; d=&quot;M0 250l53 14 83 7 46 20 35 10 79-6 44-15 76-18 64-34v108H0z&quot;/&gt;
+&lt;path d=&quot;M40 302l57-11 49 19zm269 8 10-11 61-16 14 9z&quot; fill=&quot;#285467&quot;/&gt;
+&lt;/svg&gt;&lt;figcaption&gt;&lt;div class=&quot;line&quot;&gt;&lt;h3&gt;朝阳石滩&lt;/h3&gt;&lt;time&gt;05:20&lt;/time&gt;&lt;/div&gt;&lt;p&gt;太阳升到海面上，光在一层层细浪间断开。&lt;/p&gt;&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;svg viewBox=&quot;0 0 480 336&quot; role=&quot;img&quot; aria-label=&quot;红顶白灯塔与浪花&quot;&gt;
+&lt;rect width=&quot;480&quot; height=&quot;336&quot; fill=&quot;#9cdbdf&quot;/&gt;
+&lt;circle cx=&quot;377&quot; cy=&quot;77&quot; r=&quot;43&quot; fill=&quot;#fff3ba&quot;/&gt;
+&lt;path fill=&quot;#fff5e1&quot; d=&quot;M0 84h50c20-22 37-20 48-.5 24-44 69-45 97-3h45l14 10H0zm266 53h31q20-25 44 0 41-54 92-8h47v16H263z&quot;/&gt;
+&lt;path fill=&quot;#337690&quot; d=&quot;M0 200l48-16 64 4 47 17h148l78-17 32-19 63-6v68H0z&quot;/&gt;
+&lt;path fill=&quot;#107993&quot; d=&quot;M0 208h480v128H0z&quot;/&gt;&lt;path d=&quot;M121 214h8&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M308 219h39&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M45 224h26&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M232 229h13&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M419 235h44&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M156 240h31&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M343 245h18&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M80 250h49&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M267 256h36&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M4 261h23&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M191 266h10&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M378 272h41&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M115 277h28&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M302 282h15&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M39 287h46&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M226 293h33&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M413 298h20&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M150 303h51&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M337 308h38&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M74 314h25&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M261 319h12&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M-2 324h43&quot; fill=&quot;none&quot; stroke=&quot;#94e1e2&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;
+&lt;path d=&quot;M164 230l13-131h41l12 131z&quot; fill=&quot;#fffae8&quot;/&gt;
+&lt;path d=&quot;M201 99h17l12 131h-30z&quot; fill=&quot;#ecd7b7&quot;/&gt;
+&lt;path d=&quot;M178 135h43l3 28h-49zm-9 66h58l2 17h-63z&quot; fill=&quot;#cc4c35&quot;/&gt;
+&lt;path d=&quot;M174 99h47V70h-47z&quot; fill=&quot;#192f38&quot;/&gt;
+&lt;path fill=&quot;#ffef9e&quot; d=&quot;M180 77h12v17h-12zm16 0h18v17h-18z&quot;/&gt;
+&lt;path d=&quot;M166 72l32-21 31 21z&quot; fill=&quot;#c73d22&quot;/&gt;
+&lt;path d=&quot;M198 59V40m-34 61h69&quot; stroke=&quot;#243e4b&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;path d=&quot;M187 112h7v13h-7zm-2 63h8v14h-8z&quot; fill=&quot;#283948&quot;/&gt;
+&lt;path d=&quot;M70 170h83v59H70z&quot; fill=&quot;#fffcdf&quot;/&gt;&lt;path d=&quot;M55 180l50-33h34l31 33z&quot; fill=&quot;#c44d32&quot;/&gt;
+&lt;path d=&quot;M89 197h17v19H89zm37-5h17v30h-17z&quot; fill=&quot;#24495b&quot;/&gt;
+&lt;path d=&quot;M0 181l66 21 25 9 88-.5 80 9 64 35-32 10-104-5-35 36-152 5z&quot; fill=&quot;#407366&quot;/&gt;
+&lt;path d=&quot;M0 213l90 26 62-20 27 8 84 1 43 30 34 9-15 6-98-5-38 27-58 41H0z&quot; fill=&quot;#173b48&quot;/&gt;
+&lt;path d=&quot;M0 263l62-8 31 14 53-3 43-38 30 7-47 12-16 38-48 31-59-32z&quot; fill=&quot;#316071&quot;/&gt;
+&lt;path d=&quot;M198 327q39-38 79-32t69-16q42-23 94-10 25 8 40-4v6q-63 8-76 3-34-8-67 17-16 10-39 11-78-7-89 34z&quot; fill=&quot;#fff8df&quot;/&gt;
+&lt;g transform=&quot;translate(266 78) scale(0.74)&quot; fill=&quot;none&quot; stroke-width=&quot;4&quot; stroke=&quot;#183a4a&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M0 0q14-3 23 10q7-13 24-14m-12 31q8-3 16 5q9-11 18-9&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&lt;figcaption&gt;&lt;div class=&quot;line&quot;&gt;&lt;h3&gt;白色灯塔&lt;/h3&gt;&lt;time&gt;09:40&lt;/time&gt;&lt;/div&gt;&lt;p&gt;穿过窄巷，塔脚下的浪尖刚好翻白。&lt;/p&gt;&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;s2&quot;&gt;&lt;div class=&quot;anchor&quot;&gt;&lt;b&gt;第 02 段&lt;/b&gt;&lt;h2&gt;暮色归港&lt;/h2&gt;&lt;/div&gt;&lt;div class=&quot;photos&quot;&gt;&lt;figure&gt;&lt;svg viewBox=&quot;0 0 480 336&quot; role=&quot;img&quot; aria-label=&quot;蓝海与白帆&quot;&gt;
+&lt;rect width=&quot;480&quot; height=&quot;336&quot; fill=&quot;#f9dfb2&quot;/&gt;
+&lt;circle cx=&quot;105&quot; cy=&quot;89&quot; r=&quot;52&quot; fill=&quot;#fb6a39&quot;/&gt;
+&lt;path d=&quot;M0 123l60-15 28 8 111 56h-199zm480-17-56 8-30 23-78 6-38 17h202z&quot; fill=&quot;#648690&quot;/&gt;
+&lt;path d=&quot;M0 154h480v182H0z&quot; fill=&quot;#277a94&quot;/&gt;
+&lt;path d=&quot;M0 185h135l-46 7H0zm340 14h140v29l-53-9-73-6z&quot; fill=&quot;#3c96a7&quot;/&gt;
+&lt;path d=&quot;M263 48v195&quot; fill=&quot;none&quot; stroke=&quot;#173448&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;path fill=&quot;#fff7e0&quot; d=&quot;M259 63l-3 151-118 2q78-61 121-153zm13 34 23 108 55 11z&quot;/&gt;
+&lt;path d=&quot;M262 55l-47-12 46-6z&quot; fill=&quot;#d44b2a&quot;/&gt;
+&lt;path d=&quot;M141 229h226l-28 21H178z&quot; fill=&quot;#12354b&quot;/&gt;
+&lt;path d=&quot;M168 231h172l-10 6H183z&quot; fill=&quot;#da5338&quot;/&gt;
+&lt;path d=&quot;M190 256h141l-81 7 75 7-110 5 24-7-61-8z&quot; fill=&quot;#83bfc5&quot;/&gt;
+&lt;path d=&quot;M121 161h8&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M308 168h39&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M45 175h26&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M232 182h13&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M419 189h44&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M156 196h31&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M343 203h18&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M80 210h49&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M267 218h36&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M4 225h23&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M191 232h10&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M378 239h41&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M115 246h28&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M302 253h15&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M39 260h46&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M226 267h33&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M413 275h20&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M150 282h51&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M337 289h38&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M74 296h25&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M261 303h12&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M-2 310h43&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M185 317h30&quot; fill=&quot;none&quot; stroke=&quot;#def0db&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;g transform=&quot;translate(353 65) scale(0.68)&quot; fill=&quot;none&quot; stroke-width=&quot;4&quot; stroke=&quot;#183a4a&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M0 0q14-3 23 10q7-13 24-14m-12 31q8-3 16 5q9-11 18-9&quot;/&gt;&lt;/g&gt;
+&lt;path d=&quot;M0 290l57-14 45 28 45-4 82 36H0z&quot; fill=&quot;#113747&quot;/&gt;
+&lt;/svg&gt;&lt;figcaption&gt;&lt;div class=&quot;line&quot;&gt;&lt;h3&gt;扬帆出湾&lt;/h3&gt;&lt;time&gt;16:10&lt;/time&gt;&lt;/div&gt;&lt;p&gt;风撑满三角帆，船头划出一条银线。&lt;/p&gt;&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;svg viewBox=&quot;0 0 480 336&quot; role=&quot;img&quot; aria-label=&quot;暮色松林与码头&quot;&gt;
+&lt;rect width=&quot;480&quot; height=&quot;336&quot; fill=&quot;#b4b1d9&quot;/&gt;
+&lt;circle cx=&quot;339&quot; cy=&quot;86&quot; r=&quot;42&quot; fill=&quot;#ffedc2&quot;/&gt;
+&lt;path d=&quot;M0 86l51 12 172 96 14-21 49-9 58 23 82-79 54-27v127H0z&quot; fill=&quot;#6c779d&quot;/&gt;
+&lt;path d=&quot;M0 152l58 17 68-28 42 23 55 9 183 26 74-20v30H0z&quot; fill=&quot;#475777&quot;/&gt;
+&lt;path d=&quot;M0 198h480v138H0z&quot; fill=&quot;#344665&quot;/&gt;
+&lt;path transform=&quot;translate(26 84.0) scale(1.20)&quot; fill=&quot;#173541&quot; d=&quot;M0 0l-13 33h6l-15 26h12l-17 31h21v13h12v-13h21l-17-31h12L7 33h6z&quot;/&gt;&lt;path transform=&quot;translate(50 80.8) scale(0.88)&quot; fill=&quot;#173541&quot; d=&quot;M0 0l-13 33h6l-15 26h12l-17 31h21v13h12v-13h21l-17-31h12L7 33h6z&quot;/&gt;&lt;path transform=&quot;translate(74 89.6) scale(0.99)&quot; fill=&quot;#173541&quot; d=&quot;M0 0l-13 33h6l-15 26h12l-17 31h21v13h12v-13h21l-17-31h12L7 33h6z&quot;/&gt;&lt;path transform=&quot;translate(98 77.1) scale(1.38)&quot; fill=&quot;#173541&quot; d=&quot;M0 0l-13 33h6l-15 26h12l-17 31h21v13h12v-13h21l-17-31h12L7 33h6z&quot;/&gt;&lt;path transform=&quot;translate(122 90.7) scale(1.53)&quot; fill=&quot;#173541&quot; d=&quot;M0 0l-13 33h6l-15 26h12l-17 31h21v13h12v-13h21l-17-31h12L7 33h6z&quot;/&gt;&lt;path transform=&quot;translate(146 79.0) scale(1.23)&quot; fill=&quot;#173541&quot; d=&quot;M0 0l-13 33h6l-15 26h12l-17 31h21v13h12v-13h21l-17-31h12L7 33h6z&quot;/&gt;
+&lt;path d=&quot;M140 157h83v62h-83z&quot; fill=&quot;#b94730&quot;/&gt;&lt;path d=&quot;M174 157h58v62h-58z&quot; fill=&quot;#9e3826&quot;/&gt;
+&lt;path d=&quot;M135 161l24-34h59l19 34z&quot; fill=&quot;#122d3e&quot;/&gt;
+&lt;path d=&quot;M152 170h12v17h-12zm34 1h29v13h-29z&quot; fill=&quot;#ffc45b&quot;/&gt;
+&lt;path d=&quot;M0 169l82 17 91 17 59-4 75 20-79 17-228 9z&quot; fill=&quot;#123044&quot;/&gt;
+&lt;path d=&quot;M124 251h93l-32 4 9 8-18 4 11 2-18 16-13-13 18-6-15-4 4-5z&quot; fill=&quot;#c47237&quot;/&gt;
+&lt;path d=&quot;M333 214h31l-9 9 43 3-63 3 21 7-32 6 12-3-11-16 19 2z&quot; fill=&quot;#f5c487&quot;/&gt;
+&lt;path d=&quot;M121 234h8&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M308 238h39&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M45 242h26&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M232 247h13&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M419 251h44&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M156 255h31&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M343 260h18&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M80 264h49&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M267 268h36&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M4 273h23&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M191 277h10&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M378 282h41&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M115 286h28&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M302 290h15&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M39 295h46&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M226 299h33&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M413 303h20&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M150 308h51&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;&lt;path d=&quot;M337 312h38&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.76&quot;/&gt;&lt;path d=&quot;M74 316h25&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.90&quot;/&gt;&lt;path d=&quot;M261 321h12&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;2&quot; opacity=&quot;0.48&quot;/&gt;&lt;path d=&quot;M-2 325h43&quot; fill=&quot;none&quot; stroke=&quot;#8bacc7&quot; stroke-width=&quot;3&quot; opacity=&quot;0.62&quot;/&gt;
+&lt;path d=&quot;M480 252l-61-3-143 87h204z&quot; fill=&quot;#13263a&quot;/&gt;
+&lt;path d=&quot;M427 255l-3-37m43 103-4-74m-106 51-1-40&quot; stroke=&quot;#13263a&quot; stroke-width=&quot;10&quot;/&gt;
+&lt;/svg&gt;&lt;figcaption&gt;&lt;div class=&quot;line&quot;&gt;&lt;h3&gt;松林码头&lt;/h3&gt;&lt;time&gt;18:50&lt;/time&gt;&lt;/div&gt;&lt;p&gt;松林暗了，木屋的橙色灯光落进港湾。&lt;/p&gt;&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;&lt;/section&gt;&lt;footer&gt;&lt;span&gt;沿海散步到此结束&lt;/span&gt;&lt;button class=&quot;control&quot; id=&quot;again&quot; type=&quot;button&quot;&gt;回到开头&lt;/button&gt;&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const back=()=&gt;{window.scrollTo(0,0);document.getElementById(&#x27;reset&#x27;).focus({preventScroll:true})};
+document.getElementById(&#x27;reset&#x27;).addEventListener(&#x27;click&#x27;,back);
+document.getElementById(&#x27;again&#x27;).addEventListener(&#x27;click&#x27;,back);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

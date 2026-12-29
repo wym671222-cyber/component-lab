@@ -1928,6 +1928,28 @@ https://aiross.wang/projects/component-lab
 
 - [把旅行照画成丑萌蜡笔涂鸦](https://aiross.wang/apps/component-lab/references/birdwatcher-crayon-doodle.md)
 
+- [用金丝、珐琅和牡丹装饰花体英文](https://aiross.wang/apps/component-lab/references/peony-enamel-lettering.md)
+
+- [用冰霜在银蓝缎面上写斜体英文](https://aiross.wang/apps/component-lab/references/frost-on-satin-lettering.md)
+
+- [用卷曲羊毛在红锦缎上绣圆体英文](https://aiross.wang/apps/component-lab/references/curly-wool-lettering.md)
+
+- [在哑光黑底上写流动的金液英文](https://aiross.wang/apps/component-lab/references/liquid-gold-lettering.md)
+
+- [用 Anime.js 展开卡片详情，每隔 65 毫秒显示一项内容](https://aiross.wang/apps/component-lab/references/animejs-card-detail-stagger.md)
+
+- [把白狐与樱花嵌进碎钻小说标题](https://aiross.wang/apps/component-lab/references/moon-bell-sakura-title.md)
+
+- [用冰蓝行书与桃花云带设计仙侠题字](https://aiross.wang/apps/component-lab/references/sky-river-ink-title.md)
+
+- [用斜切水晶字和蓝紫浪花设计深海徽章](https://aiross.wang/apps/component-lab/references/seabed-crystal-title.md)
+
+- [用毛绒与果冻光泽做蜜桃粉泡泡字](https://aiross.wang/apps/component-lab/references/pink-gummy-plush-title.md)
+
+- [悬停地名，让插画跟着指针移动](https://aiross.wang/apps/component-lab/references/coast-hover-follow.md)
+
+- [滚动图文时钉住当前分区标题](https://aiross.wang/apps/component-lab/references/coast-pinned-chapter.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
