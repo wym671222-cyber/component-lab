@@ -1916,6 +1916,18 @@ https://aiross.wang/projects/component-lab
 
 - [按 60%、30%、10% 比较六组网页配色](https://aiross.wang/apps/component-lab/references/six-palettes-60-30-10.md)
 
+- [把旅行照做成羊毛针毡微缩场景](https://aiross.wang/apps/component-lab/references/birdwatcher-felt-miniature.md)
+
+- [用细白线给早餐照加手写注释](https://aiross.wang/apps/component-lab/references/breakfast-fine-ink-notes.md)
+
+- [用半色调网点画复古漫画](https://aiross.wang/apps/component-lab/references/birdwatcher-halftone-comic.md)
+
+- [用人物与风景做一枚彩绘树脂浮雕冰箱贴](https://aiross.wang/apps/component-lab/references/birdwatcher-resin-magnet.md)
+
+- [把海港风景照做成布艺拼贴海报](https://aiross.wang/apps/component-lab/references/harbor-fabric-poster.md)
+
+- [把旅行照画成丑萌蜡笔涂鸦](https://aiross.wang/apps/component-lab/references/birdwatcher-crayon-doodle.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
