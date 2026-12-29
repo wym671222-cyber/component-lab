@@ -1892,6 +1892,20 @@ https://aiross.wang/projects/component-lab
 
 - [用星号分隔标语，制作匀速循环跑马灯](https://aiross.wang/apps/component-lab/references/headline-star-marquee.md)
 
+- [制作带页码和文章目录的手动首页轮播图](https://aiross.wang/apps/component-lab/references/manual-feature-carousel.md)
+
+- [制作可同时展开多项的常见问题手风琴](https://aiross.wang/apps/component-lab/references/multi-expand-faq.md)
+
+- [制作支持方向键切换和双重选中标记的商品标签页](https://aiross.wang/apps/component-lab/references/product-keyboard-tabs.md)
+
+- [用原生对话框制作支持焦点循环的订单删除确认框](https://aiross.wang/apps/component-lab/references/native-delete-dialog.md)
+
+- [为图标按钮添加支持悬停和键盘聚焦的气泡提示](https://aiross.wang/apps/component-lab/references/icon-focus-tooltips.md)
+
+- [按加载时长切换书卡骨架屏和进度条](https://aiross.wang/apps/component-lab/references/adaptive-book-skeleton.md)
+
+- [为公众号长文设计新闻杂志版式](https://aiross.wang/apps/component-lab/references/weekly-editorial-layout.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)

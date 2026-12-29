@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>制作支持方向键切换和双重选中标记的商品标签页</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;岛屿手账本 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;*{box-sizing:border-box}
+:root{--ink:#162d2c;--accent:#036356;--muted:#51625e;--line:#d9e0dc;--paper:#fffefa;--bg:#f5f4ed;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,-apple-system,&#x27;PingFang SC&#x27;,&#x27;Microsoft Yahei&#x27;,sans-serif}
+body,h1,h2,p,figure,dl,dd{margin:0}
+body{display:grid;min-height:100vh;padding:clamp(12px,3vw,38px);align-items:safe center;justify-items:center}
+main{width:min(100%,880px);min-width:0}
+header,.row,.brand,.sub,.small,.tag{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+header{margin:0 0 21px}
+.brand{font-family:Georgia,&#x27;Songti SC&#x27;,serif;font-weight:bold;font-size:21px;letter-spacing:.07em}
+.badge{font-size:12px;color:var(--muted)}
+svg{display:block;max-width:100%;flex:none}
+h1{font-family:Georgia,&#x27;Songti SC&#x27;,&#x27;STSong&#x27;,serif;font-size:clamp(28px,4vw,42px);line-height:1.23;letter-spacing:.02em;margin:.25em 0 .32em}
+h2{font-size:19px}
+p{font-size:15px;line-height:1.75}
+.tag{font:700 11px/1.4 ui-monospace,monospace;color:var(--accent);letter-spacing:.15em}
+.muted,.small{color:var(--muted);font-size:14px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;line-height:1.4;padding:0;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #0675ca;outline-offset:3px}
+button:not(:disabled):active{filter:brightness(.88)}
+button:disabled{cursor:default}
+#reset{min-height:40px;border:1px solid #9eaca5;border-radius:100px;padding:0 15px;white-space:nowrap}
+#reset:hover{background:#fffefa}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 34px #183b3010,0 2px 4px #183b3006;overflow:hidden}
+.inset{padding:clamp(18px,4.5vw,46px)}
+.action{border-radius:8px;background:var(--accent);color:white;padding:0 18px;min-height:44px}
+.action:hover{background:#0b4e46}
+.ghost{border:1px solid #adbdb8;color:var(--ink);background:var(--paper)}
+.ghost:hover{background:#eaf3ee}
+[hidden]{display:none!important}
+@media(max-width:480px){header,.row,.brand,.sub{gap:6px}header{margin-bottom:14px}.brand{font-size:17px}.badge{font-size:11px}#reset{min-height:38px;padding:0 10px;font-size:13px}.panel{border-radius:14px}.brand svg{width:28px}.small{font-size:13px}}
+@media(max-width:359px){header{gap:4px}.sub{gap:6px}.brand{font-size:15px}.brand svg{width:22px}#reset{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.volume{position:relative;display:flex;isolation:isolate;flex-direction:column;justify-content:flex-end;overflow:hidden;width:130px;aspect-ratio:.72;margin:auto;border-radius:2px 6px 6px 2px;box-shadow:2px 3px 0 #eee6d1,3px 5px 0 var(--inkColor),6px 13px 20px #0b261f22;background:var(--paperColor);color:var(--inkColor);container-type:inline-size}
+.volume:after{content:&#x27;&#x27;;position:absolute;inset:0;background:linear-gradient(90deg,#0002,#fff4 3%,#0002 5%,#0001 6%,transparent 8%)}
+.volume .art{height:63%;overflow:hidden;position:relative;order:3}
+.volume .art svg{position:absolute;height:100%;width:180%;max-width:none;right:0}
+.volume strong{font:700 16cqw/1.15 &#x27;Songti SC&#x27;,serif;letter-spacing:.04em}
+.volume .ed{font:700 6.8cqw/1.45 ui-monospace,monospace;letter-spacing:.07em;margin:3cqw auto 6cqw}
+.volume strong,.volume .ed{text-align:center;width:100%;padding-left:4cqw}
+
+main{max-width:730px}
+.product{display:flex;align-items:center;gap:clamp(18px,6vw,64px);background:#e6eee8;padding:32px clamp(18px,8vw,80px)}
+.volume{flex:none;width:clamp(98px,21vw,176px);margin:0;transform:rotate(-7deg)}
+.price{font:bold 28px/1.5 Georgia,serif;margin-top:12px}
+.tag{font-size:12px}
+.inset{padding-block:12px 30px}
+[role=tablist]{display:flex;flex-wrap:nowrap;gap:clamp(10px,4vw,44px);border-bottom:1px solid var(--line)}
+[role=tab]{min-width:44px;padding:14px 4px;color:#40504f;border-bottom:2px solid transparent;font-size:16px;font-weight:400;white-space:nowrap}
+[role=tab]:hover{background:#f3f6f3}
+[aria-selected=true]{border-color:var(--accent);color:var(--accent);font-weight:750}
+[role=tabpanel]{padding-top:15px;min-height:152px}
+[role=tabpanel] p{max-width:54ch;margin-top:6px;color:var(--muted)}
+@media(max-width:540px){.product{padding:28px 21px;gap:22px}.product h1{font-size:clamp(20px,5.5vw,27px)}.price{font-size:22px;margin-top:5px}.product .tag{font-size:10px}.product .muted{font-size:12px}[role=tablist]{justify-content:space-between;gap:4px}[role=tab]{font-size:15px}}
+@media(max-width:359px){.volume{width:86px}.product{gap:17px;padding-inline:16px}h2{font-size:17px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;header&gt;&lt;div class=&quot;brand&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 40 40&quot; width=&quot;36&quot; height=&quot;36&quot;&gt;&lt;circle cx=&quot;29&quot; cy=&quot;9&quot; r=&quot;6&quot; fill=&quot;#dc573c&quot;/&gt;&lt;path fill=&quot;#145950&quot; d=&quot;M2 7Q14 7 19 15V36Q13 30 2 30ZM21 36V20Q29 15 38 16V31Q28 30 21 36Z&quot;/&gt;&lt;path fill=&quot;none&quot; stroke=&quot;#fff&quot; d=&quot;M6 13Q13 14 16 18M24 26Q29 23 34 23&quot;/&gt;&lt;/svg&gt;纸上漫游&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;&lt;span class=&quot;badge&quot;&gt;本站独立演示&lt;/span&gt;&lt;button id=&quot;reset&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 10a9 9 0 1 1 2 8M3 4v6h6&quot;/&gt;&lt;/svg&gt;复位&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;article class=&quot;panel&quot;&gt;&lt;div class=&quot;product&quot;&gt;&lt;div class=&quot;volume&quot; style=&quot;--paperColor:#c1dac6;--inkColor:#0c444a&quot;&gt;&lt;div class=&quot;art&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 960 380&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; &gt;
+&lt;rect width=&quot;960&quot; height=&quot;380&quot; fill=&quot;#c1dac6&quot;/&gt;&lt;circle cx=&quot;671&quot; cy=&quot;102&quot; r=&quot;63&quot; fill=&quot;#dc6748&quot;/&gt;
+&lt;path d=&quot;M0 219L187 66L301 144L433 139L563 182L682 145L744 185L826 150L960 116V295H0Z&quot; fill=&quot;#76a290&quot;/&gt;
+&lt;path d=&quot;M0 133L180 178L288 116L449 188L509 166L661 226L833 119L960 164V292H0Z&quot; fill=&quot;#34817c&quot;/&gt;
+&lt;path d=&quot;M0 179L302 163Q470 175 514 206T663 228H0Z&quot; fill=&quot;#075854&quot;/&gt;
+&lt;path d=&quot;M0 228H960V380H0Z&quot; fill=&quot;#0c444a&quot;/&gt;&lt;path d=&quot;M640 238h62&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M625 244h66&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M660 250h70&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M603 256h74&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M663 262h78&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M605 268h82&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M642 274h86&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M625 280h90&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M612 286h94&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M645 292h98&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M590 298h102&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M649 304h106&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M590 310h110&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M634 316h106&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M618 322h102&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M611 328h98&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M646 334h94&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M596 340h90&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M659 346h86&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M603 352h82&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M649 358h78&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M630 364h74&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;
+&lt;path d=&quot;M677 225L777 203L811 203L934 152L960 151V237L825 243L749 235Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M755 201l-8 17h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M765 188l-8 34h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M775 173l-8 51h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M785 192l-8 30h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M795 169l-8 47h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M805 182l-8 26h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M815 156l-8 43h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M825 172l-8 22h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M835 153l-8 39h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M845 177l-8 18h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M855 164l-8 35h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M865 151l-8 52h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M875 173l-8 31h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M885 153l-8 48h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M895 167l-8 27h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M905 143l-8 44h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M915 155l-8 23h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M925 134l-8 40h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M935 154l-8 19h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M945 140l-8 36h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M955 127l-8 53h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M965 152l-8 32h16Z&quot; fill=&quot;#075854&quot;/&gt;
+&lt;path d=&quot;M709 208L715 138H732L739 208Z&quot; fill=&quot;#fff6db&quot;/&gt;&lt;path d=&quot;M728 138H732L739 208H731Z&quot; fill=&quot;#dfc49a&quot;/&gt;
+&lt;path d=&quot;M713 163H734L736 181H711Z&quot; fill=&quot;#34817c&quot;/&gt;&lt;path d=&quot;M708 138h31M716 136v-16h15v16M723 119v-14&quot; stroke=&quot;#0c444a&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M710 120l13-11 14 11Z&quot; fill=&quot;#0c444a&quot;/&gt;&lt;path d=&quot;M702 230h30m-4 20h60m-286-2h36m-87 28h92m172 43h138m-98-25h130&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.65&quot;/&gt;
+&lt;path d=&quot;M515 75q12-4 19 6q5-12 17-12m-76 22q9-2 16 6q5-9 14-9&quot; stroke=&quot;#0c444a&quot; fill=&quot;none&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 313Q130 345 442 360L545 380H0ZM792 380L960 291V380Z&quot; fill=&quot;#075854&quot;/&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;strong&gt;岛屿手账&lt;/strong&gt;&lt;div class=&quot;ed&quot;&gt;ISLAND NOTES&lt;/div&gt;&lt;/div&gt;
+&lt;div&gt;&lt;div class=&quot;tag&quot;&gt;文具　/　手账&lt;/div&gt;&lt;h1&gt;岛屿手账本&lt;/h1&gt;&lt;p class=&quot;muted&quot;&gt;松石绿 · A5 方格与空白内页&lt;/p&gt;&lt;div class=&quot;price&quot;&gt;¥ 68&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;inset&quot;&gt;&lt;div role=&quot;tablist&quot; aria-label=&quot;手账详情&quot;&gt;&lt;button role=&quot;tab&quot; id=&quot;t0&quot; aria-controls=&quot;copy0&quot; aria-selected=&quot;true&quot; tabindex=&quot;0&quot;&gt;介绍&lt;/button&gt;&lt;button role=&quot;tab&quot; id=&quot;t1&quot; aria-controls=&quot;copy1&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;规格&lt;/button&gt;&lt;button role=&quot;tab&quot; id=&quot;t2&quot; aria-controls=&quot;copy2&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;配送&lt;/button&gt;&lt;button role=&quot;tab&quot; id=&quot;t3&quot; aria-controls=&quot;copy3&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;养护&lt;/button&gt;&lt;/div&gt;&lt;section role=&quot;tabpanel&quot; id=&quot;copy0&quot; aria-labelledby=&quot;t0&quot; tabindex=&quot;0&quot; &gt;&lt;h2&gt;留一页，给沿途的风。&lt;/h2&gt;&lt;p&gt;左页印着很淡的方格，适合写字。右页留白，可以画一段海岸线，或贴上来时的船票。每隔 16 页，都有一幅跨页海景。&lt;/p&gt;&lt;/section&gt;&lt;section role=&quot;tabpanel&quot; id=&quot;copy1&quot; aria-labelledby=&quot;t1&quot; tabindex=&quot;0&quot; hidden&gt;&lt;h2&gt;轻巧的 A5 开本&lt;/h2&gt;&lt;p&gt;148 × 210 毫米，共 160 页。100 克米白书写纸，裸背锁线装订，附一条棉质书签带。&lt;/p&gt;&lt;/section&gt;&lt;section role=&quot;tabpanel&quot; id=&quot;copy2&quot; aria-labelledby=&quot;t2&quot; tabindex=&quot;0&quot; hidden&gt;&lt;h2&gt;画册和手账分开包装&lt;/h2&gt;&lt;p&gt;手账用防潮纸单独包裹，两侧加上纸板护角。随书的小卡放在内封口袋里。&lt;/p&gt;&lt;/section&gt;&lt;section role=&quot;tabpanel&quot; id=&quot;copy3&quot; aria-labelledby=&quot;t3&quot; tabindex=&quot;0&quot; hidden&gt;&lt;h2&gt;让纸页保持平整&lt;/h2&gt;&lt;p&gt;常温下平放，避开阳光直射。贴上票根后等胶水干透，再合上手账。&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;/article&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const byId = id =&gt; document.getElementById(id);
+const list = selector =&gt; Array.from(document.querySelectorAll(selector));
+
+const tabs=list(&#x27;[role=tab]&#x27;);
+function choose(index,move){
+  tabs.forEach((tab,i)=&gt;{
+    tab.setAttribute(&#x27;aria-selected&#x27;,String(index===i));
+    tab.tabIndex=i===index?0:-1;
+    byId(tab.getAttribute(&#x27;aria-controls&#x27;)).hidden=index!==i;
+  });
+  if(move) tabs[index].focus();
+}
+tabs.forEach((tab,i)=&gt;{
+  tab.onclick=()=&gt;choose(i,true);
+  tab.onkeydown=event=&gt;{
+    const next={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1};
+    if(!Object.keys(next).includes(event.key))return;
+    event.preventDefault();choose(next[event.key],true);
+  };
+});
+byId(&#x27;reset&#x27;).onclick=()=&gt;choose(0,false);
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

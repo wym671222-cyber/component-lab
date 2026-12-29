@@ -1,0 +1,170 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用原生对话框制作支持焦点循环的订单删除确认框</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;我的样书订单 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;*{box-sizing:border-box}
+:root{--ink:#162d2c;--accent:#036356;--muted:#51625e;--line:#d9e0dc;--paper:#fffefa;--bg:#f5f4ed;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,-apple-system,&#x27;PingFang SC&#x27;,&#x27;Microsoft Yahei&#x27;,sans-serif}
+body,h1,h2,p,figure,dl,dd{margin:0}
+body{display:grid;min-height:100vh;padding:clamp(12px,3vw,38px);align-items:safe center;justify-items:center}
+main{width:min(100%,880px);min-width:0}
+header,.row,.brand,.sub,.small,.tag{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+header{margin:0 0 21px}
+.brand{font-family:Georgia,&#x27;Songti SC&#x27;,serif;font-weight:bold;font-size:21px;letter-spacing:.07em}
+.badge{font-size:12px;color:var(--muted)}
+svg{display:block;max-width:100%;flex:none}
+h1{font-family:Georgia,&#x27;Songti SC&#x27;,&#x27;STSong&#x27;,serif;font-size:clamp(28px,4vw,42px);line-height:1.23;letter-spacing:.02em;margin:.25em 0 .32em}
+h2{font-size:19px}
+p{font-size:15px;line-height:1.75}
+.tag{font:700 11px/1.4 ui-monospace,monospace;color:var(--accent);letter-spacing:.15em}
+.muted,.small{color:var(--muted);font-size:14px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;line-height:1.4;padding:0;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #0675ca;outline-offset:3px}
+button:not(:disabled):active{filter:brightness(.88)}
+button:disabled{cursor:default}
+#reset{min-height:40px;border:1px solid #9eaca5;border-radius:100px;padding:0 15px;white-space:nowrap}
+#reset:hover{background:#fffefa}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 34px #183b3010,0 2px 4px #183b3006;overflow:hidden}
+.inset{padding:clamp(18px,4.5vw,46px)}
+.action{border-radius:8px;background:var(--accent);color:white;padding:0 18px;min-height:44px}
+.action:hover{background:#0b4e46}
+.ghost{border:1px solid #adbdb8;color:var(--ink);background:var(--paper)}
+.ghost:hover{background:#eaf3ee}
+[hidden]{display:none!important}
+@media(max-width:480px){header,.row,.brand,.sub{gap:6px}header{margin-bottom:14px}.brand{font-size:17px}.badge{font-size:11px}#reset{min-height:38px;padding:0 10px;font-size:13px}.panel{border-radius:14px}.brand svg{width:28px}.small{font-size:13px}}
+@media(max-width:359px){header{gap:4px}.sub{gap:6px}.brand{font-size:15px}.brand svg{width:22px}#reset{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.volume{position:relative;display:flex;isolation:isolate;flex-direction:column;justify-content:flex-end;overflow:hidden;width:130px;aspect-ratio:.72;margin:auto;border-radius:2px 6px 6px 2px;box-shadow:2px 3px 0 #eee6d1,3px 5px 0 var(--inkColor),6px 13px 20px #0b261f22;background:var(--paperColor);color:var(--inkColor);container-type:inline-size}
+.volume:after{content:&#x27;&#x27;;position:absolute;inset:0;background:linear-gradient(90deg,#0002,#fff4 3%,#0002 5%,#0001 6%,transparent 8%)}
+.volume .art{height:63%;overflow:hidden;position:relative;order:3}
+.volume .art svg{position:absolute;height:100%;width:180%;max-width:none;right:0}
+.volume strong{font:700 16cqw/1.15 &#x27;Songti SC&#x27;,serif;letter-spacing:.04em}
+.volume .ed{font:700 6.8cqw/1.45 ui-monospace,monospace;letter-spacing:.07em;margin:3cqw auto 6cqw}
+.volume strong,.volume .ed{text-align:center;width:100%;padding-left:4cqw}
+
+main{max-width:720px}
+.inset{padding-block:28px 8px}
+h1{font-size:clamp(25px,4vw,34px)}
+article{border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:16px 0}
+.volume{margin:0 5px 0 0;width:56px}
+article h2{font-size:17px;letter-spacing:.06em}
+#status{margin-bottom:16px}
+.remove{color:#9a3422;padding:10px 13px;border-radius:7px;min-height:44px}
+.remove:hover{background:#fff0e9}
+.notice{position:relative;gap:9px;display:flex;align-items:center;padding:12px 15px 12px clamp(18px,4.5vw,46px);background:#e2eee6;color:#244b3a;font-size:14px}
+#dismiss{margin-left:auto;width:40px;height:40px;flex:none}
+dialog{border:none;padding:30px;max-width:min(408px,calc(100% - 32px));color:var(--ink);background:#fffefa;border-radius:18px;box-shadow:0 20px 70px #08181940}
+dialog::backdrop{background:rgb(10 31 31/.59)}
+dialog h2{font-size:22px;padding-right:28px}
+dialog p{margin:14px 0 24px;color:var(--muted)}
+#exit{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:100%}
+#exit:hover{background:#f0f1ed}
+.actions{display:flex;gap:12px;justify-content:flex-end}
+#erase{background:#b23d29}
+#erase:hover{background:#962d1b}
+#empty{padding:24px 0;text-align:center}
+@media(max-width:480px){.volume{width:43px}article{gap:12px}.remove{padding-inline:6px}article h2{font-size:16px}article .muted{font-size:12px}.notice{font-size:13px;padding-block:8px}dialog{padding:23px}dialog h2{font-size:19px}.actions button{flex:1;white-space:nowrap}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;header&gt;&lt;div class=&quot;brand&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 40 40&quot; width=&quot;36&quot; height=&quot;36&quot;&gt;&lt;circle cx=&quot;29&quot; cy=&quot;9&quot; r=&quot;6&quot; fill=&quot;#dc573c&quot;/&gt;&lt;path fill=&quot;#145950&quot; d=&quot;M2 7Q14 7 19 15V36Q13 30 2 30ZM21 36V20Q29 15 38 16V31Q28 30 21 36Z&quot;/&gt;&lt;path fill=&quot;none&quot; stroke=&quot;#fff&quot; d=&quot;M6 13Q13 14 16 18M24 26Q29 23 34 23&quot;/&gt;&lt;/svg&gt;纸上漫游&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;&lt;span class=&quot;badge&quot;&gt;本站独立演示&lt;/span&gt;&lt;button id=&quot;reset&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 10a9 9 0 1 1 2 8M3 4v6h6&quot;/&gt;&lt;/svg&gt;复位&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;panel&quot;&gt;&lt;div class=&quot;inset&quot;&gt;
+&lt;span class=&quot;tag&quot;&gt;纸上漫游　/　样书室&lt;/span&gt;&lt;h1&gt;样书订单&lt;/h1&gt;
+&lt;p class=&quot;muted&quot; id=&quot;status&quot; role=&quot;status&quot;&gt;以下均为演示订单。删除前需再次确认。&lt;/p&gt;
+&lt;article&gt;&lt;div class=&quot;volume&quot; style=&quot;--paperColor:#f9c98c;--inkColor:#0b363c&quot;&gt;&lt;div class=&quot;art&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 960 380&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; &gt;
+&lt;rect width=&quot;960&quot; height=&quot;380&quot; fill=&quot;#f9c98c&quot;/&gt;&lt;circle cx=&quot;635&quot; cy=&quot;100&quot; r=&quot;54&quot; fill=&quot;#cd4933&quot;/&gt;
+&lt;path d=&quot;M0 219L187 66L301 144L433 100L563 182L682 145L744 185L826 150L960 116V295H0Z&quot; fill=&quot;#889573&quot;/&gt;
+&lt;path d=&quot;M0 133L180 178L288 116L449 188L509 166L661 226L833 152L960 164V292H0Z&quot; fill=&quot;#396c5b&quot;/&gt;
+&lt;path d=&quot;M0 179L302 163Q470 175 514 206T663 228H0Z&quot; fill=&quot;#164943&quot;/&gt;
+&lt;path d=&quot;M0 228H960V380H0Z&quot; fill=&quot;#0b363c&quot;/&gt;&lt;path d=&quot;M604 238h62&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M589 244h66&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M624 250h70&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M567 256h74&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M627 262h78&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M569 268h82&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M606 274h86&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M589 280h90&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M576 286h94&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M609 292h98&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M554 298h102&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M613 304h106&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M554 310h110&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M598 316h106&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M582 322h102&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M575 328h98&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M610 334h94&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M560 340h90&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M623 346h86&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M567 352h82&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M613 358h78&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M594 364h74&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;
+&lt;path d=&quot;M677 225L777 203L811 203L934 152L960 151V237L825 243L749 235Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M755 201l-8 17h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M765 188l-8 34h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M775 173l-8 51h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M785 192l-8 30h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M795 169l-8 47h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M805 182l-8 26h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M815 156l-8 43h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M825 172l-8 22h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M835 153l-8 39h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M845 177l-8 18h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M855 164l-8 35h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M865 151l-8 52h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M875 173l-8 31h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M885 153l-8 48h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M895 167l-8 27h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M905 143l-8 44h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M915 155l-8 23h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M925 134l-8 40h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M935 154l-8 19h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M945 140l-8 36h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M955 127l-8 53h16Z&quot; fill=&quot;#164943&quot;/&gt;&lt;path d=&quot;M965 152l-8 32h16Z&quot; fill=&quot;#164943&quot;/&gt;
+&lt;path d=&quot;M709 208L715 138H732L739 208Z&quot; fill=&quot;#fff6db&quot;/&gt;&lt;path d=&quot;M728 138H732L739 208H731Z&quot; fill=&quot;#dfc49a&quot;/&gt;
+&lt;path d=&quot;M713 163H734L736 181H711Z&quot; fill=&quot;#cd4933&quot;/&gt;&lt;path d=&quot;M708 138h31M716 136v-16h15v16M723 119v-14&quot; stroke=&quot;#0b363c&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M710 120l13-11 14 11Z&quot; fill=&quot;#0b363c&quot;/&gt;&lt;path d=&quot;M702 230h30m-4 20h60m-286-2h36m-87 28h92m172 43h138m-98-25h130&quot; stroke=&quot;#fbefae&quot; stroke-width=&quot;2&quot; opacity=&quot;.65&quot;/&gt;
+&lt;path d=&quot;M515 75q12-4 19 6q5-12 17-12m-76 22q9-2 16 6q5-9 14-9&quot; stroke=&quot;#0b363c&quot; fill=&quot;none&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 313Q130 345 442 360L545 380H0ZM792 380L960 291V380Z&quot; fill=&quot;#164943&quot;/&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;strong&gt;橘色岬角&lt;/strong&gt;&lt;div class=&quot;ed&quot;&gt;FOLIO 01&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;h2&gt;橘色岬角&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;样书 01 · 已完成&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;remove&quot; aria-label=&quot;删除橘色岬角的订单&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3M10 10v7M14 10v7&quot;/&gt;&lt;/svg&gt;删除&lt;/button&gt;&lt;/article&gt;&lt;article&gt;&lt;div class=&quot;volume&quot; style=&quot;--paperColor:#94c3d6;--inkColor:#1d374f&quot;&gt;&lt;div class=&quot;art&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 960 380&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; &gt;
+&lt;rect width=&quot;960&quot; height=&quot;380&quot; fill=&quot;#94c3d6&quot;/&gt;&lt;circle cx=&quot;678&quot; cy=&quot;123&quot; r=&quot;57&quot; fill=&quot;#fff1b8&quot;/&gt;
+&lt;path d=&quot;M0 219L187 66L301 144L433 113L563 182L682 145L744 185L826 150L960 116V295H0Z&quot; fill=&quot;#558f9a&quot;/&gt;
+&lt;path d=&quot;M0 133L180 178L288 116L449 188L509 166L661 226L833 141L960 164V292H0Z&quot; fill=&quot;#386b86&quot;/&gt;
+&lt;path d=&quot;M0 179L302 163Q470 175 514 206T663 228H0Z&quot; fill=&quot;#1d505f&quot;/&gt;
+&lt;path d=&quot;M0 228H960V380H0Z&quot; fill=&quot;#1d374f&quot;/&gt;&lt;path d=&quot;M647 238h62&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M632 244h66&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M667 250h70&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M610 256h74&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M670 262h78&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M612 268h82&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M649 274h86&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M632 280h90&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M619 286h94&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M652 292h98&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M597 298h102&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M656 304h106&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M597 310h110&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M641 316h106&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M625 322h102&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M618 328h98&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M653 334h94&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M603 340h90&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M666 346h86&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M610 352h82&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M656 358h78&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M637 364h74&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;
+&lt;path d=&quot;M677 225L777 203L811 203L934 152L960 151V237L825 243L749 235Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M755 201l-8 17h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M765 188l-8 34h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M775 173l-8 51h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M785 192l-8 30h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M795 169l-8 47h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M805 182l-8 26h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M815 156l-8 43h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M825 172l-8 22h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M835 153l-8 39h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M845 177l-8 18h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M855 164l-8 35h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M865 151l-8 52h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M875 173l-8 31h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M885 153l-8 48h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M895 167l-8 27h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M905 143l-8 44h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M915 155l-8 23h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M925 134l-8 40h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M935 154l-8 19h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M945 140l-8 36h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M955 127l-8 53h16Z&quot; fill=&quot;#1d505f&quot;/&gt;&lt;path d=&quot;M965 152l-8 32h16Z&quot; fill=&quot;#1d505f&quot;/&gt;
+&lt;path d=&quot;M709 208L715 138H732L739 208Z&quot; fill=&quot;#fff6db&quot;/&gt;&lt;path d=&quot;M728 138H732L739 208H731Z&quot; fill=&quot;#dfc49a&quot;/&gt;
+&lt;path d=&quot;M713 163H734L736 181H711Z&quot; fill=&quot;#386b86&quot;/&gt;&lt;path d=&quot;M708 138h31M716 136v-16h15v16M723 119v-14&quot; stroke=&quot;#1d374f&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M710 120l13-11 14 11Z&quot; fill=&quot;#1d374f&quot;/&gt;&lt;path d=&quot;M702 230h30m-4 20h60m-286-2h36m-87 28h92m172 43h138m-98-25h130&quot; stroke=&quot;#e3f3f5&quot; stroke-width=&quot;2&quot; opacity=&quot;.65&quot;/&gt;
+&lt;path d=&quot;M515 75q12-4 19 6q5-12 17-12m-76 22q9-2 16 6q5-9 14-9&quot; stroke=&quot;#1d374f&quot; fill=&quot;none&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 313Q130 345 442 360L545 380H0ZM792 380L960 291V380Z&quot; fill=&quot;#1d505f&quot;/&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;strong&gt;潮水来信&lt;/strong&gt;&lt;div class=&quot;ed&quot;&gt;FOLIO 02&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;h2&gt;潮水来信&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;样书 02 · 已完成&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;remove&quot; aria-label=&quot;删除潮水来信的订单&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3M10 10v7M14 10v7&quot;/&gt;&lt;/svg&gt;删除&lt;/button&gt;&lt;/article&gt;&lt;article&gt;&lt;div class=&quot;volume&quot; style=&quot;--paperColor:#f4b99c;--inkColor:#43293e&quot;&gt;&lt;div class=&quot;art&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 960 380&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; &gt;
+&lt;rect width=&quot;960&quot; height=&quot;380&quot; fill=&quot;#f4b99c&quot;/&gt;&lt;circle cx=&quot;606&quot; cy=&quot;85&quot; r=&quot;60&quot; fill=&quot;#fbefd3&quot;/&gt;
+&lt;path d=&quot;M0 219L187 66L301 144L433 126L563 182L682 145L744 185L826 150L960 116V295H0Z&quot; fill=&quot;#c77862&quot;/&gt;
+&lt;path d=&quot;M0 133L180 178L288 116L449 188L509 166L661 226L833 130L960 164V292H0Z&quot; fill=&quot;#a84841&quot;/&gt;
+&lt;path d=&quot;M0 179L302 163Q470 175 514 206T663 228H0Z&quot; fill=&quot;#6f3444&quot;/&gt;
+&lt;path d=&quot;M0 228H960V380H0Z&quot; fill=&quot;#43293e&quot;/&gt;&lt;path d=&quot;M575 238h62&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M560 244h66&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M595 250h70&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M538 256h74&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M598 262h78&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M540 268h82&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M577 274h86&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M560 280h90&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M547 286h94&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M580 292h98&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M525 298h102&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M584 304h106&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M525 310h110&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M569 316h106&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M553 322h102&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M546 328h98&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M581 334h94&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M531 340h90&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M594 346h86&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M538 352h82&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M584 358h78&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M565 364h74&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;
+&lt;path d=&quot;M677 225L777 203L811 203L934 152L960 151V237L825 243L749 235Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M755 201l-8 17h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M765 188l-8 34h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M775 173l-8 51h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M785 192l-8 30h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M795 169l-8 47h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M805 182l-8 26h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M815 156l-8 43h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M825 172l-8 22h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M835 153l-8 39h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M845 177l-8 18h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M855 164l-8 35h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M865 151l-8 52h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M875 173l-8 31h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M885 153l-8 48h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M895 167l-8 27h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M905 143l-8 44h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M915 155l-8 23h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M925 134l-8 40h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M935 154l-8 19h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M945 140l-8 36h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M955 127l-8 53h16Z&quot; fill=&quot;#6f3444&quot;/&gt;&lt;path d=&quot;M965 152l-8 32h16Z&quot; fill=&quot;#6f3444&quot;/&gt;
+&lt;path d=&quot;M709 208L715 138H732L739 208Z&quot; fill=&quot;#fff6db&quot;/&gt;&lt;path d=&quot;M728 138H732L739 208H731Z&quot; fill=&quot;#dfc49a&quot;/&gt;
+&lt;path d=&quot;M713 163H734L736 181H711Z&quot; fill=&quot;#a84841&quot;/&gt;&lt;path d=&quot;M708 138h31M716 136v-16h15v16M723 119v-14&quot; stroke=&quot;#43293e&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M710 120l13-11 14 11Z&quot; fill=&quot;#43293e&quot;/&gt;&lt;path d=&quot;M702 230h30m-4 20h60m-286-2h36m-87 28h92m172 43h138m-98-25h130&quot; stroke=&quot;#ffe7cf&quot; stroke-width=&quot;2&quot; opacity=&quot;.65&quot;/&gt;
+&lt;path d=&quot;M515 75q12-4 19 6q5-12 17-12m-76 22q9-2 16 6q5-9 14-9&quot; stroke=&quot;#43293e&quot; fill=&quot;none&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 313Q130 345 442 360L545 380H0ZM792 380L960 291V380Z&quot; fill=&quot;#6f3444&quot;/&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;strong&gt;朱砂海岸&lt;/strong&gt;&lt;div class=&quot;ed&quot;&gt;FOLIO 03&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;h2&gt;朱砂海岸&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;样书 03 · 已完成&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;remove&quot; aria-label=&quot;删除朱砂海岸的订单&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3M10 10v7M14 10v7&quot;/&gt;&lt;/svg&gt;删除&lt;/button&gt;&lt;/article&gt;
+&lt;p id=&quot;empty&quot; hidden&gt;没有更多订单，点复位可恢复示例。&lt;/p&gt;&lt;/div&gt;
+&lt;aside class=&quot;notice&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;20&quot; height=&quot;20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;5&quot; width=&quot;20&quot; height=&quot;14&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M3 6l9 7 9-7&quot;/&gt;&lt;/svg&gt;想收到下期新书预告？可订阅纸上月报。&lt;button id=&quot;dismiss&quot; aria-label=&quot;关闭订阅提示&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;20&quot; height=&quot;20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 5l14 14M5 19L19 5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/aside&gt;
+&lt;/div&gt;
+&lt;dialog id=&quot;box&quot; aria-labelledby=&quot;question&quot; aria-describedby=&quot;warning&quot;&gt;
+&lt;h2 id=&quot;question&quot;&gt;删除这条订单？&lt;/h2&gt;&lt;p id=&quot;warning&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;actions&quot;&gt;&lt;button id=&quot;stay&quot; class=&quot;action ghost&quot; autofocus&gt;取消&lt;/button&gt;&lt;button id=&quot;erase&quot; class=&quot;action&quot;&gt;删除订单&lt;/button&gt;&lt;/div&gt;
+&lt;button id=&quot;exit&quot; aria-label=&quot;关闭确认框&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;20&quot; height=&quot;20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 5l14 14M5 19L19 5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/dialog&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const byId = id =&gt; document.getElementById(id);
+const list = selector =&gt; Array.from(document.querySelectorAll(selector));
+
+const box=byId(&#x27;box&#x27;), orders=list(&#x27;article&#x27;), choices=list(&#x27;.remove&#x27;), notice=document.querySelector(&#x27;.notice&#x27;);
+const initialStatus=byId(&#x27;status&#x27;).textContent;
+let source;
+choices.forEach((button,i)=&gt;button.onclick=()=&gt;{
+  source=button;
+  const title=orders[i].querySelector(&#x27;h2&#x27;).textContent;
+  byId(&#x27;warning&#x27;).textContent=&#x27;《&#x27;+title+&#x27;》的样书订单将从当前列表移除，删除后无法撤销。此演示不会操作真实订单。&#x27;;
+  box.showModal();
+  byId(&#x27;stay&#x27;).focus();
+});
+function dismissBox(){
+  box.close();
+  source.focus();
+}
+byId(&#x27;exit&#x27;).onclick=byId(&#x27;stay&#x27;).onclick=dismissBox;
+box.addEventListener(&#x27;cancel&#x27;,event=&gt;{event.preventDefault();dismissBox()});
+box.onkeydown=event=&gt;{
+  if(event.key===&#x27;Escape&#x27;){event.preventDefault();dismissBox();return}
+  if(event.key!==&#x27;Tab&#x27;)return;
+  const buttons=list(&#x27;dialog button&#x27;);
+  const current=buttons.indexOf(document.activeElement);
+  event.preventDefault();
+  buttons[(current+(event.shiftKey?-1:1)+buttons.length)%buttons.length].focus();
+};
+byId(&#x27;erase&#x27;).onclick=()=&gt;{
+  const index=choices.indexOf(source);
+  const title=orders[index].querySelector(&#x27;h2&#x27;).textContent;
+  dismissBox();
+  orders[index].hidden=true;
+  byId(&#x27;status&#x27;).textContent=&#x27;已移除《&#x27;+title+&#x27;》的演示订单。&#x27;;
+  const next=choices.slice(index+1).concat(choices.slice(0,index)).find(button=&gt;!button.closest(&#x27;article&#x27;).hidden);
+  byId(&#x27;empty&#x27;).hidden=!!next;
+  (next||byId(&#x27;reset&#x27;)).focus();
+};
+byId(&#x27;dismiss&#x27;).onclick=()=&gt;{notice.hidden=true;byId(&#x27;reset&#x27;).focus()};
+byId(&#x27;reset&#x27;).onclick=()=&gt;{
+  orders.forEach(row=&gt;row.hidden=false);
+  byId(&#x27;empty&#x27;).hidden=true;
+  notice.hidden=false;
+  byId(&#x27;status&#x27;).textContent=initialStatus;
+};
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

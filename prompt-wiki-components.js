@@ -1820,6 +1820,143 @@ WIKI_COMPONENTS.push(...[
   }
 ]);
 
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "manual-feature-carousel",
+    "name": "制作带页码和文章目录的手动首页轮播图",
+    "en": "Manual Feature Carousel",
+    "category": "交互组件",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用五幅插画和对应短文演示首页轮播。通过箭头或滑动切换，右下角显示当前页和总页数，目录也能直接打开每篇短文。",
+    "prompt": "帮我做一个首页轮播图（Carousel）：\n最多 5 张幻灯片，不要自动播放，只在用户点击左右箭头或滑动时切换；箭头按钮放在轮播图内部两侧，直径 44px，白底半透明，图片再亮也看得清；右下角显示“当前 / 总数”（如 2 / 5），不要只用小圆点；每张图配一句清楚的标题和一个按钮；轮播里的重要内容在页面其他位置也要能找到。",
+    "promptTitle": "作者原文 · 视频第 1 组 00:25–00:26",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/manual-feature-carousel.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《组建名称分享（含AI prompt）》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b1f70cd000000000a03f08c"
+  },
+  {
+    "id": "multi-expand-faq",
+    "name": "制作可同时展开多项的常见问题手风琴",
+    "en": "Multi Expand Faq",
+    "category": "交互组件",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "点击整行问题标题即可展开或收起答案，可同时打开多项进行对照。列表顶部提供全部展开和收起按钮，重要说明始终可见。",
+    "prompt": "帮我做一个常见问题区的手风琴（Accordion）：每一项的整行标题都可以点击展开或收起，不要只有小图标能点；标题右侧用向下的 caret 小三角，展开后旋转 180°；允许同时展开多项，不要打开一项就自动收起其他项；列表上方放“全部展开 / 全部收起”按钮；标题要准确概括内容，重要信息不要藏在手风琴里。",
+    "promptTitle": "作者原文 · 视频第 2 组 00:44–00:45",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/multi-expand-faq.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《组建名称分享（含AI prompt）》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b1f70cd000000000a03f08c"
+  },
+  {
+    "id": "product-keyboard-tabs",
+    "name": "制作支持方向键切换和双重选中标记的商品标签页",
+    "en": "Product Keyboard Tabs",
+    "category": "交互组件",
+    "scene": "电商",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "将四个商品信息标签排成一行，用粗体和 2px 主色下划线共同标记选中项。使用键盘左右键切换，检查选中标记与内容面板是否同步更新。",
+    "prompt": "帮我做一组标签页（Tabs）：标签只排一行，每个标签 1–2 个词，不要全大写；选中项至少用两种方式标出——文字加粗并在下方加 2px 主色下划线，不要只用 1px 细线或只改粗细；未选中的标签用对比度足够的深灰色，不要淡到像不能点；标签栏紧贴在内容面板正上方，中间不要留大空隙；默认选中最常用的那一项；支持键盘左右键切换。",
+    "promptTitle": "作者原文 · 视频第 3 组 01:03",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/product-keyboard-tabs.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《组建名称分享（含AI prompt）》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b1f70cd000000000a03f08c"
+  },
+  {
+    "id": "native-delete-dialog",
+    "name": "用原生对话框制作支持焦点循环的订单删除确认框",
+    "en": "Native Delete Dialog",
+    "category": "交互组件",
+    "scene": "电商",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "在样书订单中触发删除确认，按 Tab 检查焦点是否在弹窗内循环。按 Esc 或取消后，焦点应回到触发按钮。页面底部的订阅提示可单独关闭。",
+    "prompt": "帮我做网页里的模态弹窗（Modal dialog）：只在要紧、不可撤销的操作时弹出，比如“删除这条订单？”的确认；用户刚进页面时不要弹订阅或广告弹窗，订阅邀请改成页面底部可关闭的小横条；弹窗背后加半透明深色遮罩；右上角放看得见的关闭按钮，按 Esc 也能关闭；打开时焦点移进弹窗、Tab 只在弹窗内循环，关闭后焦点回到触发它的按钮；用原生 <dialog> 元素实现，加 aria-labelledby 指向标题。",
+    "promptTitle": "作者原文 · 视频第 4 组 01:23",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/native-delete-dialog.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《组建名称分享（含AI prompt）》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b1f70cd000000000a03f08c"
+  },
+  {
+    "id": "icon-focus-tooltips",
+    "name": "为图标按钮添加支持悬停和键盘聚焦的气泡提示",
+    "en": "Icon Focus Tooltips",
+    "category": "交互组件",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "将明信片的必要操作说明直接写在页面上，用带箭头的气泡补充图标用途。分别悬停和聚焦四个图标，检查提示是否指向对应按钮且不遮挡相关内容。",
+    "prompt": "帮我给网页加气泡提示（Tooltip）：只用来补充说明，完成任务必须知道的信息（如密码规则）直接写在页面上，不要藏进 tooltip；没有文字标签的图标按钮加 tooltip，内容简短、不要重复按钮上已有的文字；鼠标悬停和键盘聚焦（focus）时都显示；气泡带小箭头指向对应元素，不要挡住相关内容；同一组图标要么都有 tooltip，要么都没有。",
+    "promptTitle": "作者原文 · 视频第 5 组 01:43",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/icon-focus-tooltips.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《组建名称分享（含AI prompt）》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b1f70cd000000000a03f08c"
+  },
+  {
+    "id": "adaptive-book-skeleton",
+    "name": "按加载时长切换书卡骨架屏和进度条",
+    "en": "Adaptive Book Skeleton",
+    "category": "交互组件",
+    "scene": "官网",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "模拟三档加载时长，少于 1 秒直接显示结果，中等时长按书卡布局显示灰色占位块，预计超过 10 秒时显示进度条和预计剩余时间。检查减少动态模式下是否关闭微光动画。",
+    "prompt": "帮我给网页做骨架屏（Skeleton screen）：整页加载时先显示灰色占位块，形状和位置照最终页面排——标题一条宽灰条、图片一个同尺寸灰块、正文三到四条长短不一的细灰条；不要只显示页头页脚加一片闪动背景；可以加从左到右的轻微微光动画，减少动态模式下关闭；加载少于 1 秒时不显示骨架屏；预计超过 10 秒时改用带预计时间的进度条。",
+    "promptTitle": "作者原文 · 视频第 6 组 02:00–02:01",
+    "variants": [],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/adaptive-book-skeleton.html",
+    "deferDemo": true,
+    "imageCredit": "Purrfect Cat ·《组建名称分享（含AI prompt）》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b1f70cd000000000a03f08c"
+  }
+]);
+
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "weekly-editorial-layout",
+    "name": "为公众号长文设计新闻杂志版式",
+    "en": "Weekly Editorial Layout",
+    "category": "网页风格",
+    "scene": "演示汇报",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用同一篇随笔对照素稿和杂志版，在手机上检查标题层级、正文行距和段后留白，观察细红线如何突出核心观点。演示文章与插图由本站独立创作。",
+    "prompt": "请把【文章】排成适合在手机上阅读的新闻杂志风长文，保留原意和段落顺序。\n\n开篇\n顶部放栏目小标签。大标题居中，下面接简短导语，再用一行小字排文章已有的元信息。封面图下紧跟浅灰色小图注。\n\n字号与间距\n一级标题用 24px，二级标题用 20px。正文用 16px，行高为字号的 1.75 倍，每段后留 14px。\n\n配色与重点\n让 90% 的版面保持白底黑字。红色只用于细框线、序号和栏目小标签。把核心观点单独提出，用红竖线或细红框标出。",
+    "promptTitle": "公众号长文排版（整理版）",
+    "variants": [
+      {
+        "title": "正文 · Prezto 作者原文（排版参数与核心观点）",
+        "text": "1️⃣基础参数：正文 16px，行间距 1.75 倍，段后留足 14px\n2️⃣标题层级：一级 24px，二级 20px，靠字号拉开层次\n3️⃣经典红只点睛：90% 保持白底黑字，红只用在细框线、序号和栏目小标签上\n4️⃣居中开篇 + 小信息：顶部放栏目、居中大标题、简短导语，再补一行小号元信息和浅灰小图注\n核心观点单独拎出：加一条红竖线或细红框，重点一眼就能看见。"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/weekly-editorial-layout.html",
+    "deferDemo": true,
+    "imageCredit": "Prezto ·《时代周刊风公众号排版参数，用Prezto直接抄》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2f7292000000000b007bae"
+  }
+]);
+
 for (const entry of WIKI_COMPONENTS) {
   entry.provenance = {
     person: 'https://aiross.wang/#ross-wang', name: '王怡茗', alternateName: 'Ross Wang', account: 'AI战略小咨询',

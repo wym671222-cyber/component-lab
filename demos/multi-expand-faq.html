@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>制作可同时展开多项的常见问题手风琴</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;印刷与装订答疑 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;*{box-sizing:border-box}
+:root{--ink:#162d2c;--accent:#036356;--muted:#51625e;--line:#d9e0dc;--paper:#fffefa;--bg:#f5f4ed;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,-apple-system,&#x27;PingFang SC&#x27;,&#x27;Microsoft Yahei&#x27;,sans-serif}
+body,h1,h2,p,figure,dl,dd{margin:0}
+body{display:grid;min-height:100vh;padding:clamp(12px,3vw,38px);align-items:safe center;justify-items:center}
+main{width:min(100%,880px);min-width:0}
+header,.row,.brand,.sub,.small,.tag{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+header{margin:0 0 21px}
+.brand{font-family:Georgia,&#x27;Songti SC&#x27;,serif;font-weight:bold;font-size:21px;letter-spacing:.07em}
+.badge{font-size:12px;color:var(--muted)}
+svg{display:block;max-width:100%;flex:none}
+h1{font-family:Georgia,&#x27;Songti SC&#x27;,&#x27;STSong&#x27;,serif;font-size:clamp(28px,4vw,42px);line-height:1.23;letter-spacing:.02em;margin:.25em 0 .32em}
+h2{font-size:19px}
+p{font-size:15px;line-height:1.75}
+.tag{font:700 11px/1.4 ui-monospace,monospace;color:var(--accent);letter-spacing:.15em}
+.muted,.small{color:var(--muted);font-size:14px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;line-height:1.4;padding:0;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #0675ca;outline-offset:3px}
+button:not(:disabled):active{filter:brightness(.88)}
+button:disabled{cursor:default}
+#reset{min-height:40px;border:1px solid #9eaca5;border-radius:100px;padding:0 15px;white-space:nowrap}
+#reset:hover{background:#fffefa}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 34px #183b3010,0 2px 4px #183b3006;overflow:hidden}
+.inset{padding:clamp(18px,4.5vw,46px)}
+.action{border-radius:8px;background:var(--accent);color:white;padding:0 18px;min-height:44px}
+.action:hover{background:#0b4e46}
+.ghost{border:1px solid #adbdb8;color:var(--ink);background:var(--paper)}
+.ghost:hover{background:#eaf3ee}
+[hidden]{display:none!important}
+@media(max-width:480px){header,.row,.brand,.sub{gap:6px}header{margin-bottom:14px}.brand{font-size:17px}.badge{font-size:11px}#reset{min-height:38px;padding:0 10px;font-size:13px}.panel{border-radius:14px}.brand svg{width:28px}.small{font-size:13px}}
+@media(max-width:359px){header{gap:4px}.sub{gap:6px}.brand{font-size:15px}.brand svg{width:22px}#reset{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+main{max-width:780px}
+.hero{position:relative;isolation:isolate;padding:30px clamp(18px,5vw,52px);background:#e2eddd}
+.hero svg{position:absolute;right:0;inset-block:0;height:100%;width:45%;z-index:-2}
+.hero:after{content:&#x27;&#x27;;position:absolute;inset:0;background:linear-gradient(90deg,#e2eddd 55%,transparent 82%);z-index:-1}
+.hero p{font-weight:550}
+section{border-top:1px solid var(--line)}
+.question{width:100%;justify-content:space-between;font-size:16px;text-align:left;min-height:65px;padding:14px 2px;gap:12px}
+.question:hover,.question[aria-expanded=true]{color:var(--accent)}
+.question span{flex:none;width:0;height:0;border:6px solid transparent;border-bottom:0;border-top:7px solid var(--accent);transition:transform .20s ease}
+.question[aria-expanded=true] span{transform:rotate(180deg)}
+section p{max-width:60ch;padding:0 24px 20px 2px;color:var(--muted)}
+.inset{padding-block:13px 16px}
+.row{padding-bottom:12px}
+#all{padding:9px 14px;background:#e7f0ea;color:var(--accent);border-radius:7px}
+#all:hover{background:#d2e8dd}
+@media(max-width:650px){.hero{padding-block:22px 82px}.hero svg{width:100%;top:auto;height:84px}.hero:after{background:linear-gradient(#e2eddd 62%,transparent 78%)}.hero p{font-size:14px}.question{font-size:15px;min-height:58px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;header&gt;&lt;div class=&quot;brand&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 40 40&quot; width=&quot;36&quot; height=&quot;36&quot;&gt;&lt;circle cx=&quot;29&quot; cy=&quot;9&quot; r=&quot;6&quot; fill=&quot;#dc573c&quot;/&gt;&lt;path fill=&quot;#145950&quot; d=&quot;M2 7Q14 7 19 15V36Q13 30 2 30ZM21 36V20Q29 15 38 16V31Q28 30 21 36Z&quot;/&gt;&lt;path fill=&quot;none&quot; stroke=&quot;#fff&quot; d=&quot;M6 13Q13 14 16 18M24 26Q29 23 34 23&quot;/&gt;&lt;/svg&gt;纸上漫游&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;&lt;span class=&quot;badge&quot;&gt;本站独立演示&lt;/span&gt;&lt;button id=&quot;reset&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 10a9 9 0 1 1 2 8M3 4v6h6&quot;/&gt;&lt;/svg&gt;复位&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;div class=&quot;hero&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 960 380&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; &gt;
+&lt;rect width=&quot;960&quot; height=&quot;380&quot; fill=&quot;#c1dac6&quot;/&gt;&lt;circle cx=&quot;671&quot; cy=&quot;102&quot; r=&quot;63&quot; fill=&quot;#dc6748&quot;/&gt;
+&lt;path d=&quot;M0 219L187 66L301 144L433 139L563 182L682 145L744 185L826 150L960 116V295H0Z&quot; fill=&quot;#76a290&quot;/&gt;
+&lt;path d=&quot;M0 133L180 178L288 116L449 188L509 166L661 226L833 119L960 164V292H0Z&quot; fill=&quot;#34817c&quot;/&gt;
+&lt;path d=&quot;M0 179L302 163Q470 175 514 206T663 228H0Z&quot; fill=&quot;#075854&quot;/&gt;
+&lt;path d=&quot;M0 228H960V380H0Z&quot; fill=&quot;#0c444a&quot;/&gt;&lt;path d=&quot;M640 238h62&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M625 244h66&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M660 250h70&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M603 256h74&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M663 262h78&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M605 268h82&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M642 274h86&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M625 280h90&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M612 286h94&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M645 292h98&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M590 298h102&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M649 304h106&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M590 310h110&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M634 316h106&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M618 322h102&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M611 328h98&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M646 334h94&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M596 340h90&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M659 346h86&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M603 352h82&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M649 358h78&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;&lt;path d=&quot;M630 364h74&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.5&quot;/&gt;
+&lt;path d=&quot;M677 225L777 203L811 203L934 152L960 151V237L825 243L749 235Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M755 201l-8 17h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M765 188l-8 34h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M775 173l-8 51h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M785 192l-8 30h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M795 169l-8 47h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M805 182l-8 26h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M815 156l-8 43h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M825 172l-8 22h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M835 153l-8 39h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M845 177l-8 18h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M855 164l-8 35h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M865 151l-8 52h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M875 173l-8 31h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M885 153l-8 48h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M895 167l-8 27h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M905 143l-8 44h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M915 155l-8 23h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M925 134l-8 40h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M935 154l-8 19h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M945 140l-8 36h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M955 127l-8 53h16Z&quot; fill=&quot;#075854&quot;/&gt;&lt;path d=&quot;M965 152l-8 32h16Z&quot; fill=&quot;#075854&quot;/&gt;
+&lt;path d=&quot;M709 208L715 138H732L739 208Z&quot; fill=&quot;#fff6db&quot;/&gt;&lt;path d=&quot;M728 138H732L739 208H731Z&quot; fill=&quot;#dfc49a&quot;/&gt;
+&lt;path d=&quot;M713 163H734L736 181H711Z&quot; fill=&quot;#34817c&quot;/&gt;&lt;path d=&quot;M708 138h31M716 136v-16h15v16M723 119v-14&quot; stroke=&quot;#0c444a&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M710 120l13-11 14 11Z&quot; fill=&quot;#0c444a&quot;/&gt;&lt;path d=&quot;M702 230h30m-4 20h60m-286-2h36m-87 28h92m172 43h138m-98-25h130&quot; stroke=&quot;#f1deb0&quot; stroke-width=&quot;2&quot; opacity=&quot;.65&quot;/&gt;
+&lt;path d=&quot;M515 75q12-4 19 6q5-12 17-12m-76 22q9-2 16 6q5-9 14-9&quot; stroke=&quot;#0c444a&quot; fill=&quot;none&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 313Q130 345 442 360L545 380H0ZM792 380L960 291V380Z&quot; fill=&quot;#075854&quot;/&gt;
+&lt;/svg&gt;&lt;div class=&quot;tag&quot;&gt;纸上漫游　/　特刊&lt;/div&gt;
+&lt;h1&gt;画册常见问题&lt;/h1&gt;&lt;p&gt;《松间小路》为纸质画册，共 96 页。&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;inset&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;small&quot; id=&quot;amount&quot; role=&quot;status&quot;&gt;展开 0 / 4 项&lt;/span&gt;&lt;button id=&quot;all&quot;&gt;全部展开&lt;/button&gt;&lt;/div&gt;&lt;section&gt;&lt;button class=&quot;question&quot; id=&quot;q0&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;a0&quot;&gt;本期画册用什么纸？&lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;p id=&quot;a0&quot; aria-labelledby=&quot;q0&quot; hidden&gt;内页是 120 克米白色未涂布纸，封面用 300 克纹理卡纸。纸面微微粗糙，适合铅笔批注。&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;button class=&quot;question&quot; id=&quot;q1&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;a1&quot;&gt;画册能完全摊平吗？&lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;p id=&quot;a1&quot; aria-labelledby=&quot;q1&quot; hidden&gt;可以。内页采用裸背锁线装订，两页之间的插画能够连起来看。&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;button class=&quot;question&quot; id=&quot;q2&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;a2&quot;&gt;随书有哪些小物？&lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;p id=&quot;a2&quot; aria-labelledby=&quot;q2&quot; hidden&gt;每本都附一张海岸折页和一枚双面书签。折页背面有一张空白的旅行记录表。&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;button class=&quot;question&quot; id=&quot;q3&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;a3&quot;&gt;怎样保存折页和书签？&lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;p id=&quot;a3&quot; aria-labelledby=&quot;q3&quot; hidden&gt;沿折痕收好折页，和书签一起放进封底的纸袋里。书册平放在干燥的书架上，避开直射阳光。&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const byId = id =&gt; document.getElementById(id);
+const list = selector =&gt; Array.from(document.querySelectorAll(selector));
+
+const qs=list(&#x27;.question&#x27;);
+function expand(q,state){
+  q.setAttribute(&#x27;aria-expanded&#x27;,String(state));
+  byId(q.getAttribute(&#x27;aria-controls&#x27;)).hidden=!state;
+}
+function update(){
+  const count=qs.filter(q=&gt;q.getAttribute(&#x27;aria-expanded&#x27;)===&#x27;true&#x27;).length;
+  byId(&#x27;amount&#x27;).textContent=&#x27;展开 &#x27;+count+&#x27; / &#x27;+qs.length+&#x27; 项&#x27;;
+  byId(&#x27;all&#x27;).textContent=count===qs.length?&#x27;全部收起&#x27;:&#x27;全部展开&#x27;;
+}
+function setAll(state){qs.forEach(q=&gt;expand(q,state));update()}
+qs.forEach(q=&gt;q.onclick=()=&gt;{expand(q,q.getAttribute(&#x27;aria-expanded&#x27;)!==&#x27;true&#x27;);update()});
+byId(&#x27;all&#x27;).onclick=()=&gt;setAll(qs.some(q=&gt;q.getAttribute(&#x27;aria-expanded&#x27;)!==&#x27;true&#x27;));
+byId(&#x27;reset&#x27;).onclick=()=&gt;setAll(false);
+
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

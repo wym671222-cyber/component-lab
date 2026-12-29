@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>为公众号长文设计新闻杂志版式</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;渡船停靠的七分钟 · 长文排版&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--ink:#191918;--red:#af2720;--fine:#d5d5d1;--serif:&quot;Songti SC&quot;,&quot;STSong&quot;,&quot;Noto Serif CJK SC&quot;,serif}
+body{margin:0;color:var(--ink);background:#fff;font-family:-apple-system,&quot;PingFang SC&quot;,sans-serif}
+.controls{background:#f5f5f3;border-bottom:1px solid #e6e6e3}
+.bar{margin:auto;max-width:760px;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.brand{font:600 13px/20px -apple-system,&quot;PingFang SC&quot;,sans-serif;margin-right:auto}
+.actions,.mode{display:flex;gap:4px;align-items:center}
+.mode{padding:4px;background:#e8e8e5;border-radius:8px}
+button{border:0;background:transparent;cursor:pointer;color:#373735;padding:0 12px;min-height:36px;font:500 14px/20px -apple-system,&quot;PingFang SC&quot;,sans-serif;border-radius:5px;white-space:nowrap}
+button:hover{background:#e3e3df}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button[aria-pressed=&quot;true&quot;]{background:var(--ink);color:white}
+button[aria-expanded=&quot;true&quot;]{background:#fff;box-shadow:inset 0 0 0 1px #b4b4ae}
+#specs{max-width:760px;margin:auto;padding:0 20px 16px;line-height:1.8;font-size:13px;color:#4c4c48;font-variant-numeric:tabular-nums}
+#specs span{display:inline-block;margin-right:16px}
+article{max-width:704px;padding:36px 32px 44px;margin:auto}
+header{text-align:center}
+.eyebrow{font:650 13px/20px -apple-system,&quot;PingFang SC&quot;,sans-serif;letter-spacing:.15em;color:var(--red)}
+.eyebrow::before,.eyebrow::after{content:&quot;&quot;;display:inline-block;vertical-align:middle;width:24px;margin:0 12px;border-top:1px solid}
+h1,h2{font-family:var(--serif);font-weight:700;text-wrap:balance}
+h1{margin:12px 0 8px;line-height:1.33;font-size:24px;letter-spacing:.05em}
+.lead{font-size:16px;line-height:1.75;margin:0;text-wrap:balance;color:#383834}
+.by{font-size:13px;line-height:20px;color:#696966;margin-top:12px}
+figure{margin:24px 0 0}
+.cover{padding:4px;border:1px solid var(--red)}
+svg{display:block;width:100%;height:auto}
+figcaption{font-size:12px;line-height:20px;color:#747470;margin-top:4px;text-align:left}
+h2{font-size:20px;line-height:28px;margin:28px 0 8px}
+h2 span{color:var(--red);font:italic 700 20px/1 Georgia,serif;margin-right:12px}
+p{font-size:16px;line-height:1.75;margin:0 0 14px;text-wrap:pretty}
+blockquote{text-wrap:balance;font:700 18px/1.7 var(--serif);margin:24px 0;padding:4px 0 4px 16px;border-left:2px solid var(--red)}
+article p:last-child{margin-bottom:0}
+.plain header{text-align:left}
+.plain .eyebrow,.plain .lead,.plain .by,.plain figcaption,.plain h1,.plain h2,.plain h2 span,.plain blockquote,.plain p{font:400 16px/1.5 -apple-system,&quot;PingFang SC&quot;,sans-serif;color:#222;letter-spacing:normal;margin:0 0 8px}
+.plain .eyebrow::before,.plain .eyebrow::after{display:none}
+.plain .cover,.plain blockquote{border:none;padding:0}
+.plain figure{margin:8px 0}
+.plain h2 span{margin-right:8px}
+@media(max-width:560px){
+  article{padding:28px 20px 36px}
+  .bar{display:block;padding:12px 16px}
+  .brand{display:block;margin:0 0 8px}
+  .actions{justify-content:space-between}
+  button{padding:0 8px;min-height:40px}
+  #specs{padding:0 16px 12px}
+  figure{margin-top:20px}
+  h2{margin-top:24px}
+  blockquote{padding-left:12px}
+  article:not(.plain) blockquote span{display:block}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;controls&quot;&gt;
+  &lt;div class=&quot;bar&quot;&gt;
+    &lt;strong class=&quot;brand&quot;&gt;长文排版 · 本站独立演示&lt;/strong&gt;
+    &lt;div class=&quot;actions&quot;&gt;
+      &lt;div class=&quot;mode&quot; role=&quot;group&quot; aria-label=&quot;文章版式&quot;&gt;
+        &lt;button id=&quot;editorial&quot; aria-pressed=&quot;true&quot;&gt;杂志版&lt;/button&gt;
+        &lt;button id=&quot;draft&quot; aria-pressed=&quot;false&quot;&gt;素稿&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;button id=&quot;toggle&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;specs&quot;&gt;排版参数&lt;/button&gt;
+      &lt;button id=&quot;reset&quot;&gt;复位&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;specs&quot; hidden&gt;&lt;span&gt;杂志版&lt;/span&gt;&lt;span&gt;正文 16 px&lt;/span&gt;&lt;span&gt;行高 1.75 倍&lt;/span&gt;&lt;span&gt;段后 14 px&lt;/span&gt;&lt;span&gt;一级标题 24 px&lt;/span&gt;&lt;span&gt;二级标题 20 px&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;article&gt;
+  &lt;header&gt;
+    &lt;div class=&quot;eyebrow&quot;&gt;城市慢读&lt;/div&gt;
+    &lt;h1&gt;渡船停靠的七分钟&lt;/h1&gt;
+    &lt;div class=&quot;lead&quot;&gt;每天清晨，河两岸的人在浮桥上交换消息。&lt;/div&gt;
+    &lt;div class=&quot;by&quot;&gt;河岸观察　·　第 07 期　·　虚构随笔&lt;/div&gt;
+  &lt;/header&gt;
+  &lt;figure&gt;
+    &lt;div class=&quot;cover&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 740 247&quot; role=&quot;img&quot; aria-label=&quot;清晨的河面上，一艘双层渡船缓缓靠近右岸的码头，群山在薄雾中隐去&quot;&gt;
+        &lt;defs&gt;
+          &lt;linearGradient id=&quot;mist&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#d5d6d3&quot;/&gt;&lt;stop offset=&quot;.63&quot; stop-color=&quot;#f8f8f4&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#dbdcd8&quot;/&gt;&lt;/linearGradient&gt;
+          &lt;pattern id=&quot;tide&quot; width=&quot;103&quot; height=&quot;13&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M1 1h17m4 0h24m15 3h7m6 0h28M6 8h30m12 2h52&quot; stroke=&quot;#888b87&quot; opacity=&quot;.55&quot; stroke-width=&quot;.8&quot;/&gt;&lt;/pattern&gt;
+          &lt;pattern id=&quot;windows&quot; width=&quot;15&quot; height=&quot;14&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M1 0h12v14H1z&quot; fill=&quot;#393d3d&quot;/&gt;&lt;/pattern&gt;
+        &lt;/defs&gt;
+        &lt;path fill=&quot;url(#mist)&quot; d=&quot;M0 0h740v247H0z&quot;/&gt;
+        &lt;circle cx=&quot;498&quot; cy=&quot;65&quot; r=&quot;36&quot; fill=&quot;#fff&quot;/&gt;
+        &lt;path fill=&quot;#c4c6c3&quot; d=&quot;M0 98L68 91 161 62 213 82 245 80 287 98 318 93 389 109 429 106 471 115 538 92 560 93 588 77 647 67 740 39V156H0Z&quot;/&gt;
+        &lt;path fill=&quot;#a0a39f&quot; d=&quot;M0 48L44 57 78 82 120 87 155 101 234 113 266 124 384 135 446 133 533 120 571 115 617 100 652 97 740 62V156H0Z&quot;/&gt;
+        &lt;path fill=&quot;#767a77&quot; d=&quot;M0 106L56 113V91H67V113H82V131H108V119H121V130H142V125H158V138H169V130H188V134H194V124H198V134L328 149 503 145 586 134 629 121 694 112 740 91V157H0Z&quot;/&gt;
+        &lt;path fill=&quot;#e6e7e3&quot; d=&quot;M0 151H740V247H0z&quot;/&gt;
+        &lt;path fill=&quot;#fff&quot; d=&quot;M470 151H524L547 247H452Z&quot;/&gt;
+        &lt;path fill=&quot;url(#tide)&quot; d=&quot;M0 151H740V247H0z&quot;/&gt;
+        &lt;g stroke=&quot;#3c403e&quot; fill=&quot;none&quot; stroke-width=&quot;2&quot;&gt;
+          &lt;path d=&quot;M307 45q5-1 9 4q3-5 10-6M342 64q3-1 6 3q2-3 6-4M367 36q6-2 10 4q3-5 9-6&quot;/&gt;
+        &lt;/g&gt;
+        &lt;path d=&quot;M0 201L213 193 390 194 410 199 239 205 83 209ZM0 222L160 211 265 214Z&quot; fill=&quot;#fff&quot;/&gt;
+        &lt;g fill=&quot;#242727&quot;&gt;
+          &lt;path d=&quot;M185 174L422 171 410 188 394 193H209L193 187Z&quot;/&gt;
+          &lt;path d=&quot;M209 147H397V175H209Z&quot; fill=&quot;#f9f9f5&quot;/&gt;
+          &lt;path d=&quot;M217 154H391V164H217Z&quot; fill=&quot;url(#windows)&quot;/&gt;
+          &lt;path d=&quot;M202 145H402V150H202Z&quot;/&gt;
+          &lt;path d=&quot;M236 120H364L373 145H236Z&quot; fill=&quot;#fafaf7&quot;/&gt;
+          &lt;path d=&quot;M240 125H363V137H240Z&quot; fill=&quot;url(#windows)&quot;/&gt;
+          &lt;path d=&quot;M230 117H368V121H230ZM261 106H280V117H261ZM334 88H336V117H334ZM327 96H345V98H327Z&quot;/&gt;
+          &lt;path stroke=&quot;#272929&quot; fill=&quot;none&quot; stroke-width=&quot;1.5&quot; d=&quot;M263 117L335 92 370 144M193 175V165H413V171M203 165V175M402 165V173&quot;/&gt;
+          &lt;path d=&quot;M208 180H392&quot; stroke=&quot;#f3f3ee&quot; stroke-width=&quot;1.5&quot;/&gt;
+          &lt;path d=&quot;M209 195L411 194 386 199 401 202 239 204 295 201ZM261 209H379L343 212H217Z&quot; opacity=&quot;.48&quot;/&gt;
+        &lt;/g&gt;
+        &lt;g fill=&quot;#242626&quot;&gt;
+          &lt;path d=&quot;M591 172L740 160V189H591ZM610 184H618V224H610ZM705 178H719V240H705Z&quot;/&gt;
+          &lt;path d=&quot;M620 111H628V179H620ZM726 93H736V172H726Z&quot;/&gt;
+          &lt;path d=&quot;M599 109L669 70 740 83V103L622 113Z&quot;/&gt;
+          &lt;path d=&quot;M683 168L687 146 694 146 699 168ZM659 170L662 150H669L673 170Z&quot;/&gt;
+          &lt;circle cx=&quot;690&quot; cy=&quot;141&quot; r=&quot;5&quot;/&gt;&lt;circle cx=&quot;665&quot; cy=&quot;146&quot; r=&quot;4&quot;/&gt;
+          &lt;path d=&quot;M585 145L740 130M585 156L740 141M587 144V174M644 139V173M706 132V163&quot; stroke=&quot;#242626&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;/&gt;
+        &lt;/g&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;figcaption&gt;图 1　首班船靠岸前，浮桥上已有两个人在等。&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;section&gt;
+    &lt;h2&gt;&lt;span&gt;01&lt;/span&gt;早班船的熟客&lt;/h2&gt;
+    &lt;p&gt;六点十分，面包店的灯还没亮，老陈已经把两只竹筐并排搁在浮桥上。第一只装着小青菜，第二只放着三个空奶瓶。&lt;/p&gt;
+    &lt;p&gt;船头转过堤岸，他朝甲板举起三根手指。送奶的姑娘点点头，从车筐里拎出三瓶鲜奶，放在最靠近舷梯的地方。&lt;/p&gt;
+    &lt;blockquote&gt;&lt;span&gt;这条河有两张时刻表。&lt;/span&gt;&lt;span&gt;一张贴在售票窗上，&lt;/span&gt;&lt;span&gt;另一张记在熟客心里。&lt;/span&gt;&lt;/blockquote&gt;
+    &lt;h2&gt;&lt;span&gt;02&lt;/span&gt;下一声汽笛&lt;/h2&gt;
+    &lt;p&gt;来回走完一趟浮桥，正好七分钟。老陈拿空瓶换好牛奶，问完姑娘家小猫的近况，还来得及把一把带露水的青菜放进她的车筐。&lt;/p&gt;
+    &lt;p&gt;汽笛又响了一声。等他回到街角，面包店刚好拉起卷帘门。&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/article&gt;
+&lt;script&gt;
+const article = document.querySelector(&#x27;article&#x27;);
+const issue = document.querySelector(&#x27;#editorial&#x27;);
+const draft = document.querySelector(&#x27;#draft&#x27;);
+const toggle = document.querySelector(&#x27;#toggle&#x27;);
+const specs = document.querySelector(&#x27;#specs&#x27;);
+function chooseIssue(enabled) {
+  article.classList.toggle(&#x27;plain&#x27;, !enabled);
+  issue.setAttribute(&#x27;aria-pressed&#x27;, String(enabled));
+  draft.setAttribute(&#x27;aria-pressed&#x27;, String(!enabled));
+}
+function showSpecs(visible) {
+  specs.hidden = !visible;
+  toggle.setAttribute(&#x27;aria-expanded&#x27;, String(visible));
+}
+issue.addEventListener(&#x27;click&#x27;, () =&gt; chooseIssue(true));
+draft.addEventListener(&#x27;click&#x27;, () =&gt; chooseIssue(false));
+toggle.addEventListener(&#x27;click&#x27;, () =&gt; showSpecs(specs.hidden));
+document.querySelector(&#x27;#reset&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+  chooseIssue(true);
+  showSpecs(false);
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></body></html>
