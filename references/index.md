@@ -2150,6 +2150,24 @@ https://aiross.wang/projects/component-lab
 
 - [用朱红棉线交织高窄大写字](https://aiross.wang/apps/component-lab/references/tension-cotton-grid.md)
 
+- [在白色沐浴泡沫里镂出英文花体](https://aiross.wang/apps/component-lab/references/soap-foam-cutout-script.md)
+
+- [让粉色糖浆从连笔花体字上滴落](https://aiross.wang/apps/component-lab/references/dripping-pink-syrup-script.md)
+
+- [在巧克力豆曲奇上挤出粉色奶油字](https://aiross.wang/apps/component-lab/references/chocolate-cookie-icing-script.md)
+
+- [把复古卷草花体烤成曲奇字母](https://aiross.wang/apps/component-lab/references/scrollwork-cookie-letters.md)
+
+- [用悬浮的金黄贝果拼出英文单词](https://aiross.wang/apps/component-lab/references/golden-bagel-lettering.md)
+
+- [用象牙白珍珠串出带蝴蝶结的英文花体](https://aiross.wang/apps/component-lab/references/mirelle-pearl-bow.md)
+
+- [用糖霜颗粒和粉白渐变做棉花糖标题](https://aiross.wang/apps/component-lab/references/sugar-kiss-marshmallow.md)
+
+- [用浅绿棉线钩出带雏菊的手写花体](https://aiross.wang/apps/component-lab/references/daisy-crochet-script.md)
+
+- [让镶金边的酒红丝绒带绕成英文花体](https://aiross.wang/apps/component-lab/references/rosalie-velvet-script.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
