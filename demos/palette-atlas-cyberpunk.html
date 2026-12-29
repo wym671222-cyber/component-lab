@@ -1,0 +1,222 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>冷环境中的局部洋红光</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src &#x27;none&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;冷环境中的局部洋红光&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#f8f8f6;color:#1e2226;font:16px/1.55 &quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif}
+main{max-width:1016px;margin:auto;padding:24px 28px}
+h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.32;letter-spacing:-.025em}
+header,.rail,nav,.actions,.choice{display:flex;align-items:center;gap:8px}
+header,.rail{justify-content:space-between}header{margin-bottom:16px}header small{color:#535659;display:block;margin-top:4px}
+figure{position:relative;margin:0;background:#e0e1e2;overflow:hidden;border-radius:12px}
+canvas{width:100%;display:block;aspect-ratio:2}
+button{min-height:40px;cursor:pointer;background:transparent;color:inherit;font:inherit;padding:6px 14px;border-radius:100px;border:1px solid #c9cacb;white-space:nowrap;transition:box-shadow .2s}
+button:focus-visible{outline:3px solid #618cf0;outline-offset:3px}
+button[aria-pressed=true],#play{background:#1c2024;color:white;border-color:#1c2024}
+.rail{margin-top:12px}
+.choice{margin-bottom:12px;flex-wrap:wrap}.choice:empty{display:none}
+.choice button{display:flex;gap:0;align-items:center;padding:6px 12px;font-size:14px}.choice b{margin-right:8px;font-weight:500}
+.choice i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}.choice i+i{margin-left:-2px}
+#swatches{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;margin:24px 0 0}
+#swatches&gt;div{display:grid;grid-template-columns:44px auto;gap:0 12px;align-items:center}
+#swatches i{grid-row:span 2;align-self:stretch;min-height:40px;border-radius:8px;border:1px solid #0001}
+#swatches b{font-size:16px;font-weight:600}code{font-size:14px;user-select:all;color:#484d54}
+#tip{font-size:15px;margin:16px 0 0;color:#474c52}
+#progress{height:3px;background:#2221}#progress i{background:#181b20;display:block;width:0;height:100%}
+#bars{height:28px;display:flex;margin-top:12px;border-radius:6px;overflow:hidden}#bars:empty{display:none}#bars i{width:60%}#bars i+i{width:30%}#bars i+i+i{width:10%}
+#mini{display:none}
+@media(max-width:620px){
+ main{padding:16px}button{font-size:14px;padding:6px 10px}nav,.actions,.rail{gap:4px}.rail{flex-wrap:wrap;row-gap:8px}
+ #swatches{grid-auto-flow:row;grid-template-columns:1fr;gap:8px;margin-top:20px}
+ #swatches&gt;div{grid-template-columns:36px 1fr auto;gap:12px}
+ #swatches i{min-height:36px;grid-row:auto}#swatches b{font-size:15px}.choice:not(:empty){display:grid;grid-template-columns:repeat(3,1fr)}.choice button{padding:6px 4px;justify-content:center;min-width:0}.choice b{margin-right:4px}
+}
+@media(max-height:480px) and (min-aspect-ratio:6/5){
+ main{display:grid;place-content:center;padding:0;max-width:none;width:100vw;height:100vh;background:#f7f7f5}
+ header,.choice,.rail,#swatches,#bars,#progress,#tip{display:none}figure{width:min(100vw,200vh);border-radius:0}
+ #mini{display:flex;font-size:12px;align-items:center;gap:4px;position:absolute;bottom:8px;right:8px;color:#191c20;background:#fff;padding:4px 8px;border:0;min-height:28px}
+ #mini i{display:block;border-radius:50%;width:14px;height:14px;border:1px solid #0002}
+}
+nav{flex-wrap:wrap}
+ #swatches{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));row-gap:16px}
+ #origin{font-size:14px;color:#575a60;margin:8px 0 0}
+ @media(max-width:620px){#swatches{grid-template-columns:1fr;row-gap:8px}nav button{padding:6px 9px}.rail{align-items:start}}
+ @media(max-height:480px) and (min-aspect-ratio:6/5){#origin{display:none}#mini{font-size:11px;padding:4px 8px;gap:3px;bottom:4px;right:4px}#mini i{height:10px;width:10px}}
+ &lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
+&lt;header&gt;&lt;div&gt;&lt;h1&gt;冷环境中的局部洋红光&lt;/h1&gt;&lt;small&gt;站内延伸 · 赛博朋克风格 · 本站试配&lt;/small&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;choice&quot; aria-label=&quot;切换配色&quot;&gt;&lt;/div&gt;
+&lt;figure&gt;&lt;canvas width=&quot;1600&quot; height=&quot;800&quot; role=&quot;img&quot; aria-label=&quot;冷环境中的局部洋红光&quot;&gt;&lt;/canvas&gt;&lt;button id=&quot;mini&quot; aria-label=&quot;暂停或继续播放&quot;&gt;&lt;/button&gt;&lt;/figure&gt;
+&lt;div id=&quot;bars&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;progress&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;div class=&quot;rail&quot;&gt;&lt;nav aria-label=&quot;查看每一步&quot;&gt;&lt;/nav&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button id=&quot;play&quot;&gt;暂停&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;swatches&quot;&gt;&lt;/div&gt;&lt;p id=&quot;tip&quot;&gt;&lt;/p&gt;&lt;p id=&quot;origin&quot;&gt;色值为本站试配，配色方法摘自组件实验室的通用版。&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&quot;use strict&quot;;
+const data=[[[&quot;暗蓝&quot;, &quot;#172647&quot;], [&quot;冷青&quot;, &quot;#48BECB&quot;], [&quot;洋红&quot;, &quot;#F13C91&quot;]]], styleName=&quot;derived&quot;, tips=[&quot;从暗蓝的明暗开始，观察整体构图。&quot;, &quot;加入冷青，对比这一步的变化。&quot;, &quot;先用冷色分开空间，再只让一处有用途的光源照亮关键动作。&quot;];
+const get=s=&gt;document.querySelector(s),canvas=get(&#x27;canvas&#x27;),ctx=canvas.getContext(&#x27;2d&#x27;);
+const mix=(a,b,t)=&gt;a.map((v,i)=&gt;Math.round(v+(b[i]-v)*t));
+const rgb=h=&gt;[1,3,5].map(i=&gt;parseInt(h.slice(i,i+2),16));
+const col=a=&gt;&#x27;rgb(&#x27;+a.join(&#x27;,&#x27;)+&#x27;)&#x27;;
+const ease=v=&gt;{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)};
+const prefers=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+let active=0, colors=[], phase=-1, elapsed=0, run=!prefers, last=0, fixed=-1, raf=0;
+const ink=(fill)=&gt;ctx.fillStyle=fill;
+const rect=(x,y,w,h,c,r=0)=&gt;{ink(c);ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()};
+const disk=(x,y,r,c)=&gt;{ink(c);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()};
+const poly=(pts,c)=&gt;{ink(c);ctx.beginPath();pts.forEach(([x,y])=&gt;ctx.lineTo(x,y));ctx.closePath();ctx.fill()};
+const text=(s,x,y,n,c,w=600,font=&#x27;Arial, sans-serif&#x27;)=&gt;{ctx.font=w+&#x27; &#x27;+n+&#x27;px &#x27;+font;ink(c);ctx.fillText(s,x,y)};
+const layer=(x,y,r,fn)=&gt;{ctx.save();ctx.translate(x,y);ctx.rotate(r);fn();ctx.restore()};
+const stroke=(x,y,a,b,c,n=2)=&gt;{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.lineWidth=n;ctx.strokeStyle=c;ctx.stroke()};
+function applyPalette(i,L){
+ const n=L.length,A=L[0],B=L[1],C=L[2]||L[1],D=L[3]||L[1],E=L[4]||L[n-1],F=L[5]||L[n-1],spot=L[n-1];
+ const darken=(opacity,fn)=&gt;{ctx.save();ctx.globalAlpha=opacity;fn();ctx.restore()};
+ const arc=(x,y,r,c,start=0,stop=2*Math.PI)=&gt;{ink(c);ctx.beginPath();ctx.arc(x,y,r,start,stop);ctx.fill()};
+ const moon=(x,y,r,c)=&gt;{disk(x,y,r,c);for(let j=1;j&lt;=3;j++){ctx.beginPath();ctx.arc(x,y,r+j*22,0,Math.PI*2);ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke()}};
+ const line=(x,y,w,h,c)=&gt;rect(x,y,w,h,c,h/2);
+ const label=(t,x,y,h,c)=&gt;text(t,x,y,h,c,650,&#x27;Arial, PingFang SC, sans-serif&#x27;);
+ const flower=(x,y,s,c,cc)=&gt;layer(x,y,0,()=&gt;{
+  for(let j=0;j&lt;8;j++)layer(0,0,j*Math.PI/4,()=&gt;{ctx.beginPath();ctx.ellipse(0,-s*.58,s*.31,s*.59,0,0,2*Math.PI);ink(c);ctx.fill()});
+  disk(0,0,.33*s,cc);
+ });
+ const night=(x,y,c)=&gt;{for(let i=0;i&lt;9;i++){
+  const u=x+((i*157)%600),v=y+((i*47)%219);
+  stroke(u-8,v,u+8,v,c,3);stroke(u,v-8,u,v+8,c,3);
+ }};
+ const horizon=(l,r)=&gt;{for(let j=0;j&lt;4;j++)poly([[l,610+j*62],[l+(r-l)*.35,390+j*73],[l+(r-l)*.6,520+j*46],[r,290+j*137],[r,810],[l,810]],j%2?C:B)};
+ rect(0,0,1600,800,A);
+ if(i===11){
+  label(&#x27;Workflow&#x27;,90,141,76,B);
+  [&#x27;进行中&#x27;,&#x27;通过&#x27;,&#x27;退回&#x27;,&#x27;提醒&#x27;].forEach((s,j)=&gt;{
+   const x=94+365*j,c=L[j+1];
+   darken(.09,()=&gt;rect(x,210,316,495,c,32));
+   disk(x+60,286,19,c);label(s,x+103,300,47,c);
+   for(let k=0;k&lt;3;k++)line(x+42,414+74*k,210-k*27,20,c);
+   label(&#x27;0&#x27;+(j+1),x+41,666,55,c);
+  });return
+ }
+ if(i===12){label(&#x27;Reading room&#x27;,108,223,142,C);text(&#x27;一页夜读&#x27;,116,375,77,C);for(let j=0;j&lt;4;j++)line(120,469+67*j,847-j*70,15,B);moon(1282,408,153,B);disk(1343,351,137,A);return}
+ if(i===13){disk(1203,372,352,D);disk(439,254,193,C);darken(.83,()=&gt;rect(314,138,943,547,B,63));label(&#x27;Amber&#x27;,403,360,140,C);label(&#x27;03  /  12&#x27;,414,454,34,C);line(412,533,320,86,D);label(&#x27;Explore&#x27;,497,594,46,B);disk(1109,286,53,D);return}
+ if(i===14||i===42||i===35){
+  for(let j=0;j&lt;6;j++){const x=77+(j%3)*491,y=71+Math.floor(j/3)*348,c=L[1+j%(n-1)];
+   rect(x+12,y+13,454,305,L[n-1],19);rect(x,y,454,305,c,19);
+   if(j%3===0)flower(x+228,y+152,109,A,j?B:C);
+   else if(j%3===1)for(let k=0;k&lt;4;k++)line(x+54,y+47+61*k,346,32,A);
+   else for(let k=0;k&lt;3;k++)disk(x+114+k*113,y+154,52,A);
+  }return
+ }
+ if(i===15||i===36){
+  label(&#x27;Analysis&#x27;,88,147,90,B);label(&#x27;62%&#x27;,85,446,194,B);label(&#x27;WEEKLY&#x27;,93,533,33,B);
+  for(let j=0;j&lt;65;j++)for(let m=0;m&lt;6;m++)disk(83+j*9,624+m*11,2+m*.42,B);
+  for(let j=0;j&lt;7;j++){const h=[149,203,316,235,398,541,428][j];rect(735+j*110,679-h,79,h,j===5?C:B,22)}return
+ }
+ if(i===16){
+  for(let j=0;j&lt;28;j++){const x=j%7,y=Math.floor(j/7);darken(.22,()=&gt;rect(x*240-48,211*y-47,213,186,B,16))}
+  [[[-50,125],[572,125],[828,380],[1519,380]],[[264,-10],[264,300],[656,695],[1666,695]],[[1068,850],[1068,380],[745,57]]].forEach((pts,j)=&gt;{for(let k=1;k&lt;pts.length;k++)stroke(...pts[k-1],...pts[k],j===0?C:B,28);for(const p of pts){disk(...p,32,C);disk(...p,18,A)}});
+  for(const [x,y] of [[264,125],[1068,380],[1068,695]]){disk(x,y,50,D);disk(x,y,21,A)}return
+ }
+ if(i===17){for(let j=0;j&lt;3;j++){let x=322+j*471;disk(x,205,76,B);line(x-65,299,130,236,B);for(let k of [-1,1]){stroke(x,479,x+102*k,714,B,52);const a=.75-j*.93;stroke(x+k*57,331,x+k*188,331+143*Math.sin(a),C,52);disk(x+k*185,331+143*Math.sin(a),32,C)}}return}
+ if(i===18||[37,38,41,65,66].includes(i)){
+  let g=ctx.createLinearGradient(270,0,1363,650);L.forEach((c,j)=&gt;g.addColorStop(j/(n-1),c));
+  for(const t of [-1,1])layer(800+296*t,420,.11*t,()=&gt;{rect(-278,-205,556,410,g,156);rect(-239,-171,478,320,A,135);darken(.46,()=&gt;rect(-224,-153,448,278,B,117));stroke(-150,-97,9,-97,C,9)});
+  line(698,365,204,57,D);disk(1408,383,29,spot);line(274,697,1052,11,B);return
+ }
+ if(i===19||i===20){
+  const R=i===19?C:B,K=i===19?B:C;
+  label(i===19?&#x27;The Daily Journal&#x27;:&#x27;十月 · 秋分&#x27;,90,182,143,R);stroke(92,230,1506,230,K,6);
+  label(i===19?&#x27;Notes&#x27;:&#x27;廿一&#x27;,88,542,216,i===19?K:R);
+  label(&#x27;VOL. 04    /    2026&#x27;,100,686,40,K);
+  for(let j=0;j&lt;2;j++)for(let k=0;k&lt;11;k++)line(775+395*j,309+37*k,328-(j*17+k*53)%86,12,K);return
+ }
+ if(i===21||i===22||[43,44,45,46,50,55,59].includes(i)){
+  const bottle=(x,y,r,ink1,ink2)=&gt;layer(x,y,r,()=&gt;{
+   rect(-78,-274,156,159,ink1,21);rect(-169,-153,338,441,ink1,122);
+   rect(-115,-61,230,230,ink2,18);disk(0,48,63,ink1);line(-49,206,98,8,ink2);
+  });
+  darken(.54,()=&gt;disk(1286,219,288,C));
+  bottle(1202,446,.13,C,A);bottle(497,418,-.16,B,A);flower(853,517,159,D,E);disk(903,209,31,spot);return
+ }
+ if([23,24,30,47,48,49,51,54,58,60,69].includes(i)){
+  const w=390;
+  for(let j=0;j&lt;4;j++){
+   const x=212+j*w,k=j%Math.max(1,n-1)+1;
+   for(let r=0;r&lt;2;r++){const y=204+r*392;
+    if((j+r)%2)flower(x,y,156,L[k],j===3?spot:A);
+    else{disk(x,y,179,L[k]);for(let m=0;m&lt;7;m++)layer(x,y,Math.PI*m/7,()=&gt;line(-160,-10,320,20,A));disk(x,y,51,j?B:C)}
+   }
+  }
+  if(n&gt;5)disk(800,403,53,F);return
+ }
+ if(i===52){
+  for(let j=0;j&lt;28;j++)for(let k=0;k&lt;14;k++){
+   let t=Math.floor(7+3*Math.sin(.35*j)+.8*Math.cos(2.6*j));if(k&gt;=t)rect(j*58,k*58,58,58,k===t?C:B)}
+  for(let j of [-1,0,1])rect(1032+58*j,103+58*Math.abs(j),58,232-116*Math.abs(j),C);return
+ }
+ if([34,56,57,61,64,67,68].includes(i)){
+  rect(85,76,1430,648,B,12);rect(107,98,1386,604,A);
+  for(let j=0;j&lt;3;j++){layer(375+420*j,392,j*.33-.33,()=&gt;{rect(-182,-249,364,517,L[1+j%(n-1)],173);disk(0,-12,118,A);disk(0,-12,56,j===1?spot:B);line(-61,155,122,9,A)})}
+  return
+ }
+ let x=400+(i*339)%765;
+ if(i===40||i===25||i===26)night(105,91,B);
+ moon(x,232,106+(i%4)*13,spot);
+ for(let j=0;j&lt;4;j++){
+  let y=364+j*114;let c=L[1+j%Math.max(1,n-2)];
+  if(n===2||j&gt;=n-2)darken(.21+.18*j,()=&gt;rect(0,y,1600,800-y,c));
+  else poly([[-24,y+126],[272,y-51],[634,y+110],[960,y+10],[1357,y-113],[1620,y-22],[1620,820],[-24,820]],c);
+  if(j===3)for(let k=0;k&lt;8;k++)line(113+((i*31+k*193)%1260),622+k*16,126,5,A)
+ }
+}
+
+function paint(at,back){
+ const sw=colors.map(c=&gt;rgb(c[1])),main=sw[0];
+ const inv=main[0]*.28+main[1]*.58+main[2]*.14&lt;140?[255,255,255]:[0,0,0];
+ const display=sw.map((c,i)=&gt;{const tint=mix(main,inv,[0,.6,.29,.77,.41,.15][i]);return col(mix(tint,c,i===0?1:ease((at-i)/.42)*(1-back)))});
+ ctx.save();ctx.fillStyle=display[0];ctx.fillRect(0,0,1600,800);
+ applyPalette(26,display);
+ ctx.restore();
+}
+const step=2340;
+function show(){
+ const n=colors.length,at=fixed&lt;0?elapsed/step:fixed+.64;
+ const end=at&gt;=n?ease((at-n)/.46):0;
+ const s=at&gt;=n+.24?0:Math.min(n-1,Math.floor(at));
+ const a=ease((at-1)/.42)*(1-end),b=ease((at-2)/.42)*(1-end);
+ if(phase!==s){
+  phase=s;
+  [...get(&#x27;nav&#x27;).children].forEach((el,i)=&gt;el.setAttribute(&#x27;aria-pressed&#x27;,String(i===s)));
+  get(&#x27;#tip&#x27;).textContent=tips[s];
+  get(&#x27;#mini&#x27;).innerHTML=colors.slice(0,s+1).map(c=&gt;&#x27;&lt;i style=&quot;background:&#x27;+c[1]+&#x27;&quot;&gt;&lt;/i&gt;&#x27;).join(&#x27;&#x27;)+[&#x27;单色&#x27;,&#x27;双色&#x27;,&#x27;三色&#x27;,&#x27;四色&#x27;,&#x27;五色&#x27;,&#x27;六色&#x27;][s];
+ }
+ get(&#x27;#progress i&#x27;).style.width=(Math.min(at,n)/n*100)+&#x27;%&#x27;;
+ const code=active+&#x27;/&#x27;+Math.floor(at)+&#x27;/&#x27;+ease((at-Math.floor(at))/.42).toFixed(3)+&#x27;/&#x27;+end.toFixed(3);
+ if(code!==canvas.dataset.frame){paint(at,end);canvas.dataset.frame=code}
+
+}
+function tick(now){
+ if(!run)return;
+ if(last)elapsed=(elapsed+Math.min(70,now-last))%(step*(colors.length+.46));
+ last=now;show();raf=requestAnimationFrame(tick);
+}
+function play(value){
+ cancelAnimationFrame(raf);run=value;last=0;
+ get(&#x27;#play&#x27;).textContent=run?&#x27;暂停&#x27;:&#x27;播放&#x27;;
+ if(run){if(fixed&gt;=0){elapsed=step*(fixed+.45);fixed=-1}raf=requestAnimationFrame(tick)}
+}
+function jump(i){play(false);fixed=i;show()}
+function choose(i){
+ active=i;colors=data[i];phase=-1;elapsed=0;fixed=prefers?colors.length-1:-1;
+ [...get(&#x27;.choice&#x27;).children].forEach((el,j)=&gt;el.setAttribute(&#x27;aria-pressed&#x27;,String(i===j)));
+ get(&#x27;nav&#x27;).replaceChildren();colors.forEach((c,j)=&gt;{const b=document.createElement(&#x27;button&#x27;);b.textContent=[&#x27;单色&#x27;,&#x27;双色&#x27;,&#x27;三色&#x27;,&#x27;四色&#x27;,&#x27;五色&#x27;,&#x27;六色&#x27;][j];b.onclick=()=&gt;jump(j);get(&#x27;nav&#x27;).append(b)});
+ get(&#x27;#swatches&#x27;).innerHTML=colors.map(([name,hex],j)=&gt;&#x27;&lt;div&gt;&lt;i style=&quot;background:&#x27;+hex+&#x27;&quot;&gt;&lt;/i&gt;&lt;b&gt;&#x27;+name+(styleName===&#x27;ratio&#x27;?[&#x27; 60%&#x27;,&#x27; 30%&#x27;,&#x27; 10%&#x27;][j]:&#x27;&#x27;)+&#x27;&lt;/b&gt;&lt;code&gt;&#x27;+hex+&#x27;&lt;/code&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);
+ get(&#x27;#bars&#x27;).innerHTML=styleName===&#x27;ratio&#x27;?&#x27;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&#x27;:&#x27;&#x27;;
+ show();play(!prefers);
+}
+if(data.length&gt;1)data.forEach((list,i)=&gt;{
+ const b=document.createElement(&#x27;button&#x27;);b.innerHTML=&#x27;&lt;b&gt;0&#x27;+(i+1)+&#x27;&lt;/b&gt;&#x27;+list.map(c=&gt;&#x27;&lt;i style=&quot;background:&#x27;+c[1]+&#x27;&quot;&gt;&lt;/i&gt;&#x27;).join(&#x27;&#x27;);
+ b.setAttribute(&#x27;aria-label&#x27;,list.map(c=&gt;c[0]).join(&#x27;、&#x27;));b.onclick=()=&gt;choose(i);get(&#x27;.choice&#x27;).append(b);
+});
+get(&#x27;#play&#x27;).onclick=get(&#x27;#mini&#x27;).onclick=()=&gt;play(!run);get(&#x27;#reset&#x27;).onclick=()=&gt;choose(0);
+choose(0);
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

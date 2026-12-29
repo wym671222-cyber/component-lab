@@ -2793,6 +2793,2147 @@ WIKI_COMPONENTS.push(...[
   }
 ]);
 
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "frost-jelly-stars-lettering",
+    "name": "把银粉和星星封进双色果冻字母",
+    "en": "Frost Jelly Stars Lettering",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用浅蓝和樱花粉做出充气字母，字里藏星片，字外散落少量立体星星。作者原词写的是 jelly，本站替换为 frost 独立生成。",
+    "prompt": "【主体】与排版\n将要展示的英文单词横排为一行，放在纯黑背景中央。每个字母像饱满的充气气球，字形圆润，彼此留出辨识轮廓的空隙。整体甜美轻盈。\n\n【材质与灯光】\n用清透浅蓝和通透樱花粉做出果冻般的立体字。表面有水光高亮，内部可见细闪银粉和零星镶嵌的马卡龙彩色迷你五角星亮片。柔光照亮透亮胶体与细碎闪光。\n\n【装饰与留白】\n在字母外侧零散放置三到四颗半透明的蓝粉色立体小星星。四边保持黑色余白，完整显示字母与星星，不加其他文字。",
+    "promptTitle": "通用版 · 充气果冻字（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 果冻字体 · 视频第 1 款（第 1、2 秒，校对图 1、2）",
+        "text": "横向排布充气果冻质感立体字母拼成 jelly，颜色为清透浅蓝果冻色与通透樱花粉色；字母是饱满充气气球造型，表层带水光高光、通透胶体质感，内部填充细闪银粉，散落镶嵌马卡龙彩色迷你五角星光片。画面四周零散点缀半透明蓝粉立体小星星装饰（3-4 颗）；背景为纯黑色；采用柔和柔光打光，突出果冻通透明泽与细闪星光效果，梦幻甜美的少女风 3D 字体"
+      },
+      {
+        "title": "本站独立生成示例 · frost",
+        "text": "【主体】与排版\n将要展示的英文单词横排为一行，放在纯黑背景中央。每个字母像饱满的充气气球，字形圆润，彼此留出辨识轮廓的空隙。整体甜美轻盈。\n\n【材质与灯光】\n用清透浅蓝和通透樱花粉做出果冻般的立体字。表面有水光高亮，内部可见细闪银粉和零星镶嵌的马卡龙彩色迷你五角星亮片。柔光照亮透亮胶体与细碎闪光。\n\n【装饰与留白】\n在字母外侧零散放置三到四颗半透明的蓝粉色立体小星星。四边保持黑色余白，完整显示字母与星星，不加其他文字。\n\n【本次题材与参数】\n制作一幅横向 3:2 原生高清节日贺卡字标。只写全小写单词“frost”，五个字母依次是 f、r、o、s、t，画面中不要出现引号或标点。浅蓝和樱花粉的字母依次交替。字母外侧恰有三颗独立的五角星，两颗在单词上方、一颗在下方。其余迷你星片均嵌入字母内部。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b225be5000000000a03f07c",
+      "url": "assets/lab-image-frost-jelly-stars-lettering-thumb.webp",
+      "fullUrl": "assets/lab-image-frost-jelly-stars-lettering-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自美工今天不加班 ·《朋友以为我偷偷请了设计师，其实 AI 直出🎄》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "圣诞贺卡字体"
+  },
+  {
+    "id": "belle-gauze-bows-title",
+    "name": "把半透明薄纱叠成蝴蝶结字母",
+    "en": "Belle Gauze Bows Title",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用多层半透明纱带叠出字母轮廓，再以小蝴蝶结与柔和逆光表现层次。样图由本站独立生成。",
+    "prompt": "【主体】与排版\n把英文标题做成轻盈的纱带字，黑色纯底，字母横排居中。薄纱沿每个字母的笔画转折，层层重叠出清晰的字形。所有飘带和带尾都完整留在画面内。\n\n【材质与装饰】\n多层半透明的纱带有细微织纹，折叠处柔和透亮。把小巧精致的蝴蝶结系在少数笔画上，留出字母内部的空白。柔和逆光照亮纱带的边缘，带出古风轻纱的通透感与梦幻气氛。只展示高清题字。",
+    "promptTitle": "通用版 · 薄纱蝴蝶结字（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 3 款（第 8、9 秒，校对图 5、6）",
+        "text": "把字体Sylph变成纱带蝴蝶结层叠字 多层纱带叠演出文字轮廓，加上小蝴蝶结，轻盈漂亮，适合仙气古风。纱带蝴蝶结层叠字体，多层半透明纱带堆叠成文字，搭配精致小蝴蝶结，轻盈通透，仙气梦幻，柔和逆光，高清标题字纯黑色背景 纱带不要出画面外"
+      },
+      {
+        "title": "本站独立生成示例 · Belle",
+        "text": "【主体】与排版\n把英文标题做成轻盈的纱带字，黑色纯底，字母横排居中。薄纱沿每个字母的笔画转折，层层重叠出清晰的字形。所有飘带和带尾都完整留在画面内。\n\n【材质与装饰】\n多层半透明的纱带有细微织纹，折叠处柔和透亮。把小巧精致的蝴蝶结系在少数笔画上，留出字母内部的空白。柔和逆光照亮纱带的边缘，带出古风轻纱的通透感与梦幻气氛。只展示高清题字。\n\n【本次题材与参数】\n横向 3:2 原生高清节日贺卡标题。画面只写“Belle”，首字母为大写 B，接着是小写 e、l、l、e，两个 l 要各自完整，字间不要遮挡。选用淡杏粉与珍珠白薄纱，轻轻翻折出明暗，细小蝴蝶结和带尾贴着字母。四周预留一圈黑色空间。不画引号、花朵或其他文字。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b225be5000000000a03f07c",
+      "url": "assets/lab-image-belle-gauze-bows-title-thumb.webp",
+      "fullUrl": "assets/lab-image-belle-gauze-bows-title-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自美工今天不加班 ·《朋友以为我偷偷请了设计师，其实 AI 直出🎄》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "圣诞贺卡字体"
+  },
+  {
+    "id": "amber-glass-bead-title",
+    "name": "用渐变琉璃珠串绕出英文标题",
+    "en": "Amber Glass Bead Title",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用通透的彩色琉璃珠串绕出单词，借柔光表现珠面反射与色彩过渡。样图由本站独立生成。",
+    "prompt": "【主体】与排版\n把英文字母做成琉璃珠串缠绕的题字。横向排列文字，字形完整，每一笔都由一串串可以分辨的彩色琉璃珠弯折拼接而成。纯黑色背景，四周留白，突出文字。\n\n【材质与光线】\n让通透的珠子顺着笔画逐步变换颜色。用柔光映出每颗琉璃的圆润高光、内部折射与相邻珠子的反射。保留新中式珠饰的清雅质感。高清近景，不加其他文字或背景图案。",
+    "promptTitle": "通用版 · 流光琉璃珠字（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 4 款（第 11、12 秒，校对图 7、8）",
+        "text": "把字体Lantern变成彩色琉璃珠串缠绕拼成文字，琉璃通透，渐渐变色彩，珠面反光，新中式氛围感，柔和柔光，高清只要纯黑背景"
+      },
+      {
+        "title": "本站独立生成示例 · Amber",
+        "text": "【主体】与排版\n把英文字母做成琉璃珠串缠绕的题字。横向排列文字，字形完整，每一笔都由一串串可以分辨的彩色琉璃珠弯折拼接而成。纯黑色背景，四周留白，突出文字。\n\n【材质与光线】\n让通透的珠子顺着笔画逐步变换颜色。用柔光映出每颗琉璃的圆润高光、内部折射与相邻珠子的反射。保留新中式珠饰的清雅质感。高清近景，不加其他文字或背景图案。\n\n【本次题材与参数】\n制作横向 3:2 的原生高清贺卡标题。画面仅写“Amber”，首字母大写 A，后四个字母是小写 m、b、e、r，不画引号。珠子从青碧、孔雀蓝逐步过渡到淡金琥珀色。每一笔用两至三列紧密并行的珠串编绕，转角也能看清相邻的珠子。字母之间保持清楚的间隔。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b225be5000000000a03f07c",
+      "url": "assets/lab-image-amber-glass-bead-title-thumb.webp",
+      "fullUrl": "assets/lab-image-amber-glass-bead-title-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自美工今天不加班 ·《朋友以为我偷偷请了设计师，其实 AI 直出🎄》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "圣诞贺卡字体"
+  },
+  {
+    "id": "snow-pink-cumulus-title",
+    "name": "把白色积云聚成棉花粉标题字",
+    "en": "Snow Pink Cumulus Title",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用白中带粉的自然云团组织笔画，留下柔软絮边与零星飘散的云丝。本站独立生成样图。",
+    "prompt": "【主体】与构图\n用自然蓬松的积云组成英文标题。文字横排居中，横向宽幅构图，背景干净纯黑。字母由大小错落的团状云块构成，白色中带有棉花粉。\n\n【云层与光线】\n用柔和自然光和漫反射表现真实的体积与明暗。云块松散轻盈，内部层次清晰，外缘有柔和漫开的絮状云丝，零星细碎的云毛向周围飘散。保持轮廓可读，避免生硬锐利的切边。\n\n【限制】\n高细节写实云层，画面通透、极简、梦幻。没有多余装饰、杂色、杂质和其他文字。",
+    "promptTitle": "通用版 · 棉花云朵字（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 5 款（第 14、15 秒，校对图 9、10）",
+        "text": "真实体积质感云朵文字，文字内容【SkyHigh】，字母由蓬松白中带棉花粉云团构成，云朵边缘是柔和泛化的絮状云丝，层次丰富，云块有自然明暗体积感，云絮松散轻盈，带有细碎飘散的小云毛，无生硬锐利轮廓，自然蓬松的团状积云，干净纯黑色背景，横向宽幅构图，文字居中排版，柔和自然光，柔和漫反射光影，高细节写实云层，通透轻盈，氛围干净，没有多余装饰，无杂色，无杂质，极简高级，梦幻氛围感字效"
+      },
+      {
+        "title": "本站独立生成示例 · Snow",
+        "text": "【主体】与构图\n用自然蓬松的积云组成英文标题。文字横排居中，横向宽幅构图，背景干净纯黑。字母由大小错落的团状云块构成，白色中带有棉花粉。\n\n【云层与光线】\n用柔和自然光和漫反射表现真实的体积与明暗。云块松散轻盈，内部层次清晰，外缘有柔和漫开的絮状云丝，零星细碎的云毛向周围飘散。保持轮廓可读，避免生硬锐利的切边。\n\n【限制】\n高细节写实云层，画面通透、极简、梦幻。没有多余装饰、杂色、杂质和其他文字。\n\n【本次题材与参数】\n横向 16:9 原生高清贺卡标题。画面只写“Snow”，一个大写 S，接着是小写 n、o、w，四个字母都由真实白云团构成。让淡粉色柔光出现在云块底部。每个字母外缘的云丝完整入画，四边有纯黑留白。不要画引号、标点、星星、雪花或地景。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b225be5000000000a03f07c",
+      "url": "assets/lab-image-snow-pink-cumulus-title-thumb.webp",
+      "fullUrl": "assets/lab-image-snow-pink-cumulus-title-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自美工今天不加班 ·《朋友以为我偷偷请了设计师，其实 AI 直出🎄》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "圣诞贺卡字体"
+  },
+  {
+    "id": "winter-pearl-strand-title",
+    "name": "把大小相间的珍珠串成香槟色贺卡题字",
+    "en": "Winter Pearl Strand Title",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "沿着弯曲的笔画排列大小珍珠，用细腻的浅香槟色高光展现珠光层次。本站独立生成样图。",
+    "prompt": "【主体】与构图\n将英文标题做成一串串圆润珍珠缠绕而成的立体字。文字居中，纯黑背景，整体简约。沿着字形串联不同尺寸的天然珍珠，在曲线和转折位置疏密有序，字母之间清楚分开。\n\n【色彩与光泽】\n主色为浅香槟色。细腻的高光顺着珠面过渡到柔和阴影，保留温润的珍珠光泽和细微的天然质感。高清标题字，典雅精致。四周留出干净的黑色空间，不加其他文字。",
+    "promptTitle": "通用版 · 名伶珠光字（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 6 款（第 18、19 秒，校对图 11、12）",
+        "text": "把字体Solstice变成圆润珍珠串缠绕排列组成文字，大小珍珠错落，自带珠光，贵气精致。珍珠串拼接字体，大小天然珍珠串联排布，温润珠光，细腻高光，浅香槟色调，简约高级背景，居中标题，高清纯黑背景"
+      },
+      {
+        "title": "本站独立生成示例 · Winter",
+        "text": "【主体】与构图\n将英文标题做成一串串圆润珍珠缠绕而成的立体字。文字居中，纯黑背景，整体简约。沿着字形串联不同尺寸的天然珍珠，在曲线和转折位置疏密有序，字母之间清楚分开。\n\n【色彩与光泽】\n主色为浅香槟色。细腻的高光顺着珠面过渡到柔和阴影，保留温润的珍珠光泽和细微的天然质感。高清标题字，典雅精致。四周留出干净的黑色空间，不加其他文字。\n\n【本次题材与参数】\n横向 3:2 的原生高清贺卡题字。只写“Winter”，由大写 W 和小写 i、n、t、e、r 组成。i 上方以一颗单独的珍珠作点。大珠沿笔画主线转弯，小珠贴着弧度并行缠绕，中性黑底。不要出现引号、金属吊坠、边框或其他装饰。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b225be5000000000a03f07c",
+      "url": "assets/lab-image-winter-pearl-strand-title-thumb.webp",
+      "fullUrl": "assets/lab-image-winter-pearl-strand-title-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自美工今天不加班 ·《朋友以为我偷偷请了设计师，其实 AI 直出🎄》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "圣诞贺卡字体"
+  }
+]);
+
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "palette-cyanotype",
+    "name": "蓝晒海报，白色剪影落在普鲁士蓝上",
+    "en": "Palette Cyanotype",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "白色剪影逐渐显现，保留蓝底与细碎的纸边。在普鲁士蓝底上绘制白色植物剪影，模拟水洗边缘、斑驳与纸张纤维。只展示蓝白双色情况，色号由本站试配。",
+    "prompt": "制作一张可对照用色变化的蓝晒植物海报，颜色依次为普鲁士蓝 #003153、白色 #FFFFFF。\n\n先看同一蓝调里的叶片和纸纹。白色剪影逐渐显现，保留蓝底与细碎的纸边。分步渐变，构图保持固定。允许暂停、手动选色阶和复位。在普鲁士蓝底上绘制白色植物剪影，模拟水洗边缘、斑驳与纸张纤维。只展示蓝白双色情况，色号由本站试配。",
+    "promptTitle": "分步配色演示（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 正文用色与质感",
+        "text": "标志性就是普鲁士蓝底色，搭配干净的白色剪影，\n自带水彩纸肌理、水洗晕染、手工斑驳的质感，朦胧柔和。"
+      },
+      {
+        "title": "作者原文 · 正文关键点",
+        "text": "记住几个关键点：单色蓝调、主体剪影、纸张纤维、柔和晕边，\n一键就能调出这种高级的光感氛围。"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-cyanotype.html",
+    "deferDemo": true,
+    "imageCredit": "奇想罐头 ·《3步把普通照片变蓝晒风创意海报｜附提示词》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b252f2300000000290137cd"
+  }
+]);
+
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "palette-fog-volt",
+    "name": "冷雾灰与炭墨黑，用荧光绿点亮轨道",
+    "en": "Palette Fog Volt",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用荧光绿标出轨迹和运动焦点。色名和色号来自作者视频。平面构成和演变节奏由本站设计。",
+    "prompt": "制作一张可对照用色变化的运动海报，颜色依次为冷雾灰 #DCE2E6、炭墨黑 #1C2127、荧光绿 #CCFF00。\n\n冷雾灰先确定明度，轨道只用同色深浅。加上炭墨黑，标题和跑道的层次拉开。用荧光绿标出轨迹和运动焦点。分步渐变，构图保持固定。允许暂停、手动选色阶和复位。色名和色号来自作者视频。平面构成和演变节奏由本站设计。",
+    "promptTitle": "分步配色演示（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡（第4、5秒，校对图 1、2）",
+        "text": "冷雾灰\n#DCE2E6\n炭墨黑\n#1C2127\n荧光绿\n#CCFF00"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-fog-volt.html",
+    "deferDemo": true,
+    "imageCredit": "大亮AI ·《高级感配色的秘密：第三个颜色决定记忆点！》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2873a5000000000f032947"
+  },
+  {
+    "id": "palette-butter-tomato",
+    "name": "奶油黄与森林绿，用番茄红突出果切",
+    "en": "Palette Butter Tomato",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "番茄红放在果切上，让视线停在这里。色名和色号来自作者视频。平面构成和演变节奏由本站设计。",
+    "prompt": "制作一张可对照用色变化的果切海报，颜色依次为奶油黄 #F7E8C3、森林绿 #1F4732、番茄红 #E53828。\n\n奶油黄铺底，先看水果轮廓。森林绿压住大块果实与叶片。番茄红放在果切上，让视线停在这里。分步渐变，构图保持固定。允许暂停、手动选色阶和复位。色名和色号来自作者视频。平面构成和演变节奏由本站设计。",
+    "promptTitle": "分步配色演示（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡（第17、18秒，校对图 3、4）",
+        "text": "奶油黄\n#F7E8C3\n森林绿\n#1F4732\n番茄红\n#E53828"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-butter-tomato.html",
+    "deferDemo": true,
+    "imageCredit": "大亮AI ·《高级感配色的秘密：第三个颜色决定记忆点！》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2873a5000000000f032947"
+  },
+  {
+    "id": "palette-sand-turquoise",
+    "name": "暖砂杏与陶土棕，用松石青点亮落日",
+    "en": "Palette Sand Turquoise",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "松石青引入冷暖对比，点亮太阳和船身。色名和色号来自作者视频。平面构成和演变节奏由本站设计。",
+    "prompt": "制作一张可对照用色变化的海岸海报，颜色依次为暖砂杏 #EED9CE、陶土棕 #8C4230、松石青 #22B8B0。\n\n暖砂杏为海岸定下温度。陶土棕分开天空、船帆与波浪。松石青引入冷暖对比，点亮太阳和船身。分步渐变，构图保持固定。允许暂停、手动选色阶和复位。色名和色号来自作者视频。平面构成和演变节奏由本站设计。",
+    "promptTitle": "分步配色演示（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡（第30、31秒，校对图 5、6）",
+        "text": "暖砂杏\n#EED9CE\n陶土棕\n#8C4230\n松石青\n#22B8B0"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-sand-turquoise.html",
+    "deferDemo": true,
+    "imageCredit": "大亮AI ·《高级感配色的秘密：第三个颜色决定记忆点！》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2873a5000000000f032947"
+  }
+]);
+
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "palette-dashboard-peak",
+    "name": "深炭仪表盘，只点亮数据峰值",
+    "en": "Palette Dashboard Peak",
+    "category": "配色",
+    "scene": "工作台",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "只给峰值一抹青柠色，找到本周最高的一天。使用示例数据。色号与中性色由本站试配。",
+    "prompt": "制作一张可对照用色变化的深色柱状图仪表盘，颜色依次为深炭 #1C2221、雾灰绿 #ADBFB7、荧光青柠 #CEFF43。\n\n先用深炭色的明暗层次排出图表。雾灰绿画出斜纹柱，细线保留轮廓。只给峰值一抹青柠色，找到本周最高的一天。分步渐变，构图保持固定。允许暂停、手动选色阶和复位。使用示例数据。色号与中性色由本站试配。",
+    "promptTitle": "分步配色演示（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频字幕（校对图 1 至 8）",
+        "text": "配色上整个页面采用深炭色背景\n搭配极细的半透明描边\n柱状图用斜纹代替大面积的实色填充\n只给数据峰值一抹荧光青柠色"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-dashboard-peak.html",
+    "deferDemo": true,
+    "imageCredit": "叨叨AI ·《提升AI审美的Dashboard设计细节》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2b4114000000000901a53a"
+  },
+  {
+    "id": "palette-dashboard-glass",
+    "name": "暮紫与海蓝，给日历铺一层渐变",
+    "en": "Palette Dashboard Glass",
+    "category": "配色",
+    "scene": "工作台",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "海蓝融入暮紫渐变，半透明面板承载日期。使用示例数据。色号与中性色由本站试配。",
+    "prompt": "制作一张可对照用色变化的日历仪表盘，颜色依次为瓷白 #F5F5F7、暮紫 #6334B4、海蓝 #006895。\n\n用瓷白和明暗差分清数据大小。暮紫分出日历区域，左侧数字保持清晰。海蓝融入暮紫渐变，半透明面板承载日期。分步渐变，构图保持固定。允许暂停、手动选色阶和复位。使用示例数据。色号与中性色由本站试配。",
+    "promptTitle": "分步配色演示（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频字幕（校对图 11 至 22）",
+        "text": "左侧通过超大字号突出核心数据\n其余卡片弱化边框和装饰\n让信息保持清晰的阅读层级\n右侧则大胆使用大面积的暮紫与海蓝渐变\n结合半透明玻璃材质\n将原本独立的数据和日历整合在一起"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-dashboard-glass.html",
+    "deferDemo": true,
+    "imageCredit": "叨叨AI ·《提升AI审美的Dashboard设计细节》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2b4114000000000901a53a"
+  }
+]);
+
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "palette-weekly-editorial-layout",
+    "name": "白底黑字，红色只点睛",
+    "en": "Palette Weekly Editorial Layout",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让九成版面维持黑白，红色只划细线、标序号或栏目。",
+    "prompt": "让九成版面维持黑白，红色只划细线、标序号或栏目。\n\n按顺序试配纸白 #FFFFFF、墨黑 #19191B、刊物红 #BE1D2C。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配。原文的 90% 指黑白版面合计，未规定红色占满其余面积。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · Prezto",
+        "text": "90% 保持白底黑字，红只用在细框线、序号和栏目小标签上"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-weekly-editorial-layout.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · Prezto《时代周刊风公众号排版参数，用Prezto直接抄》。色值为本站试配。原文的 90% 指黑白版面合计，未规定红色占满其余面积。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#weekly-editorial-layout",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-ppt-editorial-design",
+    "name": "整套演示文稿统一三类颜色",
+    "en": "Palette Ppt Editorial Design",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让中性底贯穿整套幻灯片，主色统一标题，强调色只标出当前结论。",
+    "prompt": "让中性底贯穿整套幻灯片，主色统一标题，强调色只标出当前结论。\n\n按顺序试配中性白 #F6F6F3、深海蓝 #19334B、橙红 #D44D33。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，原文指定颜色角色，未限定色相。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 飞飞不绕弯（AI版）",
+        "text": "全套 PPT 使用统一且克制的视觉系统，原则上仅使用一种主色、一种强调色及中性色"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-ppt-editorial-design.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · 飞飞不绕弯（AI版）《目前为止见过的最惊艳的PPT去AI味提示词》。色值为本站试配，原文指定颜色角色，未限定色相。",
+    "paletteReference": "https://aiross.wang/apps/prompt-wiki/?entry=ppt-editorial-design",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-paper-metaphor",
+    "name": "纸本海报的单点强调",
+    "en": "Palette Paper Metaphor",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让一小块朱红落在视线转折处，同色呼应的面积最多为主强调色的四分之一。",
+    "prompt": "让一小块朱红落在视线转折处，同色呼应的面积最多为主强调色的四分之一。\n\n按顺序试配纸米白 #F2EBD9、暖灰墨 #747066、朱红 #D53521。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配。面积可按整幅或活跃画面计算，两者分母不同。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 羊羊糕",
+        "text": "默认启用标准强调色模式，纸张与大部分画面油墨低饱和度，仅使用一处明确高饱和主强调色，主强调色面积占整张海报 0.8-3%，或占活跃画面 10-30%，可搭配少量同色系呼应色，总呼应色面积不超过强调色的 25%"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-paper-metaphor.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · 羊羊糕《提示词 (1).docx》。色值为本站试配。面积可按整幅或活跃画面计算，两者分母不同。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#paper-metaphor",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-paper-metaphor-block",
+    "name": "纸本海报的单色块模式",
+    "en": "Palette Paper Metaphor Block",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "指定单色块模式后，把钴蓝连成一个承担构图的完整形体，其余形体只用中性油墨。",
+    "prompt": "指定单色块模式后，把钴蓝连成一个承担构图的完整形体，其余形体只用中性油墨。\n\n按顺序试配米色纸 #EFE2C9、炭黑 #2D2B29、钴蓝 #234FCA。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配。面积可按整幅或活跃画面计算，两者分母不同。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 羊羊糕",
+        "text": "仅允许纸张底色、一套中性油墨、一块完整连续高饱和实色色块，色块占整张海报 3-12%或活跃画面 25-65%"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-paper-metaphor-block.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · 羊羊糕《提示词 (1).docx》。色值为本站试配。面积可按整幅或活跃画面计算，两者分母不同。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#paper-metaphor",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-paper-field-spring",
+    "name": "大色域里留一处朱砂",
+    "en": "Palette Paper Field Spring",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先看缩小后能否认出大色块，再把点睛色落在印记、窑火或染材上。",
+    "prompt": "先看缩小后能否认出大色块，再把点睛色落在印记、窑火或染材上。\n\n按顺序试配松青 #306A61、竹纸 #E9DFC2、朱砂红 #D5472D。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，选用原文举例中的朱砂红，整体点睛面积为 1%–3%。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · Orisynth AI",
+        "text": "画面可以设置一个面积极小的视觉点睛色，例如朱砂红、暖橙、枯金或灯火色，通常控制在整体面积的 1%–3%。"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-paper-field-spring.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · Orisynth AI《大佬经验！用提示词把东方美学玩透了》。色值为本站试配，选用原文举例中的朱砂红，整体点睛面积为 1%–3%。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#paper-field-spring",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-sea-arch-terrain-relief",
+    "name": "从照片提取两到四色",
+    "en": "Palette Sea Arch Terrain Relief",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先铺浅暖环境色，再用海青塑造主体，深靛压暗面，少量橙色标焦点。",
+    "prompt": "先铺浅暖环境色，再用海青塑造主体，深靛压暗面，少量橙色标焦点。\n\n按顺序试配浅暖灰 #EEE9DE、海青 #35797C、深靛 #203951、珊瑚橙 #DF7249。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，按作者的 2–4 色范围选用四色示范。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · ZuDi",
+        "text": "从上方照片中提取2–4种最具识别度和视觉力量的颜色重新调制，以大面积浅暖中性色作为环境基底，用一个最有代表性的主色强化主体体量，再以少量深色或高识别强调色建立层级。"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-sea-arch-terrain-relief.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · ZuDi《分享～3D微缩模型Ai提示词》。色值为本站试配，按作者的 2–4 色范围选用四色示范。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#sea-arch-terrain-relief",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-wenwen-botanical-poster",
+    "name": "植物海报的五个取色位置",
+    "en": "Palette Wenwen Botanical Poster",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "从花、叶、背景和投影取色，再选与植物呼应的字色，避免沿用同一套滤镜。",
+    "prompt": "从花、叶、背景和投影取色，再选与植物呼应的字色，避免沿用同一套滤镜。\n\n按顺序试配桂花黄 #E9AA39、叶绿 #4E713A、象牙白 #FBF7E9、深苔 #2B402B、琥珀字 #87400D。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，按照作者所列五个位置示范，原帖未给固定色号。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · wen wen",
+        "text": "建议提取5个HEX色值：\n\n1. 植物主体主色。\n2. 植物主体辅助色。\n3. 背景色。\n4. 阴影或深色。\n5. 字体强调色。"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wenwen-botanical-poster.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · wen wen《植物艺术海报 · 中文飘字》。色值为本站试配，按照作者所列五个位置示范，原帖未给固定色号。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#wenwen-botanical-poster",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-travel-stamp-pier",
+    "name": "照片色转复古印刷色",
+    "en": "Palette Travel Stamp Pier",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "保留原照最能辨认的冷暖关系，降低饱和度，让纸色透出，文字用深棕灰。",
+    "prompt": "保留原照最能辨认的冷暖关系，降低饱和度，让纸色透出，文字用深棕灰。\n\n按顺序试配纸米白 #F5ECD8、雾海蓝 #6F929E、旧陶红 #AE6554、棕灰 #514942。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配。此处用四色演示，作者未限定色数。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 今天玩点AI",
+        "text": "从原照片中提取代表性色彩，转化为柔和、低饱和的复古印刷配色。"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-travel-stamp-pier.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · 今天玩点AI《用AI把旅行照片做成邮票，真的太有感觉了！》。色值为本站试配。此处用四色演示，作者未限定色数。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#travel-stamp-pier",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-quiet-snow-station",
+    "name": "冷白留白与蓝灰长影",
+    "en": "Palette Quiet Snow Station",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "以冷白为大底，蓝灰拉出长影，深蓝黑勾轮廓，把少量暖橙留给焦点。",
+    "prompt": "以冷白为大底，蓝灰拉出长影，深蓝黑勾轮廓，把少量暖橙留给焦点。\n\n按顺序试配冷白 #F1F7FA、蓝灰 #ABC5D5、深蓝黑 #193144、暖橙 #E35F29。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，原文把点缀色留作变量，本例采用暖橙。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 驼鹿画布",
+        "text": "主体和环境投下清晰、长而扁平的蓝灰色阴影，画面只使用极少量【点缀色】作为视觉焦点。"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-quiet-snow-station.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · 驼鹿画布《每天一个超赞提示词｜极简主义get！》。色值为本站试配，原文把点缀色留作变量，本例采用暖橙。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#quiet-snow-station",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-birdwatcher-halftone-comic",
+    "name": "复古漫画限用四到五色",
+    "en": "Palette Birdwatcher Halftone Comic",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "从原照保留少数鲜明主色，以奶油白打底，网点密度代替渐变阴影。",
+    "prompt": "从原照保留少数鲜明主色，以奶油白打底，网点密度代替渐变阴影。\n\n按顺序试配奶油白 #FFF2CE、油墨黑 #222229、朱红 #D63D2D、明黄 #FFCD26、深蓝 #183B70。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，按作者的 4–5 色范围示范五色。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 陈伟",
+        "text": "以原照主色为基础，限制在4—5种主色，加入奶油白底色与高对比强调色；色彩鲜明饱和，造型简洁俏皮。"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-birdwatcher-halftone-comic.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · 陈伟《Howto丨用AI做6种创意修图干货（附提示词）》。色值为本站试配，按作者的 4–5 色范围示范五色。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#birdwatcher-halftone-comic",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-harbor-fabric-poster",
+    "name": "同色系深浅拼出层次",
+    "en": "Palette Harbor Fabric Poster",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "从原照取一种代表色，依次加深布片，同色格纹只作局部变化。",
+    "prompt": "从原照取一种代表色，依次加深布片，同色格纹只作局部变化。\n\n按顺序试配浅米麻 #E7D9BC、浅海蓝 #AACED3、海蓝 #4D94A6、靛蓝 #1E536E。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，选择海蓝演示同色系深浅层次。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 陈伟",
+        "text": "布料颜色提取自原照，以同色系深浅变化搭配少量格纹。"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-harbor-fabric-poster.html",
+    "deferDemo": true,
+    "imageCredit": "收藏原文 · 陈伟《Howto丨用AI做6种创意修图干货（附提示词）》。色值为本站试配，选择海蓝演示同色系深浅层次。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#harbor-fabric-poster",
+    "paletteSource": "saved"
+  },
+  {
+    "id": "palette-article-gif",
+    "name": "用颜色区分四种状态",
+    "en": "Palette Article Gif",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先保持背景一致，再依次点亮进行、通过、淘汰和提醒，同一颜色始终对应同一含义。",
+    "prompt": "先保持背景一致，再依次点亮进行、通过、淘汰和提醒，同一颜色始终对应同一含义。\n\n按顺序试配暖白 #FAF9F5、进行蓝 #1857C5、通过绿 #137346、淘汰红 #BD3444、提醒黄 #E0AC21。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n暖白 #FAF9F5 为本站原条目指定值，四种状态色值为本站试配。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 提示词百科",
+        "text": "本站整理版写道“颜色只表达有意义的状态，例如蓝色表示进行中、绿色表示通过、红色表示过滤或淘汰、黄色表示提醒。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-article-gif.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 提示词百科《创建 article-gif 技能，把文章内容做成 GIF 动图》。暖白 #FAF9F5 为本站原条目指定值，四种状态色值为本站试配。",
+    "paletteReference": "https://aiross.wang/apps/prompt-wiki/?entry=article-gif",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-design-ref-dark-text-contrast",
+    "name": "深色界面的文字明度",
+    "en": "Palette Design Ref Dark Text Contrast",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "固定深底，分别比较次要文字和正文的亮度，避免用色相差代替可读性检查。",
+    "prompt": "固定深底，分别比较次要文字和正文的亮度，避免用色相差代替可读性检查。\n\n按顺序试配夜蓝黑 #111827、灰蓝 #94A3B8、暖白 #F9FAFB。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色依据本站整理版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站整理版写道“固定深色背景，让次要文字亮度可调，实时用 sRGB 相对亮度计算前景与背景的对比度。给普通正文标注 4.5:1”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-design-ref-dark-text-contrast.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《深色文字对比检查》。色值为本站试配，配色依据本站整理版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#design-ref-dark-text-contrast",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-web-style-glassmorphism",
+    "name": "界面强调色从照片里取",
+    "en": "Palette Web Style Glassmorphism",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "从主图取暖色给播放控件，正文保留深色，让照片透过浅面板。",
+    "prompt": "从主图取暖色给播放控件，正文保留深色，让照片透过浅面板。\n\n按顺序试配暖砂 #C9905C、磨砂白 #F7F1E7、深咖 #352F29、焦糖 #9D4617。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色依据本站整理版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站整理版写道“从照片中取界面强调色。让背光和颜色透入面板，播放控件和正文保留足够对比度。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-web-style-glassmorphism.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《玻璃拟态》。色值为本站试配，配色依据本站整理版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#web-style-glassmorphism",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-web-style-neubrutalism",
+    "name": "粗黑轮廓分开高饱和色",
+    "en": "Palette Web Style Neubrutalism",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "将两块鲜亮色并置，用连续黑边和硬投影分开相邻的标题与图形。",
+    "prompt": "将两块鲜亮色并置，用连续黑边和硬投影分开相邻的标题与图形。\n\n按顺序试配墨黑 #161419、亮黄 #FFDD27、紫罗兰 #8154EE。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色依据本站整理版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站整理版写道“用粗黑描边、硬投影和高饱和撞色组成标题、头像和作品卡。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-web-style-neubrutalism.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《新粗野主义》。色值为本站试配，配色依据本站整理版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#web-style-neubrutalism",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-oil-ui-gallery-vesper-crm",
+    "name": "蓝白两色统一插图与图表",
+    "en": "Palette Oil Ui Gallery Vesper Crm",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让白色留出呼吸，蓝色同时承担版画线条和图表标记。",
+    "prompt": "让白色留出呼吸，蓝色同时承担版画线条和图表标记。\n\n按顺序试配纸白 #F8FCFF、群青 #2346B5。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色依据本站整理版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站整理版写道“限制为蓝白双色，先让网点雕刻占半屏，再以三块窄画幅展示 CRM 功能。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-oil-ui-gallery-vesper-crm.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《Vesper · 营收 CRM · 克莱因蓝双色调铜版网点蚀刻》。色值为本站试配，配色依据本站整理版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#oil-ui-gallery-vesper-crm",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-mrlarus-travel-guide-guangzhou",
+    "name": "路线图把亮色留给换乘",
+    "en": "Palette Mrlarus Travel Guide Guangzhou",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让城市轮廓退后，加深路线，把醒目的颜色集中在换乘点和日期编号。",
+    "prompt": "让城市轮廓退后，加深路线，把醒目的颜色集中在换乘点和日期编号。\n\n按顺序试配浅底 #F7F7ED、灰蓝 #B9CED5、深蓝 #1F4B66、橙红 #D14222。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色依据本站整理版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“城市轮廓用低对比灰蓝，线路在浅底上保持高对比，强调色只给换乘节点和当日编号。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-mrlarus-travel-guide-guangzhou.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《广州三天攻略》。色值为本站试配，配色依据本站整理版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#mrlarus-travel-guide-guangzhou",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-mrlarus-fitness-chest-training",
+    "name": "动作图只标关键变化",
+    "en": "Palette Mrlarus Fitness Chest Training",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "浅色铺体积，细线说明轮廓，只给动作改变的部位上强调色，同时用线型区分含义。",
+    "prompt": "浅色铺体积，细线说明轮廓，只给动作改变的部位上强调色，同时用线型区分含义。\n\n按顺序试配浅灰蓝 #DBE7ED、深灰 #364554、橙红 #CF3E20。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色依据本站整理版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“浅灰蓝铺出人体体积，深灰细线说明轮廓。选一个高对比强调色集中表现本图要观察的变化。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-mrlarus-fitness-chest-training.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《胸肌训练 · 健身信息图》。色值为本站试配，配色依据本站整理版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#mrlarus-fitness-chest-training",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-mrlarus-ecommerce-ai-glasses",
+    "name": "产品中性色配冷暖反光",
+    "en": "Palette Mrlarus Ecommerce Ai Glasses",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先从产品提取中性色，再用冷暖反光区分材料，功能重点才出现品牌色。",
+    "prompt": "先从产品提取中性色，再用冷暖反光区分材料，功能重点才出现品牌色。\n\n按顺序试配石墨灰 #37393D、冰蓝 #A7D4F0、杏金 #F2C58E、品牌橙 #FF6322。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色依据本站整理版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“取产品中性色作背景，冷暖两道软反射区分哑光、金属或透明件。只在功能重点附近用品牌强调色。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-mrlarus-ecommerce-ai-glasses.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《AI 智能眼镜 · 电商详情图》。色值为本站试配，配色依据本站整理版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#mrlarus-ecommerce-ai-glasses",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-mrlarus-dense-chinese-layout-ai-education-campus-paper",
+    "name": "报纸用一种强调色区分栏目",
+    "en": "Palette Mrlarus Dense Chinese Layout Ai Education Campus Paper",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先用暖白和近黑排满内容，再只给报头或栏目名加墨蓝。",
+    "prompt": "先用暖白和近黑排满内容，再只给报头或栏目名加墨蓝。\n\n按顺序试配新闻纸 #EEE9DA、近黑 #23201C、墨蓝 #17436B。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色依据本站整理版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“底色用偏暖的新闻纸白，正文近黑，只给报头或栏目名一种强调色。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-mrlarus-dense-chinese-layout-ai-education-campus-paper.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《AI 教育校园日报 · 密集中文排版》。色值为本站试配，配色依据本站整理版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#mrlarus-dense-chinese-layout-ai-education-campus-paper",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-mrlarus-dense-chinese-layout-traditional-almanac",
+    "name": "朱红日期和墨黑长文",
+    "en": "Palette Mrlarus Dense Chinese Layout Traditional Almanac",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让日期先以红色跳出，长文字留在深墨层，避免整页信息争抢注意力。",
+    "prompt": "让日期先以红色跳出，长文字留在深墨层，避免整页信息争抢注意力。\n\n按顺序试配米白 #F5EACF、朱红 #B52F19、墨黑 #211B16。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色依据本站整理版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以温润米白纸面承载朱红和墨黑，默认用红色强调主日期，黑色负责长段信息。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-mrlarus-dense-chinese-layout-traditional-almanac.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《老黄历 · 密集中文排版》。色值为本站试配，配色依据本站整理版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#mrlarus-dense-chinese-layout-traditional-almanac",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-mrlarus-museum-breakdown-ming-hanfu-breakdown",
+    "name": "展品本色与弱化的次件",
+    "en": "Palette Mrlarus Museum Breakdown Ming Hanfu Breakdown",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "从实物抽取同一色相，主件保留本色，次件逐级减淡，旁置取色样张。",
+    "prompt": "从实物抽取同一色相，主件保留本色，次件逐级减淡，旁置取色样张。\n\n按顺序试配绢白 #F3ECDA、靛青 #22506B、浅青灰 #93AEBC。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色依据本站整理版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“主件保留准确色相，次件适当减淡。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-mrlarus-museum-breakdown-ming-hanfu-breakdown.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《明制汉服拆解图》。色值为本站试配，配色依据本站整理版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#mrlarus-museum-breakdown-ming-hanfu-breakdown",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-chinese-tradition-reframed",
+    "name": "纸白墨灰托出本色",
+    "en": "Palette Atlas Chinese Tradition Reframed",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先用纸白和墨灰定骨架，竹青分出深浅，最浓的一笔只落在主体。",
+    "prompt": "先用纸白和墨灰定骨架，竹青分出深浅，最浓的一笔只落在主体。\n\n按顺序试配纸白 #F4EDD9、墨灰 #47464A、浅竹 #A6BD9E、深竹 #245448。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“在纸白、墨灰之外，从主体本色选一种主色，沿明暗变化分出深浅。最浓处只落在视觉重点。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-chinese-tradition-reframed.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《国风 / 新中式》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-chinese-tradition-reframed",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-pastoral-hand-drawn-fantasy",
+    "name": "奶黄日照与青蓝背光",
+    "en": "Palette Atlas Pastoral Hand Drawn Fantasy",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "把浅奶黄放到受光面，青蓝留在背光处，转动光线时比较冷暖分界。",
+    "prompt": "把浅奶黄放到受光面，青蓝留在背光处，转动光线时比较冷暖分界。\n\n按顺序试配浅奶黄 #FFE9AC、青蓝 #87B2B6。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“阳光取浅奶黄，背光面加入低饱和青蓝。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-pastoral-hand-drawn-fantasy.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《花田与石桥 · 宫崎骏风格 · 日系手绘田园》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-pastoral-hand-drawn-fantasy",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-morandi-still-life",
+    "name": "暖灰里放一小块凉灰",
+    "en": "Palette Atlas Morandi Still Life",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "给三档陶色加入共同暖灰，最后以小面积凉灰拉出色温差。",
+    "prompt": "给三档陶色加入共同暖灰，最后以小面积凉灰拉出色温差。\n\n按顺序试配暖灰 #CCC1B5、浅陶 #DDC4B4、陶粉 #C8A99B、褐灰 #A38B80、凉灰 #8EA3A8。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用少量共同的暖灰调和全画，从主体原色提取三到五个相邻色阶。在偏暖的灰里放入一小块凉灰，或反过来。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-morandi-still-life.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《莫兰迪风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-morandi-still-life",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-van-gogh-brushwork",
+    "name": "冷色底上集中暖色",
+    "en": "Palette Atlas Van Gogh Brushwork",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让蓝紫和青绿相互穿插，橙光只出现一两次，避免暖色铺满。",
+    "prompt": "让蓝紫和青绿相互穿插，橙光只出现一两次，避免暖色铺满。\n\n按顺序试配深蓝 #1A386B、青绿 #158883、紫罗兰 #675A9C、金橙 #FFAF36。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“选一组互补色，冷色托住整体，暖色集中在一至两处关键位置。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-van-gogh-brushwork.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《旋涡星夜 · 梵高风格 · 后印象派厚涂》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-van-gogh-brushwork",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-cyberpunk",
+    "name": "冷环境中的局部洋红光",
+    "en": "Palette Atlas Cyberpunk",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先用冷色分开空间，再只让一处有用途的光源照亮关键动作。",
+    "prompt": "先用冷色分开空间，再只让一处有用途的光源照亮关键动作。\n\n按顺序试配暗蓝 #172647、冷青 #48BECB、洋红 #F13C91。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“先用偏冷的环境光交代体积，再选择一处具有实际用途的局部发光面，以暖红或洋红照亮关键动作。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-cyberpunk.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《赛博朋克风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-cyberpunk",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-steampunk",
+    "name": "冷灰空气里的铜与琥珀",
+    "en": "Palette Atlas Steampunk",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "把暗铁与暖铜并排，在磨亮的边缘加琥珀反光，背景保持冷灰。",
+    "prompt": "把暗铁与暖铜并排，在磨亮的边缘加琥珀反光，背景保持冷灰。\n\n按顺序试配冷灰 #8B999E、暗铁 #313638、暖铜 #AF653D、琥珀 #FFBC52。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用冷灰空气衬出琥珀色反光，保留手工刻线的细小误差。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-steampunk.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《蒸汽朋克风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-steampunk",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-cozy-anime-background",
+    "name": "暖空气里保留青灰阴影",
+    "en": "Palette Atlas Cozy Anime Background",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先铺暖色空气，再将阴影移到淡青灰，交界处保留环境反光。",
+    "prompt": "先铺暖色空气，再将阴影移到淡青灰，交界处保留环境反光。\n\n按顺序试配浅蜜黄 #FFE5B7、青灰 #93ACB0。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“空气偏暖时，在阴影里保留清淡的青灰，空气偏凉时，在靠近主体的位置留一处温和的暖色。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-cozy-anime-background.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《河畔相遇 · 日系手绘治愈动画风 · 日系手绘田园》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-cozy-anime-background",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-post-impressionist-impasto",
+    "name": "从主体提取一冷一暖",
+    "en": "Palette Atlas Post Impressionist Impasto",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "把一冷一暖分配到大小不同的色面，观察大面如何决定整幅情绪。",
+    "prompt": "把一冷一暖分配到大小不同的色面，观察大面如何决定整幅情绪。\n\n按顺序试配蓝绿 #206A76、暖橙 #E99645。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用【主色调】决定全画的情绪，未指定时从主体固有色提炼一冷一暖。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-post-impressionist-impasto.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《金色麦田 · 后印象派厚涂油画风 · 后印象派厚涂》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-post-impressionist-impasto",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-rococo",
+    "name": "象牙底上的柔亮浅色",
+    "en": "Palette Atlas Rococo",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "从两种明亮浅色转向灰紫阴影，最后只在转折处留几笔奶白。",
+    "prompt": "从两种明亮浅色转向灰紫阴影，最后只在转折处留几笔奶白。\n\n按顺序试配暖象牙 #FAEDD2、玫瑰粉 #EABBB5、雾薄荷 #B3D1C4、灰紫 #9A8CA6、奶白 #FFFDF3。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以暖象牙色打底，从主体本色调出两种柔亮的浅色，阴影微偏灰紫或珍珠蓝。用薄而细的油彩晕开半明面，在受光转折留几笔不连续的奶白高光。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-rococo.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《洛可可风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-rococo",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-impressionism",
+    "name": "受光面与环境反射分色",
+    "en": "Palette Atlas Impressionism",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让光源色染上受光面，在背光面引入环境色，两者在局部并置。",
+    "prompt": "让光源色染上受光面，在背光面引入环境色，两者在局部并置。\n\n按顺序试配浅暖黄 #FFDA92、冷天蓝 #7FABC9。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“从主光提取一种浅暖色，从环境反射提取一种偏冷色。浅色物体的受光面染上光源色，背光面带出周围色彩。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-impressionism.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《印象派风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-impressionism",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-expressionism",
+    "name": "用冷暖反差突出主体",
+    "en": "Palette Atlas Expressionism",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先扩大橙色背景，再以相反的冷色压住主形，比较反转前后的情绪。",
+    "prompt": "先扩大橙色背景，再以相反的冷色压住主形，比较反转前后的情绪。\n\n按顺序试配灼橙 #E66935、靛蓝 #253A7C。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“先铺一块大面积的情绪底色，再用与它冷暖相反的颜色压住主体。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-expressionism.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《表现主义风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-expressionism",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-minimalism",
+    "name": "中性底与低饱和主色",
+    "en": "Palette Atlas Minimalism",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "保留一片温和的中性底，主色只改变深浅，最暗处形成一个落点。",
+    "prompt": "保留一片温和的中性底，主色只改变深浅，最暗处形成一个落点。\n\n按顺序试配暖灰白 #F6F2E9、淡青 #A4BFBA、沉青 #3D6461。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“若给定【主色】，围绕它组织同色深浅，未指定时从主体原色取一个低饱和色，与温和的中性底色形成清楚反差。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-minimalism.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《极简主义风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-minimalism",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-pop-art",
+    "name": "纸白实黑夹两种油墨",
+    "en": "Palette Atlas Pop Art",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先看黑白轮廓，再套两种高纯度油墨，保留纸白作高光。",
+    "prompt": "先看黑白轮廓，再套两种高纯度油墨，保留纸白作高光。\n\n按顺序试配纸白 #FFF9E8、实黑 #19181A、柠黄 #FFE128、品红 #EB1769。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“把连续明暗归并为纸白、纯色和实黑。以两至三种高纯度油墨色做大面套印，主色负责识别，另一色加强冲突。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-pop-art.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《波普艺术风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-pop-art",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-flat-illustration",
+    "name": "一个主色与一个对比色",
+    "en": "Palette Atlas Flat Illustration",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用三档中性色分出空间，主色落在主体，最亮的对比色标出动作位置。",
+    "prompt": "用三档中性色分出空间，主色落在主体，最亮的对比色标出动作位置。\n\n按顺序试配暖白 #F5F0E5、石灰 #858A89、炭灰 #282E35、湖蓝 #1D7391、亮橙 #FF7533。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“选一个主色、一个对比色和两至三个中性色。主体与背景先拉开明度，再把最鲜明的对比色用于动作发生的位置。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-flat-illustration.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《扁平插画风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-flat-illustration",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-futurism",
+    "name": "只在功能变化处用亮色",
+    "en": "Palette Atlas Futurism",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "冷灰和雾蓝先铺出材质，触发功能时再点亮一处橙色。",
+    "prompt": "冷灰和雾蓝先铺出材质，触发功能时再点亮一处橙色。\n\n按顺序试配冷灰 #C9D4DB、雾蓝 #7195AE、信号橙 #FF592A。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“冷灰和低饱和蓝建立空间。区分哑光陶瓷、拉丝金属、透明复合材料的反射方式，只选与题材匹配的两种。强调色落在功能变化的部位”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-futurism.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《未来主义风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-futurism",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-wabi-sabi",
+    "name": "材料本色与微冷灰",
+    "en": "Palette Atlas Wabi Sabi",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "保留材料本来的褐色，在相邻面加冷灰，防止整幅都染成棕黄。",
+    "prompt": "保留材料本来的褐色，在相邻面加冷灰，防止整幅都染成棕黄。\n\n按顺序试配木褐 #96765E、微冷灰 #8C9B9D。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以原有材料色为主，辅以略冷的灰或温暖的土色，避免统一染成棕黄。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-wabi-sabi.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《侘寂风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-wabi-sabi",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-dark-gothic",
+    "name": "暗酒红聚焦深灰层次",
+    "en": "Palette Atlas Dark Gothic",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "从近黑经炭灰逐步退到蓝灰，灰紫过渡，暗酒红只留在焦点。",
+    "prompt": "从近黑经炭灰逐步退到蓝灰，灰紫过渡，暗酒红只留在焦点。\n\n按顺序试配近黑 #13141A、炭灰 #35343E、蓝灰 #6E8093、灰紫 #7A687F、暗酒红 #8C243E。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用近黑色压住前景两角，以炭灰托出主体体积，留蓝灰给空气和远处。再从高处投下一道冷光，擦过突起的边缘，低处只保留一小片暖反光。将暗酒红集中到视觉焦点，其他地方用灰紫过渡。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-dark-gothic.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《暗黑哥特风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-dark-gothic",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-post-apocalyptic-wasteland",
+    "name": "焦褐和灰蓝穿过土黄尘气",
+    "en": "Palette Atlas Post Apocalyptic Wasteland",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用焦褐与灰蓝分开前景，远处逐层加土黄色，让反差自然减弱。",
+    "prompt": "用焦褐与灰蓝分开前景，远处逐层加土黄色，让反差自然减弱。\n\n按顺序试配焦褐 #56372C、灰蓝 #647E90、土黄 #C8A163。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“近处以厚实的焦褐和灰蓝分清遮挡关系。用干笔擦出粗糙断口，再逐层薄罩土黄色尘气。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-post-apocalyptic-wasteland.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《废土末日风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-post-apocalyptic-wasteland",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-space-opera",
+    "name": "蓝黑深空与金橙侧光",
+    "en": "Palette Atlas Space Opera",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先铺蓝黑，在远处叠一层灰紫，再让金橙沿侧后方勾边。",
+    "prompt": "先铺蓝黑，在远处叠一层灰紫，再让金橙沿侧后方勾边。\n\n按顺序试配蓝黑 #0A152B、灰紫 #655778、金橙 #FFB44A。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以蓝黑铺底，用灰紫薄涂出稀薄的远光，选一个偏金橙的恒星光源从侧后方照入。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-space-opera.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《太空歌剧风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-space-opera",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-y2k",
+    "name": "银白隔开深紫与青蓝",
+    "en": "Palette Atlas Y2K",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "金属转面用三道冷色窄带，只有薄膜折角从粉红变到冰青。",
+    "prompt": "金属转面用三道冷色窄带，只有薄膜折角从粉红变到冰青。\n\n按顺序试配深紫 #493370、银白 #E5F0F2、青蓝 #268DCC、粉红 #FF81BD、冰青 #A7FBF2。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“金属包边沿曲率交替出现深紫、银白与青蓝的窄带。镭射薄膜只在转向处从粉红过渡到冰青，保留一段近乎无色的亮面，避免彩虹涂满物体。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-y2k.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《Y2K风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-y2k",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-memphis-design",
+    "name": "鲜色拼块用黑白隔开",
+    "en": "Palette Atlas Memphis Design",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "在四个候选中选孔雀绿、珊瑚红和亮黄，绿色留大面，红色只占小面，黑白切开边界。",
+    "prompt": "在四个候选中选孔雀绿、珊瑚红和亮黄，绿色留大面，红色只占小面，黑白切开边界。\n\n按顺序试配米白 #FFF5DB、孔雀绿 #00A08E、珊瑚红 #FF5A52、亮黄 #FED642、黑 #18181B。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用米白打底，从孔雀绿、珊瑚红、亮黄、深紫中选三色。最大的面积交给一种主色，小面积用互补色吸引目光，黑白负责切开相近色面。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-memphis-design.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《孟菲斯风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-memphis-design",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-japanese-minimalism",
+    "name": "纸白木褐与低饱和本色",
+    "en": "Palette Atlas Japanese Minimalism",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "在三种材料底色上只保留一小处茶青，避免点缀色抢走留白。",
+    "prompt": "在三种材料底色上只保留一小处茶青，避免点缀色抢走留白。\n\n按顺序试配纸白 #F7F3E8、木褐 #987550、暖灰 #B8AFA1、茶青 #7A8E72。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以纸白、木褐和暖灰为底，保留主体原有的一点低饱和颜色。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-japanese-minimalism.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《日式极简风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-japanese-minimalism",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-korean-soft-daylight",
+    "name": "乳白浅杏配薄荷绿",
+    "en": "Palette Atlas Korean Soft Daylight",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "大底分成乳白与浅杏，焦点和远处一个小呼应共用薄荷绿。",
+    "prompt": "大底分成乳白与浅杏，焦点和远处一个小呼应共用薄荷绿。\n\n按顺序试配乳白 #FFFDF3、浅杏 #F6DCC3、淡薄荷绿 #93CEAD。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以乳白和浅杏为大底，让【点缀色】出现在焦点和一处很小的呼应上，默认用淡薄荷绿。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-korean-soft-daylight.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《韩系清新风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-korean-soft-daylight",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-vintage-paris",
+    "name": "蜜色高光与酒红焦点",
+    "en": "Palette Atlas Vintage Paris",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让蜂蜜色过渡到带橄榄灰的咖啡阴影，从酒红和墨绿中选酒红收住视线。",
+    "prompt": "让蜂蜜色过渡到带橄榄灰的咖啡阴影，从酒红和墨绿中选酒红收住视线。\n\n按顺序试配蜂蜜 #E7AD54、橄榄灰 #85825D、咖啡褐 #674936、奶白 #FAEDD7、酒红 #832F43。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“亮处偏蜂蜜色，阴影沉入带一点橄榄灰的咖啡褐。保留奶白的高光，选一小块酒红或墨绿承接视线。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-vintage-paris.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《法式复古风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-vintage-paris",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-vintage-americana",
+    "name": "奶油白调和深红与蓝绿",
+    "en": "Palette Atlas Vintage Americana",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "把低饱和蓝绿放在深红旁边，以奶油白拉开色块，红晕只擦亮边。",
+    "prompt": "把低饱和蓝绿放在深红旁边，以奶油白拉开色块，红晕只擦亮边。\n\n按顺序试配奶油白 #F8EDD3、深红 #972A39、灰蓝绿 #538988。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用奶油白、深红与低饱和蓝绿搭配。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-vintage-americana.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《美式复古风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-vintage-americana",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-los-angeles-sunshine",
+    "name": "天蓝沙杏配番茄红",
+    "en": "Palette Atlas Los Angeles Sunshine",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先用天蓝和沙杏分出开阔大面，选一处番茄红让视线停留。",
+    "prompt": "先用天蓝和沙杏分出开阔大面，选一处番茄红让视线停留。\n\n按顺序试配天蓝 #62B2E3、沙杏 #F2D4A4、番茄红 #E14732。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“先建立明亮的天蓝与沙杏色大关系，主体选一处薄荷绿、番茄红或原有高彩度颜色做重点。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-los-angeles-sunshine.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《洛杉矶阳光风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-los-angeles-sunshine",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-sunlit-woodland",
+    "name": "橄榄绿阴影与黄绿亮雾",
+    "en": "Palette Atlas Sunlit Woodland",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用青灰和橄榄绿连成阴影，让黄绿色亮区向远处逐渐合并。",
+    "prompt": "用青灰和橄榄绿连成阴影，让黄绿色亮区向远处逐渐合并。\n\n按顺序试配青灰 #6B8788、深橄榄绿 #3C5127、黄绿 #D5DF8B。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用青灰和深橄榄绿铺出连贯的阴影，再沿同一入射方向让晨光穿过疏密不同的叶隙。近处光斑边缘较清楚，随承接面的起伏转折，远处合并成薄薄的黄绿色亮雾。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-sunlit-woodland.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《清新森系风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-sunlit-woodland",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-fairy-tale-storybook",
+    "name": "橙绿对照里保留纸白",
+    "en": "Palette Atlas Fairy Tale Storybook",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让暖橙与嫩绿互衬，冷阴影放在第二层，亮面直接留出纸白。",
+    "prompt": "让暖橙与嫩绿互衬，冷阴影放在第二层，亮面直接留出纸白。\n\n按顺序试配暖白纸 #FFF6DC、暖橙 #EF9348、嫩绿 #92C968、冷灰蓝 #8CAEC2。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“在暖白纤维纸上先湿画浅色远景，等轮廓将干时叠入第二层冷色阴影。近处以较干的笔锋描出边沿，用彩铅补少量线条。暖橙与嫩绿互相映衬，亮部直接留纸白，让光顺着故事方向移动。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-fairy-tale-storybook.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《童话绘本风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-fairy-tale-storybook",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-childrens-illustration",
+    "name": "奶油黄底上的草绿和珊瑚粉",
+    "en": "Palette Atlas Childrens Illustration",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "浅绿和粉色分别标出动作双方，在接触位置提亮，落影仅用浅紫灰。",
+    "prompt": "浅绿和粉色分别标出动作双方，在接触位置提亮，落影仅用浅紫灰。\n\n按顺序试配奶油黄 #FFF0AD、浅草绿 #91CA75、珊瑚粉 #FF837B、浅紫灰 #B5ABC1。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“铺奶油黄底色，以浅草绿和珊瑚粉区分动作双方，最鲜明的颜色集中在接触处。平涂色面上留轻微蜡笔颗粒，边缘用比本色稍深的彩铅断续描绘。光从一侧照入，接地处用一小块浅紫灰压稳形体。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-childrens-illustration.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《儿童插画风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-childrens-illustration",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-american-comics",
+    "name": "钴蓝橙黄分开前后层",
+    "en": "Palette Atlas American Comics",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先看黑块和白色高光，再让钴蓝退后，橙黄前移，中间调用网点。",
+    "prompt": "先看黑块和白色高光，再让钴蓝退后，橙黄前移，中间调用网点。\n\n按顺序试配实黑 #14151A、纸白 #FFFAEB、冷钴蓝 #194AAF、暖橙黄 #FFAB28。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“在墨稿下铺饱满的平涂色，冷钴蓝与暖橙黄分开前后层次。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-american-comics.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《美式漫画风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-american-comics",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-pixel-art",
+    "name": "像素材质分明暗三阶",
+    "en": "Palette Atlas Pixel Art",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "只演示一组材质的暗、中、亮三阶，暗部偏冷，亮部偏暖。",
+    "prompt": "只演示一组材质的暗、中、亮三阶，暗部偏冷，亮部偏暖。\n\n按顺序试配冷暗蓝 #355178、中蓝 #5B97B3、暖浅青 #CAE1CC。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配。本例仅展示一种材质的三档色阶，整幅建议为 16 至 24 色。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“全画尽量控制在 16 至 24 色。为主要材质分配亮、中、暗三阶颜色，让阴影略偏冷，受光面略偏暖。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-pixel-art.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《像素艺术风》。色值为本站试配。本例仅展示一种材质的三档色阶，整幅建议为 16 至 24 色。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-pixel-art",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-low-poly",
+    "name": "远景逐层靠近浅蓝灰",
+    "en": "Palette Atlas Low Poly",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "保留中景最清楚的色相，远处逐层减淡，近景保持较大明暗反差。",
+    "prompt": "保留中景最清楚的色相，远处逐层减淡，近景保持较大明暗反差。\n\n按顺序试配深山青 #244342、中景绿 #428F76、雾青 #91B5AD、浅蓝灰 #CBDDE4。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“近景明暗落差大，中景保留最清楚的颜色，后方逐层降低饱和度并向浅蓝灰靠拢。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-low-poly.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《低多边形风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-low-poly",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-clay-animation",
+    "name": "暖陶红与浅草绿互衬",
+    "en": "Palette Atlas Clay Animation",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用红绿两大色面建立模型，深色只放在表情和结构缝隙。",
+    "prompt": "用红绿两大色面建立模型，深色只放在表情和结构缝隙。\n\n按顺序试配暖陶红 #CA563D、浅草绿 #ACC978、深褐 #452D28。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“直接使用有本色的黏土，暖陶红与浅草绿可互为衬托，深色只用在表情或结构缝里。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-clay-animation.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《黏土动画风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-clay-animation",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-needle-felting",
+    "name": "奶白栗棕加少量苔绿",
+    "en": "Palette Atlas Needle Felting",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先把三种柔和主色交织成大面，最后用一点苔绿做细节。",
+    "prompt": "先把三种柔和主色交织成大面，最后用一点苔绿做细节。\n\n按顺序试配奶白 #F8ECD5、栗棕 #83492F、暖灰 #ADA497、苔绿 #678248。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用奶白、栗棕、暖灰建立主色，取【点缀色】做少量细节，默认苔绿。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-needle-felting.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《毛毡手作风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-needle-felting",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-layered-paper-cut",
+    "name": "朱红米白靛青三色套叠",
+    "en": "Palette Atlas Layered Paper Cut",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "每层纸只用一种实色，用遮挡显示三层轮廓，替换朱红即可换主色。",
+    "prompt": "每层纸只用一种实色，用遮挡显示三层轮廓，替换朱红即可换主色。\n\n按顺序试配朱红 #D63625、米白 #F5EAD3、靛青 #213E71。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“默认朱红、米白、靛青三色套叠，可用【主色】替换朱红。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-layered-paper-cut.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《剪纸风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-layered-paper-cut",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-ukiyo-e",
+    "name": "靛蓝定暗部，朱色只落焦点",
+    "en": "Palette Atlas Ukiyo E",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "在原文三至五色的范围内选三色，以纸白留亮面，朱色收在焦点附近。",
+    "prompt": "在原文三至五色的范围内选三色，以纸白留亮面，朱色收在焦点附近。\n\n按顺序试配靛蓝 #1D4169、纸白 #F6E8CC、朱色 #C94329。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“从题材中挑三到五种颜色，以靛蓝或墨青稳定暗部，温润纸白留作亮部，朱色只在焦点附近出现。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-ukiyo-e.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《浮世绘风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-ukiyo-e",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-dunhuang-mural",
+    "name": "石绿石青与土红平涂",
+    "en": "Palette Atlas Dunhuang Mural",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "在温赭色底以红褐起稿，石绿、石青和土红铺面，浅土黄连接冷暖。",
+    "prompt": "在温赭色底以红褐起稿，石绿、石青和土红铺面，浅土黄连接冷暖。\n\n按顺序试配温赭 #BC804F、红褐 #743C2D、石绿 #538A68、石青 #356990、土红 #AC4C34、浅土黄 #E2BC6E。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“在温赭色细泥底上以红褐线起稿，转折处加重，回旋处放细。大块平涂石绿、石青和土红，局部用浅土黄连接冷暖。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-dunhuang-mural.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《敦煌壁画风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-dunhuang-mural",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-song-dynasty-aesthetics",
+    "name": "暖绢底上薄施两色",
+    "en": "Palette Atlas Song Dynasty Aesthetics",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "从三种候选中选花青与淡赭叠染，亮面留绢底，轮廓相近时才加深墨。",
+    "prompt": "从三种候选中选花青与淡赭叠染，亮面留绢底，轮廓相近时才加深墨。\n\n按顺序试配暖绢 #E8D5AE、花青 #466B87、淡赭 #BF8D64、墨灰 #343531。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以绢本或熟宣的微暖底色统一画面。选择花青、淡赭或浅青绿中的两种薄施，暗色从重复罩染中生出。亮处透出底色，只在主形与背景接近时加一笔较深的墨线。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-song-dynasty-aesthetics.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《宋代美学风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-song-dynasty-aesthetics",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-tang-dynasty-elegance",
+    "name": "朱砂赭红围住一处青绿",
+    "en": "Palette Atlas Tang Dynasty Elegance",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "把最大的色块交给暖色，青绿靠近主形，泥金只描少量边线。",
+    "prompt": "把最大的色块交给暖色，青绿靠近主形，泥金只描少量边线。\n\n按顺序试配暖绢 #EED6A4、朱砂 #CD402F、赭红 #A64A36、青绿 #297B6E、泥金 #C19743。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以温暖绢色托住朱砂、赭红、青绿，最大色块偏暖，冷色集中在主形附近。先平敷底色，再沿受遮挡处薄染两层。抽取主体已有纹理，化为一组重复小纹饰，贴合曲面变形。泥金只描少数细边。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-tang-dynasty-elegance.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《唐风美学》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-tang-dynasty-elegance",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-guochao-illustration",
+    "name": "米黄隔开橙红和深海蓝",
+    "en": "Palette Atlas Guochao Illustration",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让橙红与深海蓝一暖一冷，米黄分隔相邻暗部，视线转折处才加亮黄。",
+    "prompt": "让橙红与深海蓝一暖一冷，米黄分隔相邻暗部，视线转折处才加亮黄。\n\n按顺序试配橙红 #EF4B21、深海蓝 #103D63、米黄 #F8DDA0、明黄 #FFD639。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“选一暖一冷两组主色，默认橙红与深海蓝。以米黄分开相邻深色，少量亮色点在视线转折处。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-guochao-illustration.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《国潮插画风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-guochao-illustration",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-classical-oil-portrait",
+    "name": "暖底色与冷灰中间调",
+    "en": "Palette Atlas Classical Oil Portrait",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "从暖褐底向深红和土黄叠加，再让冷灰衔接受光面与暗部。",
+    "prompt": "从暖褐底向深红和土黄叠加，再让冷灰衔接受光面与暗部。\n\n按顺序试配褐底 #543022、深红 #7D2831、土黄 #C79742、冷灰 #829095。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用透明的深红、土黄与冷灰分层罩染，暖亮面和偏冷中间调自然衔接。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-classical-oil-portrait.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《古典写实油画风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-classical-oil-portrait",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-dark-fantasy",
+    "name": "蓝炭灰与铅灰分出暗部",
+    "en": "Palette Atlas Dark Fantasy",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先比较三层冷灰的距离，再只在异常位置打开小面积绯红。",
+    "prompt": "先比较三层冷灰的距离，再只在异常位置打开小面积绯红。\n\n按顺序试配蓝炭灰 #172432、铅灰 #3B4956、雾灰白 #CCDADE、暗绯红 #A53048。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用偏蓝的炭灰概括最深处，用稍亮的铅灰表现大体积，最远处透出一层灰白空气。确保三个暗色层次仍能分辨。在主体后侧设置微弱冷光，只让转向光源的边缘露出断续亮线。另选一种低面积强调色指向异常位置。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-dark-fantasy.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《暗黑奇幻风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-dark-fantasy",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-eastern-fantasy",
+    "name": "青灰月白与一线淡金",
+    "en": "Palette Atlas Eastern Fantasy",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "将冷色层层铺开，逆光侧用一条细金边勾出焦点。",
+    "prompt": "将冷色层层铺开，逆光侧用一条细金边勾出焦点。\n\n按顺序试配青灰 #819B9D、月白 #F0F3E9、雾蓝 #668FA9、淡金 #E9CD7B。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以清冷青灰、月白和低饱和蓝色层层铺开，用一处淡金逆光勾出焦点。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-eastern-fantasy.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《东方玄幻风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-eastern-fantasy",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-biomechanical",
+    "name": "瓷白硬壳与深金属对照",
+    "en": "Palette Atlas Biomechanical",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先分出瓷白与金属，柔韧层透一点冷色，只在焦点放一道亮青。",
+    "prompt": "先分出瓷白与金属，柔韧层透一点冷色，只在焦点放一道亮青。\n\n按顺序试配瓷白 #EAEDE8、深金属 #242D37、冷青 #729AA8、荧青 #37E1BA。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以哑光瓷白和深色金属作为主调，柔韧部分透出微弱冷色。大面积柔光在硬壳上形成清晰反射带，软质处的亮暗过渡更宽。仅在焦点附近用一种细小亮色指示内部活性”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-biomechanical.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《生物机械风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-biomechanical",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-eastern-cyberpunk",
+    "name": "靛黑底上点亮青红双光",
+    "en": "Palette Atlas Eastern Cyberpunk",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让青光交代空间，从玫红和朱红中选朱红照亮主体，暗处留整片底色。",
+    "prompt": "让青光交代空间，从玫红和朱红中选朱红照亮主体，暗处留整片底色。\n\n按顺序试配靛蓝 #182D52、近黑 #0E111D、冷青 #2BDEDE、朱红 #FA452E。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“以靛蓝和近黑铺底，一处冷青主光交代空间，一处玫红或朱红灯光点亮主体。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-eastern-cyberpunk.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《赛博东方风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-eastern-cyberpunk",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-vaporwave",
+    "name": "玫粉淡紫与深蓝紫",
+    "en": "Palette Atlas Vaporwave",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用前三色拉开亮暗面，最深处回到蓝紫，亮边保持细窄。",
+    "prompt": "用前三色拉开亮暗面，最深处回到蓝紫，亮边保持细窄。\n\n按顺序试配玫粉 #F477B5、淡紫 #C7A4F5、冷青 #55D3E0、蓝紫 #352A72。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“用玫粉、淡紫和冷青分开亮面与暗面，最深处保留蓝紫。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-vaporwave.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《蒸汽波风格》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-vaporwave",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-retrofuturism",
+    "name": "晴蓝暖白配橙红信号",
+    "en": "Palette Atlas Retrofuturism",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先看晴蓝和暖白两个大面，从橙红和黄铜色中选橙红标出焦点。",
+    "prompt": "先看晴蓝和暖白两个大面，从橙红和黄铜色中选橙红标出焦点。\n\n按顺序试配晴蓝 #4F9ECB、暖白 #FFF4D9、橙红 #E75129。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“默认晴蓝与暖白为主，留一处橙红或黄铜色强调。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-retrofuturism.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《复古未来主义风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-retrofuturism",
+    "paletteSource": "studio"
+  },
+  {
+    "id": "palette-atlas-red-and-gold-guochao",
+    "name": "两层红纸配金色印纹",
+    "en": "Palette Atlas Red And Gold Guochao",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "先让深浅两种红分出底面和主形，再沿主形结构加少量金色印纹。",
+    "prompt": "先让深浅两种红分出底面和主形，再沿主形结构加少量金色印纹。\n\n按顺序试配深绛红 #8B1725、朱红 #D93329、金色 #E5B749。先看第一色的明暗关系，在同一张画面上逐次加入后面的颜色。每次渐变后停留片刻，让人看清新增颜色落在哪里。\n\n色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "promptTitle": "分步试配（本站整理版）",
+    "variants": [
+      {
+        "title": "本站整理依据 · 组件实验室",
+        "text": "本站通用版写道“先用深浅两种红色划分安静底面与主要形体，主形约占画幅六成宽。”"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-atlas-red-and-gold-guochao.html",
+    "deferDemo": true,
+    "imageCredit": "站内延伸 · 组件实验室《红金国潮风》。色值为本站试配，配色方法摘自组件实验室的通用版。",
+    "paletteReference": "https://aiross.wang/apps/component-lab/#atlas-red-and-gold-guochao",
+    "paletteSource": "studio"
+  }
+]);
+
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "purr-tabby-fur-letters",
+    "name": "用橘白虎斑猫绒毛写出 Purr",
+    "en": "Purr Tabby Fur Letters",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "四个圆体字母之间留出黑缝，P 上方长出两只粉耳朵，末尾 r 连着上翘的条纹尾巴。本站独立生成的静态样图使用原题字 Purr。",
+    "prompt": "【主体】\n以指定的短英文单词做一幅虎斑猫绒毛字。原生高清 16:9 横幅，纯黑背景。只写一行圆润饱满的英文，按正确的大小写和先后顺序宽松排开。各字母彼此独立，字母之间保留清晰、连续、从上到下贯通的黑色空隙。\n\n【绒毛质感】\n字母的笔画由真实的橘白幼猫长毛构成，乳白色柔软底绒与成簇的橘色虎斑交错。蓬松底绒之上伸出细长的银亮毛尖，层次清楚。毛束沿着笔画的曲线生长，边缘松软，保留纤细绒毛的光泽。\n\n【首尾与限制】\n首字母顶部长出一对小巧的粉耳朵。末字母长出一条向上翘的橘白条纹猫尾。只见猫耳与尾巴，不能出现猫脸、眼睛、鼻子、嘴、猫头或四肢。保持周围纯黑干净，没有其他文字、符号、地面、倒影或装饰。",
+    "promptTitle": "通用版 · 虎斑猫绒字（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 2 款（第 4、5 秒，校对图 3、4）",
+        "text": "横幅16:9，纯黑底，只写英文「Purr」。一排圆体字母宽松排开，每个字母都隔着看得见的黑缝。蓬松的橘白幼猫长毛，柔软底绒和银亮的细长毛尖层层分明，毛束顺着笔画生长。首字母长一对小粉耳，末字母的条纹尾巴翘起来。无猫脸。"
+      },
+      {
+        "title": "本站独立生成示例 · Purr（静态图实测全文）",
+        "text": "【主体】\n以指定的短英文单词做一幅虎斑猫绒毛字。原生高清 16:9 横幅，纯黑背景。只写一行圆润饱满的英文，按正确的大小写和先后顺序宽松排开。各字母彼此独立，字母之间保留清晰、连续、从上到下贯通的黑色空隙。\n\n【绒毛质感】\n字母的笔画由真实的橘白幼猫长毛构成，乳白色柔软底绒与成簇的橘色虎斑交错。蓬松底绒之上伸出细长的银亮毛尖，层次清楚。毛束沿着笔画的曲线生长，边缘松软，保留纤细绒毛的光泽。\n\n【首尾与限制】\n首字母顶部长出一对小巧的粉耳朵。末字母长出一条向上翘的橘白条纹猫尾。只见猫耳与尾巴，不能出现猫脸、眼睛、鼻子、嘴、猫头或四肢。保持周围纯黑干净，没有其他文字、符号、地面、倒影或装饰。\n\n【本次题材与参数】\n请做一张原生高清 16:9 横幅英文标题，黑底上一行写出 Purr。四个独立、细长的圆体字母，大写 P，小写 u，小写 r，小写 r。采用宽字距排版。请把这四个修长的毛绒字母当成四件独立的毛绒摆件，以明显的距离分散悬浮在同一条水平线上。在 P 和 u、u 和 r、r 和 r 之间都有很宽的黑色空白，留下整整一个笔画的距离，不能粘连。为保证字距足够，字母做得瘦长一点，笔画不要太粗。P 上方伸出两只小巧的三角猫耳，耳朵内侧粉红。最后一个 r 的竖笔底部自然长出一条细长、向右上方翘起的橘白条纹猫尾。两枚小写 r 都要有圆润的右肩，最后一个 r 的右肩不要碰到尾巴。柔光下，顺着笔画长出的橘白猫毛根根分明，银亮毛尖与底绒分层。退远取景，把这行字、猫耳和尾巴完整摆在黑色横幅中间，上下左右都留出空白。背景为纯黑平面，没有投影。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b2250650000000009016480",
+      "url": "assets/lab-image-purr-tabby-fur-letters-thumb.webp",
+      "fullUrl": "assets/lab-image-purr-tabby-fur-letters-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自涵钰(消灭AI焦虑版) ·《字会开花 | 6 款 AI 艺术字提示词》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "艺术字"
+  },
+  {
+    "id": "frost-ice-lace-script",
+    "name": "用冰蓝蕾丝写出 Frost 花体字",
+    "en": "Frost Ice Lace Script",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "把霜晶绣进透亮的冰蓝色网纱，末尾 t 的横笔开出一朵六瓣冰蕨花。本站独立生成的静态样图使用原题字 Frost。",
+    "prompt": "【主体】\n在纯黑背景上写一行英文单词。采用原生高清 16:9 横幅，正视居中，造型高挑优雅的法式手写连笔字。整幅字标连同收笔宽约画面八成，四边留黑。笔画用半透明的冰蓝色花边蕾丝构成，像清晨结霜的薄纱，缩小后仍能清楚认读。\n\n【纹样】\n用银白绣线沿笔画中脉绣出细密的分叉霜晶，向笔画两边生长。极细的六角网眼透出纯黑背景。两侧为起伏有致的扇贝花边。交叠处显出两层薄纱的真实透明度差异。最后一个字母横画的末端以一朵六瓣冰蕨花收笔，花朵是同一根蕾丝的延伸。\n\n【光线与限制】\n高级定制面料的微距棚拍质感，暖白高光与极淡的冰蓝冷光层次分明，暗部也能看清细密绣纹。不添加独立雪花、下划线、散景、边框、装饰或其他文字。",
+    "promptTitle": "通用版 · 法式蕾丝字（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 5 款（第 14、16 秒，校对图 9、10）",
+        "text": "16:9横幅纯黑背景，画面只出现一行“Frost”。以冰蓝色半透明花边蕾丝构成高挑优雅的法式手写连笔字，像清晨结霜的薄纱。F的弧形飘带伸展，细巧的r、o、s彼此可辨，t的横画自然收成一朵六瓣冰蕨花。蕾丝内部是极精细的六角网眼、银白绣线和自笔画中脉向边缘分叉的霜晶，边缘有起伏的扇贝花边，交叠处薄纱的透度真实。暖白高光和极淡的冰蓝冷光分层，暗部仍能看见纹样。像高级定制面料的微距棚拍，留白通透，缩小也能读字。字宽占画面八成，正视居中，无附加雪花、下划线、散景、装饰或其他文字，四周留黑。"
+      },
+      {
+        "title": "本站独立生成示例 · Frost（静态图实测全文）",
+        "text": "【主体】\n在纯黑背景上写一行英文单词。采用原生高清 16:9 横幅，正视居中，造型高挑优雅的法式手写连笔字。整幅字标连同收笔宽约画面八成，四边留黑。笔画用半透明的冰蓝色花边蕾丝构成，像清晨结霜的薄纱，缩小后仍能清楚认读。\n\n【纹样】\n用银白绣线沿笔画中脉绣出细密的分叉霜晶，向笔画两边生长。极细的六角网眼透出纯黑背景。两侧为起伏有致的扇贝花边。交叠处显出两层薄纱的真实透明度差异。最后一个字母横画的末端以一朵六瓣冰蕨花收笔，花朵是同一根蕾丝的延伸。\n\n【光线与限制】\n高级定制面料的微距棚拍质感，暖白高光与极淡的冰蓝冷光层次分明，暗部也能看清细密绣纹。不添加独立雪花、下划线、散景、边框、装饰或其他文字。\n\n【本次题材与参数】\n原生高清 16:9 横幅。黑色画幅中央是一件精致的法式连笔蕾丝艺术字。字面只出现英文单词 Frost。第一笔从大写 F 的弧形飘带开始，一条轻盈、细长而连续不断的网纱蕾丝把小写 r、o、s、t 依次连写在一起。字母之间有细针线实际相连。末尾 t 的横笔往右，在笔尖生长出一朵小巧的冰蕨花。这朵小花有清晰可数的六片细长花瓣，花瓣分布均匀，花心与横笔直接相接。全图仅此一朵花。此花不高过 t 的竖笔。花瓣与笔画均由半透明六角网纱、细密银白绣线组成。纯黑背景透过薄纱，霜晶从笔画中脉向两边分叉，边缘扇贝花边起伏清楚。适当拉远取景，给整个作品留出宽阔的黑色外边距。请把 F 最外侧的飘带和右边花朵最外侧的花瓣都放在中央八成画宽以内，保持上下左右留黑。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b2250650000000009016480",
+      "url": "assets/lab-image-frost-ice-lace-script-thumb.webp",
+      "fullUrl": "assets/lab-image-frost-ice-lace-script-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自涵钰(消灭AI焦虑版) ·《字会开花 | 6 款 AI 艺术字提示词》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "艺术字"
+  }
+]);
+
 for (const entry of WIKI_COMPONENTS) {
   entry.provenance = {
     person: 'https://aiross.wang/#ross-wang', name: '王怡茗', alternateName: 'Ross Wang', account: 'AI战略小咨询',

@@ -87,6 +87,7 @@
 
     .layout { min-height: calc(100vh - 77px); }
     .filter-navigation { display: grid; gap: 7px; padding: 19px 0; border-bottom: 1px solid var(--rule); }
+    .nav-group[hidden] { display: none; }
     .nav-group { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: start; gap: 13px; }
     .nav-group h2 { color: var(--muted); font-size: 12px; line-height: 34px; font-weight: 700; }
     .nav-options { display: flex; flex-wrap: wrap; gap: 5px 7px; }
@@ -310,6 +311,10 @@
       <div class="nav-group">
         <h2 id="sceneLabel">场景</h2>
         <div id="sceneOptions" class="nav-options" role="group" aria-labelledby="sceneLabel"></div>
+      </div>
+      <div class="nav-group" id="paletteFilter" hidden>
+        <h2 id="paletteLabel">来源</h2>
+        <div id="paletteOptions" class="nav-options" role="group" aria-labelledby="paletteLabel"></div>
       </div>
     </nav>
 
@@ -662,11 +667,12 @@ try{${logic}\nfinishChecks()}catch(error){frameworkFailed(error.message||'runtim
     const browseSeriesTitles = { 'liquid-glass-ui': 'Liquid Glass UI', [imageCaseSeries]: 'GPT Image 2 图像案例',
       'art-style-atlas': 'AI 艺术风格图谱', 'illustration-recipes': '插画与海报提示词' };
 
-    function browseHash({ category = '', scene = '', series = '' }) {
+    function browseHash({ category = '', scene = '', series = '', palette = '' }) {
       const params = new URLSearchParams();
       if (category) params.set('category', category);
       if (scene) params.set('scene', scene);
       if (series) params.set('series', series);
+      if (category === '配色' && palette) params.set('palette', palette);
       return params.size ? '#browse?' + params : '#';
     }
 
@@ -676,7 +682,8 @@ try{${logic}\nfinishChecks()}catch(error){frameworkFailed(error.message||'runtim
       const filters = {
         category: LAB_TAXONOMY.categories.includes(category) ? category : '',
         scene: LAB_TAXONOMY.scenes.includes(scene) ? scene : '',
-        series: browsableSeries.has(oldSeries) ? oldSeries : ''
+        series: browsableSeries.has(oldSeries) ? oldSeries : '',
+        palette: category === '配色' && ['saved','studio'].includes(params.get('palette')) ? params.get('palette') : ''
       };
       const legacy = Object.hasOwn(LAB_TAXONOMY.legacySeries, oldSeries) ? LAB_TAXONOMY.legacySeries[oldSeries] : null;
       if (!legacy && category === filters.category && scene === filters.scene) return filters;
@@ -1254,6 +1261,7 @@ try{${logic}\nfinishChecks()}catch(error){frameworkFailed(error.message||'runtim
           const all = new Set();
           for (const item of entries) {
             if (this.filters.series && item.series !== this.filters.series) continue;
+            if (field === 'scene' && this.filters.palette && (item.paletteSource || 'saved') !== this.filters.palette) continue;
             const facets = LAB_TAXONOMY.classify(item);
             if (this.filters[other] && this.filters[other] !== facets[other]) continue;
             all.add(editionKey(item));
@@ -1264,6 +1272,19 @@ try{${logic}\nfinishChecks()}catch(error){frameworkFailed(error.message||'runtim
             if (ids.size || this.filters[field] === value) links.push(option(value, ids.size, { ...this.filters, [field]: value }, this.filters[field] === value));
           }
           document.getElementById(field + 'Options').replaceChildren(...links);
+        }
+        const paletteRow = document.getElementById('paletteFilter');
+        paletteRow.hidden = this.filters.category !== '配色';
+        if (!paletteRow.hidden) {
+          const colorItems = entries.filter(item => {
+            const facets = LAB_TAXONOMY.classify(item);
+            return facets.category === '配色' && (!this.filters.scene || this.filters.scene === facets.scene);
+          });
+          const list = [['', '全部'], ['saved','收藏原文'], ['studio','站内延伸']].map(([filter, label]) => {
+            const count = colorItems.filter(item => !filter || (item.paletteSource || 'saved') === filter).length;
+            return option(label, count, {...this.filters, palette:filter}, (this.filters.palette || '') === filter);
+          });
+          document.getElementById('paletteOptions').replaceChildren(...list);
         }
         for (const selected of nav.querySelectorAll('[aria-current]')) {
           const row = selected.parentElement;
@@ -1279,6 +1300,7 @@ try{${logic}\nfinishChecks()}catch(error){frameworkFailed(error.message||'runtim
         const terms = this.search.value.trim().normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
         const matches = (item) => {
           if (series && item.series !== series) return false;
+          if (category === '配色' && this.filters.palette && (item.paletteSource || 'saved') !== this.filters.palette) return false;
           const facets = LAB_TAXONOMY.classify(item);
           if ((category && facets.category !== category) || (scene && facets.scene !== scene)) return false;
           if (!terms.length) return true;
@@ -1506,7 +1528,7 @@ try{${logic}\nfinishChecks()}catch(error){frameworkFailed(error.message||'runtim
         checks.hidden = true;
         checks.open = false;
         this.clearDemoLinks();
-        const promptUrl = mode === 'prompt' ? imagePreviewUrl(component.imagePreview?.promptUrl) : '';
+        const promptUrl = mode === 'prompt' ? imagePreviewUrl(component.paletteReference || component.imagePreview?.promptUrl) : '';
         const source = document.getElementById('openImageReference');
         const sourceUrl = imagePreviewUrl(component.imagePreview?.sourceUrl, document.baseURI);
         source.hidden = !sourceUrl;

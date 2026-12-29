@@ -38,7 +38,16 @@ button[aria-pressed=true],#play{background:#1c2024;color:white;border-color:#1c2
  #mini{display:flex;font-size:12px;align-items:center;gap:4px;position:absolute;bottom:8px;right:8px;color:#191c20;background:#fff;padding:4px 8px;border:0;min-height:28px}
  #mini i{display:block;border-radius:50%;width:14px;height:14px;border:1px solid #0002}
 }
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
+
+ h1 { text-wrap:balance }
+ @media (max-height:480px) and (min-aspect-ratio:6/5){
+  .choice:not(:empty){display:none}
+ }
+ @media (max-width:380px){
+  nav:has(button:nth-child(6)){display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%}
+  .rail:has(button:nth-child(6)) .actions{width:100%;justify-content:flex-end}
+ }
+ &lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
 &lt;header&gt;&lt;div&gt;&lt;h1&gt;六组网页配色的面积比例&lt;/h1&gt;&lt;small&gt;色名和比例来自正文 · 色号及分工由本站试配&lt;/small&gt;&lt;/div&gt;&lt;/header&gt;
 &lt;div class=&quot;choice&quot; aria-label=&quot;切换配色&quot;&gt;&lt;/div&gt;
 &lt;figure&gt;&lt;canvas width=&quot;1600&quot; height=&quot;800&quot; role=&quot;img&quot; aria-label=&quot;六组网页配色的面积比例&quot;&gt;&lt;/canvas&gt;&lt;button id=&quot;mini&quot; aria-label=&quot;暂停或继续播放&quot;&gt;&lt;/button&gt;&lt;/figure&gt;

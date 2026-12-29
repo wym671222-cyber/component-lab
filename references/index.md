@@ -1960,6 +1960,172 @@ https://aiross.wang/projects/component-lab
 
 - [用金银星尘写出 Noel](https://aiross.wang/apps/component-lab/references/noel-stardust-script.md)
 
+- [把银粉和星星封进双色果冻字母](https://aiross.wang/apps/component-lab/references/frost-jelly-stars-lettering.md)
+
+- [把半透明薄纱叠成蝴蝶结字母](https://aiross.wang/apps/component-lab/references/belle-gauze-bows-title.md)
+
+- [用渐变琉璃珠串绕出英文标题](https://aiross.wang/apps/component-lab/references/amber-glass-bead-title.md)
+
+- [把白色积云聚成棉花粉标题字](https://aiross.wang/apps/component-lab/references/snow-pink-cumulus-title.md)
+
+- [把大小相间的珍珠串成香槟色贺卡题字](https://aiross.wang/apps/component-lab/references/winter-pearl-strand-title.md)
+
+- [蓝晒海报，白色剪影落在普鲁士蓝上](https://aiross.wang/apps/component-lab/references/palette-cyanotype.md)
+
+- [冷雾灰与炭墨黑，用荧光绿点亮轨道](https://aiross.wang/apps/component-lab/references/palette-fog-volt.md)
+
+- [奶油黄与森林绿，用番茄红突出果切](https://aiross.wang/apps/component-lab/references/palette-butter-tomato.md)
+
+- [暖砂杏与陶土棕，用松石青点亮落日](https://aiross.wang/apps/component-lab/references/palette-sand-turquoise.md)
+
+- [深炭仪表盘，只点亮数据峰值](https://aiross.wang/apps/component-lab/references/palette-dashboard-peak.md)
+
+- [暮紫与海蓝，给日历铺一层渐变](https://aiross.wang/apps/component-lab/references/palette-dashboard-glass.md)
+
+- [白底黑字，红色只点睛](https://aiross.wang/apps/component-lab/references/palette-weekly-editorial-layout.md)
+
+- [整套演示文稿统一三类颜色](https://aiross.wang/apps/component-lab/references/palette-ppt-editorial-design.md)
+
+- [纸本海报的单点强调](https://aiross.wang/apps/component-lab/references/palette-paper-metaphor.md)
+
+- [纸本海报的单色块模式](https://aiross.wang/apps/component-lab/references/palette-paper-metaphor-block.md)
+
+- [大色域里留一处朱砂](https://aiross.wang/apps/component-lab/references/palette-paper-field-spring.md)
+
+- [从照片提取两到四色](https://aiross.wang/apps/component-lab/references/palette-sea-arch-terrain-relief.md)
+
+- [植物海报的五个取色位置](https://aiross.wang/apps/component-lab/references/palette-wenwen-botanical-poster.md)
+
+- [照片色转复古印刷色](https://aiross.wang/apps/component-lab/references/palette-travel-stamp-pier.md)
+
+- [冷白留白与蓝灰长影](https://aiross.wang/apps/component-lab/references/palette-quiet-snow-station.md)
+
+- [复古漫画限用四到五色](https://aiross.wang/apps/component-lab/references/palette-birdwatcher-halftone-comic.md)
+
+- [同色系深浅拼出层次](https://aiross.wang/apps/component-lab/references/palette-harbor-fabric-poster.md)
+
+- [用颜色区分四种状态](https://aiross.wang/apps/component-lab/references/palette-article-gif.md)
+
+- [深色界面的文字明度](https://aiross.wang/apps/component-lab/references/palette-design-ref-dark-text-contrast.md)
+
+- [界面强调色从照片里取](https://aiross.wang/apps/component-lab/references/palette-web-style-glassmorphism.md)
+
+- [粗黑轮廓分开高饱和色](https://aiross.wang/apps/component-lab/references/palette-web-style-neubrutalism.md)
+
+- [蓝白两色统一插图与图表](https://aiross.wang/apps/component-lab/references/palette-oil-ui-gallery-vesper-crm.md)
+
+- [路线图把亮色留给换乘](https://aiross.wang/apps/component-lab/references/palette-mrlarus-travel-guide-guangzhou.md)
+
+- [动作图只标关键变化](https://aiross.wang/apps/component-lab/references/palette-mrlarus-fitness-chest-training.md)
+
+- [产品中性色配冷暖反光](https://aiross.wang/apps/component-lab/references/palette-mrlarus-ecommerce-ai-glasses.md)
+
+- [报纸用一种强调色区分栏目](https://aiross.wang/apps/component-lab/references/palette-mrlarus-dense-chinese-layout-ai-education-campus-paper.md)
+
+- [朱红日期和墨黑长文](https://aiross.wang/apps/component-lab/references/palette-mrlarus-dense-chinese-layout-traditional-almanac.md)
+
+- [展品本色与弱化的次件](https://aiross.wang/apps/component-lab/references/palette-mrlarus-museum-breakdown-ming-hanfu-breakdown.md)
+
+- [纸白墨灰托出本色](https://aiross.wang/apps/component-lab/references/palette-atlas-chinese-tradition-reframed.md)
+
+- [奶黄日照与青蓝背光](https://aiross.wang/apps/component-lab/references/palette-atlas-pastoral-hand-drawn-fantasy.md)
+
+- [暖灰里放一小块凉灰](https://aiross.wang/apps/component-lab/references/palette-atlas-morandi-still-life.md)
+
+- [冷色底上集中暖色](https://aiross.wang/apps/component-lab/references/palette-atlas-van-gogh-brushwork.md)
+
+- [冷环境中的局部洋红光](https://aiross.wang/apps/component-lab/references/palette-atlas-cyberpunk.md)
+
+- [冷灰空气里的铜与琥珀](https://aiross.wang/apps/component-lab/references/palette-atlas-steampunk.md)
+
+- [暖空气里保留青灰阴影](https://aiross.wang/apps/component-lab/references/palette-atlas-cozy-anime-background.md)
+
+- [从主体提取一冷一暖](https://aiross.wang/apps/component-lab/references/palette-atlas-post-impressionist-impasto.md)
+
+- [象牙底上的柔亮浅色](https://aiross.wang/apps/component-lab/references/palette-atlas-rococo.md)
+
+- [受光面与环境反射分色](https://aiross.wang/apps/component-lab/references/palette-atlas-impressionism.md)
+
+- [用冷暖反差突出主体](https://aiross.wang/apps/component-lab/references/palette-atlas-expressionism.md)
+
+- [中性底与低饱和主色](https://aiross.wang/apps/component-lab/references/palette-atlas-minimalism.md)
+
+- [纸白实黑夹两种油墨](https://aiross.wang/apps/component-lab/references/palette-atlas-pop-art.md)
+
+- [一个主色与一个对比色](https://aiross.wang/apps/component-lab/references/palette-atlas-flat-illustration.md)
+
+- [只在功能变化处用亮色](https://aiross.wang/apps/component-lab/references/palette-atlas-futurism.md)
+
+- [材料本色与微冷灰](https://aiross.wang/apps/component-lab/references/palette-atlas-wabi-sabi.md)
+
+- [暗酒红聚焦深灰层次](https://aiross.wang/apps/component-lab/references/palette-atlas-dark-gothic.md)
+
+- [焦褐和灰蓝穿过土黄尘气](https://aiross.wang/apps/component-lab/references/palette-atlas-post-apocalyptic-wasteland.md)
+
+- [蓝黑深空与金橙侧光](https://aiross.wang/apps/component-lab/references/palette-atlas-space-opera.md)
+
+- [银白隔开深紫与青蓝](https://aiross.wang/apps/component-lab/references/palette-atlas-y2k.md)
+
+- [鲜色拼块用黑白隔开](https://aiross.wang/apps/component-lab/references/palette-atlas-memphis-design.md)
+
+- [纸白木褐与低饱和本色](https://aiross.wang/apps/component-lab/references/palette-atlas-japanese-minimalism.md)
+
+- [乳白浅杏配薄荷绿](https://aiross.wang/apps/component-lab/references/palette-atlas-korean-soft-daylight.md)
+
+- [蜜色高光与酒红焦点](https://aiross.wang/apps/component-lab/references/palette-atlas-vintage-paris.md)
+
+- [奶油白调和深红与蓝绿](https://aiross.wang/apps/component-lab/references/palette-atlas-vintage-americana.md)
+
+- [天蓝沙杏配番茄红](https://aiross.wang/apps/component-lab/references/palette-atlas-los-angeles-sunshine.md)
+
+- [橄榄绿阴影与黄绿亮雾](https://aiross.wang/apps/component-lab/references/palette-atlas-sunlit-woodland.md)
+
+- [橙绿对照里保留纸白](https://aiross.wang/apps/component-lab/references/palette-atlas-fairy-tale-storybook.md)
+
+- [奶油黄底上的草绿和珊瑚粉](https://aiross.wang/apps/component-lab/references/palette-atlas-childrens-illustration.md)
+
+- [钴蓝橙黄分开前后层](https://aiross.wang/apps/component-lab/references/palette-atlas-american-comics.md)
+
+- [像素材质分明暗三阶](https://aiross.wang/apps/component-lab/references/palette-atlas-pixel-art.md)
+
+- [远景逐层靠近浅蓝灰](https://aiross.wang/apps/component-lab/references/palette-atlas-low-poly.md)
+
+- [暖陶红与浅草绿互衬](https://aiross.wang/apps/component-lab/references/palette-atlas-clay-animation.md)
+
+- [奶白栗棕加少量苔绿](https://aiross.wang/apps/component-lab/references/palette-atlas-needle-felting.md)
+
+- [朱红米白靛青三色套叠](https://aiross.wang/apps/component-lab/references/palette-atlas-layered-paper-cut.md)
+
+- [靛蓝定暗部，朱色只落焦点](https://aiross.wang/apps/component-lab/references/palette-atlas-ukiyo-e.md)
+
+- [石绿石青与土红平涂](https://aiross.wang/apps/component-lab/references/palette-atlas-dunhuang-mural.md)
+
+- [暖绢底上薄施两色](https://aiross.wang/apps/component-lab/references/palette-atlas-song-dynasty-aesthetics.md)
+
+- [朱砂赭红围住一处青绿](https://aiross.wang/apps/component-lab/references/palette-atlas-tang-dynasty-elegance.md)
+
+- [米黄隔开橙红和深海蓝](https://aiross.wang/apps/component-lab/references/palette-atlas-guochao-illustration.md)
+
+- [暖底色与冷灰中间调](https://aiross.wang/apps/component-lab/references/palette-atlas-classical-oil-portrait.md)
+
+- [蓝炭灰与铅灰分出暗部](https://aiross.wang/apps/component-lab/references/palette-atlas-dark-fantasy.md)
+
+- [青灰月白与一线淡金](https://aiross.wang/apps/component-lab/references/palette-atlas-eastern-fantasy.md)
+
+- [瓷白硬壳与深金属对照](https://aiross.wang/apps/component-lab/references/palette-atlas-biomechanical.md)
+
+- [靛黑底上点亮青红双光](https://aiross.wang/apps/component-lab/references/palette-atlas-eastern-cyberpunk.md)
+
+- [玫粉淡紫与深蓝紫](https://aiross.wang/apps/component-lab/references/palette-atlas-vaporwave.md)
+
+- [晴蓝暖白配橙红信号](https://aiross.wang/apps/component-lab/references/palette-atlas-retrofuturism.md)
+
+- [两层红纸配金色印纹](https://aiross.wang/apps/component-lab/references/palette-atlas-red-and-gold-guochao.md)
+
+- [用橘白虎斑猫绒毛写出 Purr](https://aiross.wang/apps/component-lab/references/purr-tabby-fur-letters.md)
+
+- [用冰蓝蕾丝写出 Frost 花体字](https://aiross.wang/apps/component-lab/references/frost-ice-lace-script.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
