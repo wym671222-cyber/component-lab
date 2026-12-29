@@ -1906,6 +1906,14 @@ https://aiross.wang/projects/component-lab
 
 - [为公众号长文设计新闻杂志版式](https://aiross.wang/apps/component-lab/references/weekly-editorial-layout.md)
 
+- [用纤细软笔生成双行错落的电影题字](https://aiross.wang/apps/component-lab/references/breeze-mountain-title.md)
+
+- [用大小交替的三行行草生成电影字标](https://aiross.wang/apps/component-lab/references/window-running-title.md)
+
+- [用末字横向长拖尾生成双行电影题字](https://aiross.wang/apps/component-lab/references/love-time-title.md)
+
+- [用逐行缩进的细笔行草生成手札题字](https://aiross.wang/apps/component-lab/references/tea-and-days-title.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
