@@ -1,0 +1,151 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用金银星尘写出 Noel</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src data:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;星尘花体字 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--bg:#000000;--fg:#fff9e9;--accent:#f3d297;--secondary:#c8beaa;--track:#342d20}
+body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,sans-serif}
+main{min-height:100svh;width:min(100%,1200px);margin:auto;padding:32px;display:flex;flex-direction:column;justify-content:center}
+header,footer,.controls{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:16px}
+header{padding:0 0 20px;border-bottom:1px solid var(--track)}
+h1{margin:0;letter-spacing:.04em;font-size:clamp(20px,2.4vw,32px);font-weight:560;line-height:1.35}
+small{font-size:13px;letter-spacing:.05em;color:var(--secondary)}
+canvas{display:block;width:100%;height:auto;max-height:calc(100svh - 200px);min-height:min(48vw,240px);object-fit:contain;pointer-events:none}
+.bar{height:3px;background:var(--track);overflow:hidden}
+#progress{width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:var(--accent)}
+footer{margin-top:16px}
+button{display:inline-flex;align-items:center;justify-content:center;width:88px;min-height:44px;padding:8px 16px;color:var(--fg);font:inherit;font-size:15px;font-weight:500;cursor:pointer;border:1px solid var(--track);background:none;border-radius:24px;transition:opacity .15s}
+button:first-child{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:hover{opacity:.85}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+button:active{opacity:.66}
+.controls{gap:12px}
+time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--secondary);white-space:nowrap}
+.aux{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden}
+@media (max-width:600px){main{padding:20px 16px;min-height:92svh}
+header{padding-bottom:16px;gap:8px}small{font-size:12px;letter-spacing:0}
+canvas{width:calc(100% + 16px);margin:16px -8px}button{width:72px;padding:8px 12px}.controls{gap:8px}
+time{font-size:13px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h1&gt;星尘花体字&lt;/h1&gt;&lt;small&gt;本站独立演示&lt;/small&gt;&lt;/header&gt;
+&lt;svg class=&quot;aux&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 1200 600&quot;&gt;&lt;path id=&quot;noel&quot; d=&quot;M 121 380 C 17 459 205 567 287 256 C 327 110 326 77 359 152 C 399 243 386 343 460 439 C 493 268 546 78 660 111 C 743 136 607 139 567 224 C 513 338 480 466 542 410 C 587 369 626 238 710 275 C 617 237 513 431 607 435 C 701 440 767 263 687 269 C 638 273 690 374 797 304 C 895 239 807 220 756 328 C 712 422 763 468 849 391 C 958 294 1119 50 1013 116 C 923 172 788 514 959 426 C 999 405 1042 362 1098 346&quot;/&gt;
+&lt;/svg&gt;
+&lt;canvas id=&quot;art&quot; width=&quot;2160&quot; height=&quot;1080&quot; role=&quot;img&quot; aria-label=&quot;金色和银色光点写出 Noel，最后一笔亮起一颗星。&quot;&gt;金色和银色光点写出 Noel，最后一笔亮起一颗星。&lt;/canvas&gt;
+&lt;div class=&quot;bar&quot; aria-hidden=&quot;true&quot;&gt;&lt;div id=&quot;progress&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;footer&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;play&quot;&gt;播放&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/div&gt;
+&lt;time id=&quot;clock&quot;&gt;0.0 / 6.0 秒&lt;/time&gt;
+&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const byId=id=&gt;document.getElementById(id),surface=byId(&#x27;art&#x27;),ctx=surface.getContext(&#x27;2d&#x27;),ink=document.createElement(&#x27;canvas&#x27;);
+ink.width=surface.width;ink.height=surface.height;
+const layer=ink.getContext(&#x27;2d&#x27;),scale=surface.width/1200;
+ctx.scale(scale,scale);layer.scale(scale,scale);
+const play=byId(&#x27;play&#x27;),reset=byId(&#x27;reset&#x27;),meter=byId(&#x27;progress&#x27;),clock=byId(&#x27;clock&#x27;);
+const tau=Math.PI*2,cos=Math.cos,sin=Math.sin,abs=Math.abs,pi=Math.PI;
+const clamp=t=&gt;Math.min(1,Math.max(0,t)),smooth=t=&gt;clamp(t)**2*(3-2*clamp(t));
+const ease=t=&gt;.18*t+.82*smooth(t);
+const dur=6000,paper=&#x27;#000000&#x27;;
+function gen(seed){let state=seed;return ()=&gt;{state=(state*16807)%2147483647;return state/2147483647}}
+function dot(g,x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+function glow(g,x,y,r,color){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,color);a.addColorStop(1,&#x27;transparent&#x27;);g.fillStyle=a;g.fillRect(x-r,y-r,r*2,r*2)}
+function line(g,x,y,xx,yy,color,w){g.beginPath();g.moveTo(x,y);g.lineTo(xx,yy);g.strokeStyle=color;g.lineWidth=w;g.stroke()}
+function pathPoints(id,spacing){
+ const path=byId(id),len=path.getTotalLength(),count=Math.ceil(len/spacing),res=[];
+ for(let i=0;i&lt;=count;i++){
+  const s=i/count*len,m=path.getPointAtLength(Math.max(0,s-1)),p=path.getPointAtLength(s),q=path.getPointAtLength(Math.min(len,s+1));
+  const a=Math.atan2(q.y-m.y,q.x-m.x);
+  res.push({x:p.x,y:p.y,dx:cos(a),dy:sin(a),nx:-sin(a),ny:cos(a),s,t:i/count});
+ }
+ return res;
+}
+function clearInk(){layer.clearRect(0,0,1200,600)}
+function overlay(){ctx.drawImage(ink,0,0,1200,600)}
+const dust=pathPoints(&#x27;noel&#x27;,.76);
+let filled=0,random=gen(5513),stars=[];
+function restart(){filled=0;random=gen(5513);stars=[]}
+function flare(g,x,y,size,a){
+ g.save();g.translate(x,y);g.globalAlpha=a;
+ glow(g,0,0,size*1.6,&#x27;rgba(249,181,64,.25)&#x27;);
+ g.fillStyle=&#x27;#ffedbd&#x27;;g.beginPath();
+ for(let i=0;i&lt;4;i++){g.moveTo(-size*.1,0);g.quadraticCurveTo(0,-size*.11,0,-size);g.quadraticCurveTo(0,-size*.11,size*.1,0);g.rotate(pi/2)}
+ g.fill();dot(g,0,0,size*.08,&#x27;#fff&#x27;);g.restore();
+}
+function deposit(p){
+ const thick=1.3+Math.max(0,p.dy)*9+2.45*abs(sin(p.s*.018));
+ const warmth=.5+.29*sin(.019*p.s);
+ for(let j=0;j&lt;8;j++){
+  const off=(random()+random()-1)*thick*(j===0?3.2:1.4);
+  const x=p.x+p.nx*off+random()*1.5,y=p.y+p.ny*off+random()*1.5;
+  const color=random()&lt;warmth?(random()&lt;.33?&#x27;#da8c34&#x27;:&#x27;#ffdb95&#x27;):(random()&lt;.45?&#x27;#dbd7c6&#x27;:&#x27;#fff&#x27;);
+  layer.globalAlpha=.43+.57*random();dot(layer,x,y,.16+random()**2*1.28,color);
+  if(random()&lt;.007)stars.push({x,y,amp:random()*3+1.5,phase:random()*tau});
+ }
+ layer.globalAlpha=1;
+}
+function scene(ms){
+ const t=ms/1000,p=clamp(ms/5320),end=Math.round(ease(p)*(dust.length-1));
+ for(;filled&lt;=end;filled++)deposit(dust[filled]);
+ ctx.save();ctx.shadowBlur=6;ctx.shadowColor=&#x27;rgba(240,189,103,.5)&#x27;;overlay();ctx.restore();
+ for(const s of stars){
+  const flicker=(sin(t*1.8+s.phase)+1)*.5;
+  if(flicker&gt;.79)flare(ctx,s.x,s.y,s.amp*flicker,(flicker-.79)*3.8);
+ }
+ const head=dust[end];
+ if(p&lt;1){
+  const r=gen(191),weight=1-smooth((p-.94)/.06);
+  for(let j=0;j&lt;480;j++){
+   const u=r(),point=dust[Math.max(0,end-Math.round(216*u))];
+   const cross=(r()+r()-1)*(7+u*62),x=point.x+point.nx*cross,y=point.y+point.ny*cross+u*u*18;
+   ctx.globalAlpha=(1-u)*(.42+r()*.54)*weight;
+   dot(ctx,x,y,.36+r()*1.42,r()&lt;.55?&#x27;#eec97b&#x27;:&#x27;#fff2d8&#x27;);
+  }
+  ctx.globalAlpha=1;
+  glow(ctx,head.x,head.y,28,&#x27;rgba(255,177,65,.42)&#x27;);
+ }else{
+  const pulse=1+.077*sin(2.7*t);
+  flare(ctx,head.x,head.y,32*smooth((ms-5320)/420)*pulse,.95);
+ }
+}
+
+let current=0,playing=false,base=0,ticket=0,completed=false;
+const reduce=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+function show(ms){
+ current=ms;ctx.fillStyle=paper;ctx.fillRect(0,0,1200,600);
+ if(current&gt;0)scene(current);
+ const t=Math.min(current,dur);
+ meter.style.transform=&#x27;scaleX(&#x27;+t/dur+&#x27;)&#x27;;
+ clock.textContent=(t/1000).toFixed(1)+&#x27; / &#x27;+(dur/1000).toFixed(1)+&#x27; 秒&#x27;;
+ surface.dataset.ms=String(Math.round(ms));
+}
+function sync(){play.textContent=completed?&#x27;重播&#x27;:playing?&#x27;暂停&#x27;:current?&#x27;继续&#x27;:&#x27;播放&#x27;;surface.dataset.state=completed?&#x27;held&#x27;:playing?&#x27;playing&#x27;:current?&#x27;paused&#x27;:&#x27;idle&#x27;}
+function frame(ts){
+ if(!playing&amp;&amp;!completed)return;
+ let now=Math.max(0,ts-base);
+ if(now&gt;=dur&amp;&amp;!completed){completed=true;playing=false;sync()}
+ show(now);
+ if(playing||(completed&amp;&amp;true&amp;&amp;!reduce))ticket=requestAnimationFrame(frame);
+}
+function clearAll(){
+ cancelAnimationFrame(ticket);completed=false;playing=false;clearInk();restart();show(0);sync();
+}
+function start(){
+ if(completed)clearAll();
+ base=performance.now()-current;playing=true;sync();ticket=requestAnimationFrame(frame);
+}
+play.addEventListener(&#x27;click&#x27;,()=&gt;{if(playing){cancelAnimationFrame(ticket);playing=false;sync()}else start()});
+reset.addEventListener(&#x27;click&#x27;,clearAll);
+clearAll();
+if(reduce){show(dur);completed=true;sync()}else start();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

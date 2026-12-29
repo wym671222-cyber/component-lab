@@ -1950,6 +1950,16 @@ https://aiross.wang/projects/component-lab
 
 - [滚动图文时钉住当前分区标题](https://aiross.wang/apps/component-lab/references/coast-pinned-chapter.md)
 
+- [把首字放大贯穿两行手写题字](https://aiross.wang/apps/component-lab/references/oversized-initial-handwriting.md)
+
+- [朱红虞美人逐瓣绽成 Bloom](https://aiross.wang/apps/component-lab/references/bloom-poppy-serif.md)
+
+- [让落雪积成手写的 Snow](https://aiross.wang/apps/component-lab/references/snowfall-cursive-trace.md)
+
+- [让红缎带写出 Merry 并打结](https://aiross.wang/apps/component-lab/references/merry-satin-script.md)
+
+- [用金银星尘写出 Noel](https://aiross.wang/apps/component-lab/references/noel-stardust-script.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)

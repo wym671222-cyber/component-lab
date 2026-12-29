@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让红缎带写出 Merry 并打结</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src data:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;红缎花体字 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--bg:#000000;--fg:#fff5f4;--accent:#ffafb2;--secondary:#d1bcba;--track:#342323}
+body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,sans-serif}
+main{min-height:100svh;width:min(100%,1200px);margin:auto;padding:32px;display:flex;flex-direction:column;justify-content:center}
+header,footer,.controls{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:16px}
+header{padding:0 0 20px;border-bottom:1px solid var(--track)}
+h1{margin:0;letter-spacing:.04em;font-size:clamp(20px,2.4vw,32px);font-weight:560;line-height:1.35}
+small{font-size:13px;letter-spacing:.05em;color:var(--secondary)}
+canvas{display:block;width:100%;height:auto;max-height:calc(100svh - 200px);min-height:min(48vw,240px);object-fit:contain;pointer-events:none}
+.bar{height:3px;background:var(--track);overflow:hidden}
+#progress{width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:var(--accent)}
+footer{margin-top:16px}
+button{display:inline-flex;align-items:center;justify-content:center;width:88px;min-height:44px;padding:8px 16px;color:var(--fg);font:inherit;font-size:15px;font-weight:500;cursor:pointer;border:1px solid var(--track);background:none;border-radius:24px;transition:opacity .15s}
+button:first-child{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:hover{opacity:.85}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+button:active{opacity:.66}
+.controls{gap:12px}
+time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--secondary);white-space:nowrap}
+.aux{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden}
+@media (max-width:600px){main{padding:20px 16px;min-height:92svh}
+header{padding-bottom:16px;gap:8px}small{font-size:12px;letter-spacing:0}
+canvas{width:calc(100% + 16px);margin:16px -8px}button{width:72px;padding:8px 12px}.controls{gap:8px}
+time{font-size:13px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h1&gt;红缎花体字&lt;/h1&gt;&lt;small&gt;本站独立演示&lt;/small&gt;&lt;/header&gt;
+&lt;svg class=&quot;aux&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 1200 600&quot;&gt;&lt;path id=&quot;merry&quot; d=&quot;M 108 239 C 112 156 299 64 260 162 C 228 244 154 423 110 396 C 74 375 218 176 309 139 C 387 108 251 390 272 383 C 289 377 392 171 469 131 C 553 88 351 428 431 396 C 508 365 605 259 551 249 C 504 241 434 430 555 388 C 593 375 647 202 607 239 C 569 274 680 241 660 277 C 642 312 583 432 648 380 C 694 344 759 203 713 239 C 669 274 785 241 766 277 C 748 312 688 435 761 376 C 784 356 809 299 840 249 C 761 395 795 433 864 342 C 944 237 937 204 897 310 C 838 461 769 594 722 527 C 678 463 928 388 1017 318&quot;/&gt;
+&lt;path id=&quot;bow&quot; d=&quot;M 1017 318 C 966 222 887 254 948 299 C 970 315 1008 314 1017 318 C 1050 243 1145 228 1102 285 C 1084 308 1038 308 1017 318 C 993 337 983 382 948 399&quot;/&gt;
+&lt;path id=&quot;tail&quot; d=&quot;M 1017 318 C 1040 333 1042 372 1085 388&quot;/&gt;
+&lt;/svg&gt;
+&lt;canvas id=&quot;art&quot; width=&quot;2160&quot; height=&quot;1080&quot; role=&quot;img&quot; aria-label=&quot;樱桃红缎带连笔写出 Merry，末尾打一个蝴蝶结。&quot;&gt;樱桃红缎带连笔写出 Merry，末尾打一个蝴蝶结。&lt;/canvas&gt;
+&lt;div class=&quot;bar&quot; aria-hidden=&quot;true&quot;&gt;&lt;div id=&quot;progress&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;footer&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;play&quot;&gt;播放&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/div&gt;
+&lt;time id=&quot;clock&quot;&gt;0.0 / 6.5 秒&lt;/time&gt;
+&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const byId=id=&gt;document.getElementById(id),surface=byId(&#x27;art&#x27;),ctx=surface.getContext(&#x27;2d&#x27;),ink=document.createElement(&#x27;canvas&#x27;);
+ink.width=surface.width;ink.height=surface.height;
+const layer=ink.getContext(&#x27;2d&#x27;),scale=surface.width/1200;
+ctx.scale(scale,scale);layer.scale(scale,scale);
+const play=byId(&#x27;play&#x27;),reset=byId(&#x27;reset&#x27;),meter=byId(&#x27;progress&#x27;),clock=byId(&#x27;clock&#x27;);
+const tau=Math.PI*2,cos=Math.cos,sin=Math.sin,abs=Math.abs,pi=Math.PI;
+const clamp=t=&gt;Math.min(1,Math.max(0,t)),smooth=t=&gt;clamp(t)**2*(3-2*clamp(t));
+const ease=t=&gt;.18*t+.82*smooth(t);
+const dur=6500,paper=&#x27;#000000&#x27;;
+function gen(seed){let state=seed;return ()=&gt;{state=(state*16807)%2147483647;return state/2147483647}}
+function dot(g,x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+function glow(g,x,y,r,color){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,color);a.addColorStop(1,&#x27;transparent&#x27;);g.fillStyle=a;g.fillRect(x-r,y-r,r*2,r*2)}
+function line(g,x,y,xx,yy,color,w){g.beginPath();g.moveTo(x,y);g.lineTo(xx,yy);g.strokeStyle=color;g.lineWidth=w;g.stroke()}
+function pathPoints(id,spacing){
+ const path=byId(id),len=path.getTotalLength(),count=Math.ceil(len/spacing),res=[];
+ for(let i=0;i&lt;=count;i++){
+  const s=i/count*len,m=path.getPointAtLength(Math.max(0,s-1)),p=path.getPointAtLength(s),q=path.getPointAtLength(Math.min(len,s+1));
+  const a=Math.atan2(q.y-m.y,q.x-m.x);
+  res.push({x:p.x,y:p.y,dx:cos(a),dy:sin(a),nx:-sin(a),ny:cos(a),s,t:i/count});
+ }
+ return res;
+}
+function clearInk(){layer.clearRect(0,0,1200,600)}
+function overlay(){ctx.drawImage(ink,0,0,1200,600)}
+const script=pathPoints(&#x27;merry&#x27;,.86),knot=pathPoints(&#x27;bow&#x27;,.7),tip=pathPoints(&#x27;tail&#x27;,.7);
+let filled=1,loop=1,end=1;
+function restart(){filled=1;loop=1;end=1}
+function cloth(p,w,variant){
+ const turn= variant ? .057*p.s :.016*p.s+.8*sin(.013*p.s);
+ const twist=cos(turn+.45*p.dx);
+ const broad=.52+.48*abs(p.dy);
+ const width=w*broad*(.18+.82*abs(twist))*(.25+.75*smooth(p.s/32));
+ return {x:p.x,y:p.y,s:p.s,nx:p.nx*width,ny:p.ny*width,light:.44+.55*abs(twist),front:twist&gt;0};
+}
+function weave(points,i,w,mini){
+ const a=cloth(points[i-1],w,mini),b=cloth(points[i],w,mini),g=layer;
+ const h=b.light*(b.front?1:.77);
+ const dx=(b.x-a.x)*.7,dy=(b.y-a.y)*.7;
+ const grad=g.createLinearGradient(b.x-b.nx,b.y-b.ny,b.x+b.nx,b.y+b.ny);
+ const palette=(red,green,blue)=&gt;&#x27;rgb(&#x27;+Math.round(red*h)+&#x27;,&#x27;+Math.round(green*h)+&#x27;,&#x27;+Math.round(blue*h)+&#x27;)&#x27;;
+ grad.addColorStop(0,palette(252,85,100));
+ grad.addColorStop(.06,palette(142,0,21));
+ grad.addColorStop(.21,palette(203,0,28));
+ grad.addColorStop(.43+.17*sin(b.s*.018),palette(298,45,48));
+ grad.addColorStop(.78,palette(208,4,29));
+ grad.addColorStop(.93,palette(120,1,15));
+ grad.addColorStop(1,palette(242,52,63));
+ g.fillStyle=grad;
+ g.beginPath();
+ g.moveTo(a.x-a.nx-dx,a.y-a.ny-dy);g.lineTo(b.x-b.nx+dx,b.y-b.ny+dy);
+ g.lineTo(b.x+b.nx+dx,b.y+b.ny+dy);g.lineTo(a.x+a.nx-dx,a.y+a.ny-dy);
+ g.closePath();g.fill();
+ if(i%3===0)line(g,b.x-b.nx,b.y-b.ny,b.x+b.nx,b.y+b.ny,&#x27;rgba(255,231,218,.19)&#x27;,.25);
+ for(const j of [-.98,-.88,-.81,-.34,.06,.46,.79,.87,.97]){
+  const hi=abs(j)&gt;.95 ? .44:.13;
+  line(g,a.x+a.nx*j-dx,a.y+a.ny*j-dy,b.x+b.nx*j+dx,b.y+b.ny*j+dy,&#x27;rgba(255,147,141,&#x27;+hi+&#x27;)&#x27;,abs(j)&gt;.95?.9:.46);
+ }
+}
+function scene(ms){
+ let t=clamp(ms/4650);
+ const a=Math.floor((script.length-1)*ease(t));
+ for(;filled&lt;=a;filled++)weave(script,filled,17,false);
+ const b=Math.floor((knot.length-1)*ease(clamp((ms-4650)/1050)));
+ for(;loop&lt;=b;loop++)weave(knot,loop,12,true);
+ const c=Math.floor((tip.length-1)*ease(clamp((ms-5700)/360)));
+ for(;end&lt;=c;end++)weave(tip,end,12,true);
+ ctx.save();ctx.translate(0,-30);overlay();ctx.restore();
+ if(ms&gt;5940){
+  const u=smooth((ms-5940)/270);
+  ctx.save();ctx.translate(1017,287);ctx.scale(u,u);ctx.rotate(-.24);
+  const paint=ctx.createLinearGradient(-11,-10,11,11);
+  [&#x27;#8f0322&#x27;,&#x27;#ff7876&#x27;,&#x27;#c20926&#x27;,&#x27;#690017&#x27;].forEach((c,i)=&gt;paint.addColorStop(i/3,c));
+  ctx.fillStyle=paint;ctx.beginPath();ctx.roundRect(-13,-12,26,24,6);ctx.fill();ctx.restore();
+ }
+}
+
+let current=0,playing=false,base=0,ticket=0,completed=false;
+const reduce=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+function show(ms){
+ current=ms;ctx.fillStyle=paper;ctx.fillRect(0,0,1200,600);
+ if(current&gt;0)scene(current);
+ const t=Math.min(current,dur);
+ meter.style.transform=&#x27;scaleX(&#x27;+t/dur+&#x27;)&#x27;;
+ clock.textContent=(t/1000).toFixed(1)+&#x27; / &#x27;+(dur/1000).toFixed(1)+&#x27; 秒&#x27;;
+ surface.dataset.ms=String(Math.round(ms));
+}
+function sync(){play.textContent=completed?&#x27;重播&#x27;:playing?&#x27;暂停&#x27;:current?&#x27;继续&#x27;:&#x27;播放&#x27;;surface.dataset.state=completed?&#x27;held&#x27;:playing?&#x27;playing&#x27;:current?&#x27;paused&#x27;:&#x27;idle&#x27;}
+function frame(ts){
+ if(!playing&amp;&amp;!completed)return;
+ let now=Math.max(0,ts-base);
+ if(now&gt;=dur&amp;&amp;!completed){completed=true;playing=false;sync()}
+ show(now);
+ if(playing||(completed&amp;&amp;false&amp;&amp;!reduce))ticket=requestAnimationFrame(frame);
+}
+function clearAll(){
+ cancelAnimationFrame(ticket);completed=false;playing=false;clearInk();restart();show(0);sync();
+}
+function start(){
+ if(completed)clearAll();
+ base=performance.now()-current;playing=true;sync();ticket=requestAnimationFrame(frame);
+}
+play.addEventListener(&#x27;click&#x27;,()=&gt;{if(playing){cancelAnimationFrame(ticket);playing=false;sync()}else start()});
+reset.addEventListener(&#x27;click&#x27;,clearAll);
+clearAll();
+if(reduce){show(dur);completed=true;sync()}else start();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

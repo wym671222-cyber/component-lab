@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让落雪积成手写的 Snow</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src data:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;落雪手写体 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--bg:#000000;--fg:#f0f8ff;--accent:#bce2fc;--secondary:#b6c0cc;--track:#25303a}
+body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,sans-serif}
+main{min-height:100svh;width:min(100%,1200px);margin:auto;padding:32px;display:flex;flex-direction:column;justify-content:center}
+header,footer,.controls{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:16px}
+header{padding:0 0 20px;border-bottom:1px solid var(--track)}
+h1{margin:0;letter-spacing:.04em;font-size:clamp(20px,2.4vw,32px);font-weight:560;line-height:1.35}
+small{font-size:13px;letter-spacing:.05em;color:var(--secondary)}
+canvas{display:block;width:100%;height:auto;max-height:calc(100svh - 200px);min-height:min(48vw,240px);object-fit:contain;pointer-events:none}
+.bar{height:3px;background:var(--track);overflow:hidden}
+#progress{width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:var(--accent)}
+footer{margin-top:16px}
+button{display:inline-flex;align-items:center;justify-content:center;width:88px;min-height:44px;padding:8px 16px;color:var(--fg);font:inherit;font-size:15px;font-weight:500;cursor:pointer;border:1px solid var(--track);background:none;border-radius:24px;transition:opacity .15s}
+button:first-child{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:hover{opacity:.85}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+button:active{opacity:.66}
+.controls{gap:12px}
+time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--secondary);white-space:nowrap}
+.aux{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden}
+@media (max-width:600px){main{padding:20px 16px;min-height:92svh}
+header{padding-bottom:16px;gap:8px}small{font-size:12px;letter-spacing:0}
+canvas{width:calc(100% + 16px);margin:16px -8px}button{width:72px;padding:8px 12px}.controls{gap:8px}
+time{font-size:13px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h1&gt;落雪手写体&lt;/h1&gt;&lt;small&gt;本站独立演示&lt;/small&gt;&lt;/header&gt;
+&lt;svg class=&quot;aux&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 1200 600&quot;&gt;&lt;path id=&quot;snow&quot; d=&quot;M 347 216 C 455 58 146 107 146 226 C 146 310 338 295 307 388 C 281 470 85 487 115 409 C 132 367 234 394 293 378 C 363 358 385 256 427 261 L 363 430 C 391 353 475 239 516 263 C 562 290 445 451 516 425 C 546 414 559 393 577 354 C 603 291 669 238 711 274 C 644 227 514 423 607 430 C 697 436 767 257 686 263 C 646 266 680 395 769 312 L 797 263 C 764 332 715 442 786 429 C 839 419 879 302 892 266 C 859 351 839 450 906 430 C 1004 397 1024 238 986 261 C 949 284 1002 392 1086 303&quot;/&gt;
+&lt;/svg&gt;
+&lt;canvas id=&quot;art&quot; width=&quot;2160&quot; height=&quot;1080&quot; role=&quot;img&quot; aria-label=&quot;雪花沿着手写笔迹积成白色英文 Snow，字停住后细雪继续飘落。&quot;&gt;雪花沿着手写笔迹积成白色英文 Snow，字停住后细雪继续飘落。&lt;/canvas&gt;
+&lt;div class=&quot;bar&quot; aria-hidden=&quot;true&quot;&gt;&lt;div id=&quot;progress&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;footer&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;play&quot;&gt;播放&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/div&gt;
+&lt;time id=&quot;clock&quot;&gt;0.0 / 6.4 秒&lt;/time&gt;
+&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const byId=id=&gt;document.getElementById(id),surface=byId(&#x27;art&#x27;),ctx=surface.getContext(&#x27;2d&#x27;),ink=document.createElement(&#x27;canvas&#x27;);
+ink.width=surface.width;ink.height=surface.height;
+const layer=ink.getContext(&#x27;2d&#x27;),scale=surface.width/1200;
+ctx.scale(scale,scale);layer.scale(scale,scale);
+const play=byId(&#x27;play&#x27;),reset=byId(&#x27;reset&#x27;),meter=byId(&#x27;progress&#x27;),clock=byId(&#x27;clock&#x27;);
+const tau=Math.PI*2,cos=Math.cos,sin=Math.sin,abs=Math.abs,pi=Math.PI;
+const clamp=t=&gt;Math.min(1,Math.max(0,t)),smooth=t=&gt;clamp(t)**2*(3-2*clamp(t));
+const ease=t=&gt;.18*t+.82*smooth(t);
+const dur=6400,paper=&#x27;#000000&#x27;;
+function gen(seed){let state=seed;return ()=&gt;{state=(state*16807)%2147483647;return state/2147483647}}
+function dot(g,x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+function glow(g,x,y,r,color){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,color);a.addColorStop(1,&#x27;transparent&#x27;);g.fillStyle=a;g.fillRect(x-r,y-r,r*2,r*2)}
+function line(g,x,y,xx,yy,color,w){g.beginPath();g.moveTo(x,y);g.lineTo(xx,yy);g.strokeStyle=color;g.lineWidth=w;g.stroke()}
+function pathPoints(id,spacing){
+ const path=byId(id),len=path.getTotalLength(),count=Math.ceil(len/spacing),res=[];
+ for(let i=0;i&lt;=count;i++){
+  const s=i/count*len,m=path.getPointAtLength(Math.max(0,s-1)),p=path.getPointAtLength(s),q=path.getPointAtLength(Math.min(len,s+1));
+  const a=Math.atan2(q.y-m.y,q.x-m.x);
+  res.push({x:p.x,y:p.y,dx:cos(a),dy:sin(a),nx:-sin(a),ny:cos(a),s,t:i/count});
+ }
+ return res;
+}
+function clearInk(){layer.clearRect(0,0,1200,600)}
+function overlay(){ctx.drawImage(ink,0,0,1200,600)}
+const flakes=pathPoints(&#x27;snow&#x27;,1.06);
+let filled=0,random=gen(1789);
+function restart(){filled=0;random=gen(1789)}
+function crystal(g,x,y,size,angle,alpha){
+ g.save();g.translate(x,y);g.rotate(angle);g.globalAlpha=alpha;
+ g.lineWidth=size*.11;g.lineCap=&#x27;round&#x27;;g.strokeStyle=&#x27;#d6efff&#x27;;
+ g.beginPath();
+ for(let arm=0;arm&lt;6;arm++){
+  g.moveTo(0,0);g.lineTo(0,size);
+  g.moveTo(-size*.25,size*.74);g.lineTo(0,size*.52);g.lineTo(size*.25,size*.74);g.rotate(pi/3);
+ }
+ g.stroke();g.restore();
+}
+function bury(p){
+ const spread=6.5+6*Math.max(0,p.dy)+1.4*sin(p.s*.021);
+ dot(layer,p.x,p.y,spread+2.4,&#x27;rgba(172,216,255,.055)&#x27;);
+ dot(layer,p.x,p.y,spread+random()*2,&#x27;rgba(227,246,255,.18)&#x27;);
+ dot(layer,p.x,p.y-1,spread*.95+random()*2,&#x27;#f7fdff&#x27;);
+ for(let i=0;i&lt;14;i++){
+  const k=(random()-.5)*2.44*spread,x=p.x+p.nx*k+(random()-.5)*4,y=p.y+p.ny*k+(random()-.5)*4;
+  dot(layer,x,y,.24+random()*1.88,random()&lt;.26?&#x27;#c8e6fe&#x27;:random()&lt;.6?&#x27;#fff&#x27;:&#x27;#e0f5ff&#x27;);
+ }
+ if(random()&lt;.29)crystal(layer,p.x+(random()-.5)*spread*2.6,p.y+(random()-.5)*spread*2.6,2+random()*4,p.s,.96);
+}
+const fallout=gen(431);
+const air=Array.from({length:32},()=&gt;({x:fallout()*1200,y:fallout(),speed:16+fallout()*48,size:.5+fallout()*2.5,phase:fallout()*tau}));
+function scene(ms){
+ const time=ms/1000,p=flakes[0],descent=clamp(ms/880);
+ if(ms&lt;1100){
+  const x=p.x+46*sin(tau*descent),y=-20+(p.y+20)*(.27*descent+.73*descent**1.48);
+  glow(ctx,x,y,24,&#x27;rgba(159,222,255,.56)&#x27;);crystal(ctx,x,y,12,time*1.65,1);return;
+ }
+ const u=clamp((ms-1100)/4550),end=Math.round(ease(u)*(flakes.length-1));
+ for(;filled&lt;=end;filled++)bury(flakes[filled]);
+ ctx.save();ctx.shadowColor=&#x27;rgba(61,167,255,.68)&#x27;;ctx.shadowBlur=24;overlay();ctx.restore();
+ if(u&lt;1){
+  for(let i=end+1;i&lt;Math.min(flakes.length,end+280);i+=4){
+   const f=flakes[i],s=clamp((i-end)/265);
+   const x=f.x+(10+42*s)*sin(i*5+time*4)*s,y=f.y-(f.y+14)*(s*(.84+.2*cos(i)));
+   const a=(1-s)*.9;
+   if(i%5===0)crystal(ctx,x,y,2.8+3*abs(sin(i)),s*4+i,a);
+   else dot(ctx,x,y,.6+1.8*abs(cos(i)),&#x27;rgba(221,244,255,&#x27;+a+&#x27;)&#x27;);
+  }
+  const head=flakes[end];glow(ctx,head.x,head.y,32,&#x27;rgba(130,207,255,.64)&#x27;);
+  crystal(ctx,head.x,head.y,10,time,1);
+ }
+ for(const a of air){
+   const t=time-4.55;
+   if(t&lt;=0)break;
+   const y=(a.y*660+t*a.speed)%660-30;
+   ctx.globalAlpha=.76*clamp(t/1.2);
+   dot(ctx,a.x+sin(a.phase+t*.6)*17,y,a.size,&#x27;#d9f3ff&#x27;);
+ }
+ ctx.globalAlpha=1;
+}
+
+let current=0,playing=false,base=0,ticket=0,completed=false;
+const reduce=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+function show(ms){
+ current=ms;ctx.fillStyle=paper;ctx.fillRect(0,0,1200,600);
+ if(current&gt;0)scene(current);
+ const t=Math.min(current,dur);
+ meter.style.transform=&#x27;scaleX(&#x27;+t/dur+&#x27;)&#x27;;
+ clock.textContent=(t/1000).toFixed(1)+&#x27; / &#x27;+(dur/1000).toFixed(1)+&#x27; 秒&#x27;;
+ surface.dataset.ms=String(Math.round(ms));
+}
+function sync(){play.textContent=completed?&#x27;重播&#x27;:playing?&#x27;暂停&#x27;:current?&#x27;继续&#x27;:&#x27;播放&#x27;;surface.dataset.state=completed?&#x27;held&#x27;:playing?&#x27;playing&#x27;:current?&#x27;paused&#x27;:&#x27;idle&#x27;}
+function frame(ts){
+ if(!playing&amp;&amp;!completed)return;
+ let now=Math.max(0,ts-base);
+ if(now&gt;=dur&amp;&amp;!completed){completed=true;playing=false;sync()}
+ show(now);
+ if(playing||(completed&amp;&amp;true&amp;&amp;!reduce))ticket=requestAnimationFrame(frame);
+}
+function clearAll(){
+ cancelAnimationFrame(ticket);completed=false;playing=false;clearInk();restart();show(0);sync();
+}
+function start(){
+ if(completed)clearAll();
+ base=performance.now()-current;playing=true;sync();ticket=requestAnimationFrame(frame);
+}
+play.addEventListener(&#x27;click&#x27;,()=&gt;{if(playing){cancelAnimationFrame(ticket);playing=false;sync()}else start()});
+reset.addEventListener(&#x27;click&#x27;,clearAll);
+clearAll();
+if(reduce){show(dur);completed=true;sync()}else start();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

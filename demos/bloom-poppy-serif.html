@@ -1,0 +1,191 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>朱红虞美人逐瓣绽成 Bloom</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src data:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;花瓣衬线体 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--bg:#fff6f2;--fg:#44201a;--accent:#ab2d16;--secondary:#85534a;--track:#e6cac0}
+body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,sans-serif}
+main{min-height:100svh;width:min(100%,1200px);margin:auto;padding:32px;display:flex;flex-direction:column;justify-content:center}
+header,footer,.controls{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:16px}
+header{padding:0 0 20px;border-bottom:1px solid var(--track)}
+h1{margin:0;letter-spacing:.04em;font-size:clamp(20px,2.4vw,32px);font-weight:560;line-height:1.35}
+small{font-size:13px;letter-spacing:.05em;color:var(--secondary)}
+canvas{display:block;width:100%;height:auto;max-height:calc(100svh - 200px);min-height:min(48vw,240px);object-fit:contain;pointer-events:none}
+.bar{height:3px;background:var(--track);overflow:hidden}
+#progress{width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:var(--accent)}
+footer{margin-top:16px}
+button{display:inline-flex;align-items:center;justify-content:center;width:88px;min-height:44px;padding:8px 16px;color:var(--fg);font:inherit;font-size:15px;font-weight:500;cursor:pointer;border:1px solid var(--track);background:none;border-radius:24px;transition:opacity .15s}
+button:first-child{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:hover{opacity:.85}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+button:active{opacity:.66}
+.controls{gap:12px}
+time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--secondary);white-space:nowrap}
+.aux{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden}
+@media (max-width:600px){main{padding:20px 16px;min-height:92svh}
+header{padding-bottom:16px;gap:8px}small{font-size:12px;letter-spacing:0}
+canvas{width:calc(100% + 16px);margin:16px -8px}button{width:72px;padding:8px 12px}.controls{gap:8px}
+time{font-size:13px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h1&gt;花瓣衬线体&lt;/h1&gt;&lt;small&gt;本站独立演示&lt;/small&gt;&lt;/header&gt;
+&lt;svg class=&quot;aux&quot; aria-hidden=&quot;true&quot; viewBox=&quot;0 0 1200 600&quot;&gt;&lt;/svg&gt;
+&lt;canvas id=&quot;art&quot; width=&quot;2160&quot; height=&quot;1080&quot; role=&quot;img&quot; aria-label=&quot;虞美人花瓣从左到右绽开，组成圆胖的复古衬线字 Bloom。&quot;&gt;虞美人花瓣从左到右绽开，组成圆胖的复古衬线字 Bloom。&lt;/canvas&gt;
+&lt;div class=&quot;bar&quot; aria-hidden=&quot;true&quot;&gt;&lt;div id=&quot;progress&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;footer&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;play&quot;&gt;播放&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/div&gt;
+&lt;time id=&quot;clock&quot;&gt;0.0 / 5.6 秒&lt;/time&gt;
+&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const byId=id=&gt;document.getElementById(id),surface=byId(&#x27;art&#x27;),ctx=surface.getContext(&#x27;2d&#x27;),ink=document.createElement(&#x27;canvas&#x27;);
+ink.width=surface.width;ink.height=surface.height;
+const layer=ink.getContext(&#x27;2d&#x27;),scale=surface.width/1200;
+ctx.scale(scale,scale);layer.scale(scale,scale);
+const play=byId(&#x27;play&#x27;),reset=byId(&#x27;reset&#x27;),meter=byId(&#x27;progress&#x27;),clock=byId(&#x27;clock&#x27;);
+const tau=Math.PI*2,cos=Math.cos,sin=Math.sin,abs=Math.abs,pi=Math.PI;
+const clamp=t=&gt;Math.min(1,Math.max(0,t)),smooth=t=&gt;clamp(t)**2*(3-2*clamp(t));
+const ease=t=&gt;.18*t+.82*smooth(t);
+const dur=5600,paper=&#x27;#fff6f2&#x27;;
+function gen(seed){let state=seed;return ()=&gt;{state=(state*16807)%2147483647;return state/2147483647}}
+function dot(g,x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+function glow(g,x,y,r,color){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,color);a.addColorStop(1,&#x27;transparent&#x27;);g.fillStyle=a;g.fillRect(x-r,y-r,r*2,r*2)}
+function line(g,x,y,xx,yy,color,w){g.beginPath();g.moveTo(x,y);g.lineTo(xx,yy);g.strokeStyle=color;g.lineWidth=w;g.stroke()}
+function pathPoints(id,spacing){
+ const path=byId(id),len=path.getTotalLength(),count=Math.ceil(len/spacing),res=[];
+ for(let i=0;i&lt;=count;i++){
+  const s=i/count*len,m=path.getPointAtLength(Math.max(0,s-1)),p=path.getPointAtLength(s),q=path.getPointAtLength(Math.min(len,s+1));
+  const a=Math.atan2(q.y-m.y,q.x-m.x);
+  res.push({x:p.x,y:p.y,dx:cos(a),dy:sin(a),nx:-sin(a),ny:cos(a),s,t:i/count});
+ }
+ return res;
+}
+function clearInk(){layer.clearRect(0,0,1200,600)}
+function overlay(){ctx.drawImage(ink,0,0,1200,600)}
+const petals=[],hearts=[];
+function restart(){}
+function add(delay,x0,y0,x1,y1,w,curve=0){
+ petals.push({delay,x0,y0,x1,y1,w,curve,seed:petals.length+11});
+}
+function arch(delay,cx,cy,rx,ry,start,span,w,n){
+ for(let i=0;i&lt;n;i++){
+  const a=start+span*(i-.07)/n,b=start+span*(i+1.18)/n;
+  const x0=cx+rx*cos(a),y0=cy+ry*sin(a),x1=cx+rx*cos(b),y1=cy+ry*sin(b);
+  const sag=(rx+ry)*.5*(cos((b-a)/2)-1);
+  add(delay+i*79,x0,y0,x1,y1,w,sag);
+ }
+}
+function foot(delay,x,y,w){
+ add(delay,x,y,x-w,y+4,32,1.5);
+ add(delay+25,x,y,x+w,y+4,32,-1.5);
+}
+function stem(delay,x,high,w){
+ add(delay,x,high,x+1,322,w,-1.5);
+ add(delay+163,x,291,x,433,w,-2);
+ foot(delay+265,x,429,w*.86);
+}
+function blossom(delay,cx){
+ arch(delay,cx,346,67,84,pi*.9,tau,55,8);
+ hearts.push([delay+610,cx,346,23]);
+}
+stem(10,145,154,70);foot(105,145,168,58);
+arch(180,157,232,116,65,-pi*.52,pi*1.04,57,5);
+arch(531,157,360,122,69,-pi*.52,pi*1.04,59,5);
+hearts.push([828,205,231,19],[1091,209,359,22]);
+stem(1130,384,142,59);add(1206,384,158,337,163,32,0);
+blossom(1660,531);blossom(2345,739);
+add(3050,884,275,885,436,49,0);add(3120,884,275,848,279,28,-2);foot(3310,885,431,37);
+arch(3280,935,322,50,59,-pi,pi,50,4);
+add(3605,982,303,982,435,51,1);foot(3750,982,431,36);
+arch(3764,1032,322,50,59,-pi,pi,51,4);
+add(4110,1083,303,1083,434,51,-2);foot(4300,1083,431,39);
+function petal(p,growth){
+ const g=ctx,k=smooth(growth),r=gen(33939*p.seed),dx=p.x1-p.x0,dy=p.y1-p.y0;
+ const angle=Math.atan2(dy,dx),len=Math.hypot(dx,dy);
+ const breadth=p.w*(.1+.9*Math.pow(k,.73));
+ const reach=len*(.01+.99*k),curl=p.curve*k+len*.19*sin(pi*k)*sin(p.seed);
+ const rim=p.seed*.93;
+ const point=(s,t)=&gt;{
+  const profile=.25+.28*sin(s*2.48)+.095*s;
+  const ripple=(sin(9*t+rim)*.036+sin(17*t+rim*.73)*.02+sin(35*t-rim)*.012);
+  return [reach*s+breadth*((.22-.32*t*t+ripple)*s*s+(.23*t*t-.18)*(1-s)**2),curl*4*s*(1-s)+t*breadth*profile*(1+.055*sin(s*8+t))];
+ };
+ g.save();g.translate(p.x0,p.y0);g.rotate(angle);
+ const contour=new Path2D();
+ contour.moveTo(...point(0,-1));
+ for(let i=1;i&lt;=18;i++)contour.lineTo(...point(i/18,-1));
+ for(let i=1;i&lt;=48;i++)contour.lineTo(...point(1,i/24-1));
+ for(let i=17;i&gt;=0;i--)contour.lineTo(...point(i/18,1));
+ for(let i=1;i&lt;=20;i++)contour.lineTo(...point(0,1-i/10));
+ contour.closePath();
+ const red=g.createLinearGradient(-4,0,reach+breadth*.17,0);
+ red.addColorStop(0,&#x27;#7c0a11&#x27;);red.addColorStop(.21,&#x27;#bc1406&#x27;);
+ red.addColorStop(.58,p.seed%3===1?&#x27;#fd3d1c&#x27;:&#x27;#ef2d15&#x27;);red.addColorStop(.92,&#x27;#ff5d31&#x27;);red.addColorStop(1,&#x27;#ffb575&#x27;);
+ g.globalAlpha=.94*smooth(growth*2.4);g.shadowColor=&#x27;#a914061f&#x27;;g.shadowBlur=8;g.shadowOffsetY=4;g.fillStyle=red;g.fill(contour);
+ g.shadowColor=&#x27;transparent&#x27;;g.clip(contour);
+ for(let i=0;i&lt;66;i++){
+  const t=2*r()-1,x=point(.02,t),end=point(1.01,t);
+  g.beginPath();g.moveTo(...x);g.quadraticCurveTo(reach*.52,2*curl+t*breadth*.5+sin(i)*2,...end);
+  g.lineWidth=i%7===0?2.4:.35+.45*r();
+  g.strokeStyle=i%2===0?&#x27;rgba(255,215,136,.19)&#x27;:&#x27;rgba(127,7,3,.18)&#x27;;g.stroke();
+ }
+ g.beginPath();g.moveTo(...point(.97,-1));
+ for(let i=1;i&lt;=36;i++)g.lineTo(...point(.97,i/18-1));
+ g.strokeStyle=&#x27;rgba(255,225,155,.72)&#x27;;g.lineWidth=1.5;g.stroke();g.restore();
+}
+function stamen(x,y,r,k){
+ const g=ctx,b=gen(Math.round(x*y));
+ g.save();g.translate(x,y);g.scale(k,k);
+ dot(g,0,0,7,&#x27;#661517&#x27;);
+ for(let i=0;i&lt;37;i++){
+  const a=i/37*tau,radius=(.58+.79*b())*r,dx=radius*cos(a),dy=radius*sin(a);
+  line(g,0,0,dx,dy,&#x27;#b44904&#x27;,.94);
+  dot(g,dx,dy,1.3+1.47*b(),i%2?&#x27;#ffa407&#x27;:&#x27;#e16e02&#x27;);
+  dot(g,dx-.5,dy-.61,.95,&#x27;#ffe880&#x27;);
+ }
+ dot(g,0,0,5,&#x27;#ffc35a&#x27;);g.restore();
+}
+function scene(ms){
+ for(const p of petals)if(ms&gt;p.delay)petal(p,clamp((ms-p.delay)/580));
+ for(const [delay,x,y,r] of hearts)if(ms&gt;delay)stamen(x,y,r,smooth((ms-delay)/360));
+}
+
+let current=0,playing=false,base=0,ticket=0,completed=false;
+const reduce=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+function show(ms){
+ current=ms;ctx.fillStyle=paper;ctx.fillRect(0,0,1200,600);
+ if(current&gt;0)scene(current);
+ const t=Math.min(current,dur);
+ meter.style.transform=&#x27;scaleX(&#x27;+t/dur+&#x27;)&#x27;;
+ clock.textContent=(t/1000).toFixed(1)+&#x27; / &#x27;+(dur/1000).toFixed(1)+&#x27; 秒&#x27;;
+ surface.dataset.ms=String(Math.round(ms));
+}
+function sync(){play.textContent=completed?&#x27;重播&#x27;:playing?&#x27;暂停&#x27;:current?&#x27;继续&#x27;:&#x27;播放&#x27;;surface.dataset.state=completed?&#x27;held&#x27;:playing?&#x27;playing&#x27;:current?&#x27;paused&#x27;:&#x27;idle&#x27;}
+function frame(ts){
+ if(!playing&amp;&amp;!completed)return;
+ let now=Math.max(0,ts-base);
+ if(now&gt;=dur&amp;&amp;!completed){completed=true;playing=false;sync()}
+ show(now);
+ if(playing||(completed&amp;&amp;false&amp;&amp;!reduce))ticket=requestAnimationFrame(frame);
+}
+function clearAll(){
+ cancelAnimationFrame(ticket);completed=false;playing=false;clearInk();restart();show(0);sync();
+}
+function start(){
+ if(completed)clearAll();
+ base=performance.now()-current;playing=true;sync();ticket=requestAnimationFrame(frame);
+}
+play.addEventListener(&#x27;click&#x27;,()=&gt;{if(playing){cancelAnimationFrame(ticket);playing=false;sync()}else start()});
+reset.addEventListener(&#x27;click&#x27;,clearAll);
+clearAll();
+if(reduce){show(dur);completed=true;sync()}else start();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>
