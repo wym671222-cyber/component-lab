@@ -1,7 +1,7 @@
 // Public browse labels describe what an entry demonstrates and where it is used.
 // The source series and its original vocabulary stay on the entry for attribution.
 const LAB_TAXONOMY = (() => {
-  const categories = ['网页动效', '网页风格', '移动交互', '应用界面', '交互组件', '数据可视化', '演示组件', '图像提示词'];
+  const categories = ['网页动效', '网页风格', '移动交互', '应用界面', '交互组件', '数据可视化', '演示组件', '配色', '图像提示词'];
   const scenes = ['官网', 'App', '工作台', '交互', '电商', '演示汇报', '图像创作'];
   const webMotion = { category: '网页动效', scene: '官网' };
   const feedback = { category: '网页动效', scene: '交互' };
@@ -40,6 +40,8 @@ const LAB_TAXONOMY = (() => {
   function assign(classification, prefix, ids) {
     for (const id of ids) byId.set(prefix + id, classification);
   }
+
+  assign({category: '配色', scene: '交互'}, '', ['six-palettes-60-30-10']);
 
   // A source may use the same page format for a marketing site, a store, or a tool.
   assign(shopStyle, 'oil-ui-gallery-', [

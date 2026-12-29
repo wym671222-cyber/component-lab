@@ -21653,7 +21653,7 @@
     "id": "six-palettes-60-30-10",
     "title": "按 60%、30%、10% 比较六组网页配色",
     "description": "切换六组网页配色，对照图例核验主色、辅助色与强调色的面积占比。比例和色名取自 A BLUE DOT 🔵 的公开正文，色号与角色分配由本站试配。",
-    "category": "演示组件",
+    "category": "配色",
     "scene": "交互",
     "url": "https://aiross.wang/apps/component-lab/#six-palettes-60-30-10",
     "markdown": "https://aiross.wang/apps/component-lab/references/six-palettes-60-30-10.md",

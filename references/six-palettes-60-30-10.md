@@ -8,7 +8,7 @@
 
 项目说明　https://aiross.wang/projects/component-lab
 
-类别　演示组件
+类别　配色
 
 场景　交互
 
