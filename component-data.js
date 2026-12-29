@@ -5331,6 +5331,75 @@ WIKI_COMPONENTS.push(...[
   }
 ]);
 
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "love-note-rose-satin",
+    "name": "用灰粉缎带盘出双行蝴蝶结题字",
+    "en": "Love Note Rose Satin",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "两行手写字错位相扣，横贯行间的缎带收在右侧小蝴蝶结上。",
+    "prompt": "题字与布局\n在纯黑底上，用一条灰粉色真丝缎带盘出【主体】。将两个英文单词紧凑排成两行，上行偏左，下行偏右。首字母有宽大的回环，行间横贯一段缎带，在右端系成小巧对称的蝴蝶结。\n\n织纹与光线\n带身呈现细密斜纹，织边清楚，转折处露出略深的玫瑰色背面。侧光勾出缎面柔亮的折痕，重叠处有清楚的带间接触阴影。\n\n画面限制\n横版 16:9，正面居中，四周留黑，所有笔画、织边和蝴蝶结完整入画。只显示指定英文，保留大小写与空格，不加引号、水印或其他文字。",
+    "promptTitle": "通用版 · 用灰粉缎带盘出双行蝴蝶结题字（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频00:04 · Love Note",
+        "text": "用一条灰粉色真丝缎带在纯黑底上盘出英文“Love Note”。Love 在左上，Note 在右下，两行紧凑相扣。大写 L 有宽大的回环，下方缎带横贯两行之间，在右端系成一枚小巧对称的蝴蝶结。带身有细密的斜纹和织边，转折处露出略深的玫瑰色背面。侧光勾出缎面的柔亮折痕，保留带与带之间的接触阴影。横版 16:9，正面居中，四周留黑，完整保留所有笔画。仅显示指定英文，保留大小写与空格，无引号、水印或其他文字"
+      },
+      {
+        "title": "本站独立生成示例 · Love Note",
+        "text": "题字与布局\n在纯黑底上，用一条灰粉色真丝缎带盘出【主体】。将两个英文单词紧凑排成两行，上行偏左，下行偏右。首字母有宽大的回环，行间横贯一段缎带，在右端系成小巧对称的蝴蝶结。\n\n织纹与光线\n带身呈现细密斜纹，织边清楚，转折处露出略深的玫瑰色背面。侧光勾出缎面柔亮的折痕，重叠处有清楚的带间接触阴影。\n\n画面限制\n横版 16:9，正面居中，四周留黑，所有笔画、织边和蝴蝶结完整入画。只显示指定英文，保留大小写与空格，不加引号、水印或其他文字。\n\n本次题字与参数\n只写 Love Note。左上行 Love，右下行 Note，大写 L 有宽阔回环。蝴蝶结系在两行之间的带尾右端，避开字母。输出 1792 × 1008 像素的横向作品。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b30da4200000000040185a6",
+      "url": "assets/lab-image-love-note-rose-satin-thumb.webp",
+      "fullUrl": "assets/lab-image-love-note-rose-satin-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自AI哈基米米 ·《6种创意材质字体分享》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "黑底创意材质字体"
+  },
+  {
+    "id": "tension-cotton-grid",
+    "name": "用朱红棉线交织高窄大写字",
+    "en": "Tension Cotton Grid",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "密织线面与疏空网眼形成反差，三根斜向细线把相邻字母连在一起。",
+    "prompt": "字形与布局\n在纯黑底上用朱红棉线绣出一行【主体】。采用等高的高窄直立无衬线大写字母，紧凑排布，笔画结构清楚。横版 16:9，正面居中，完整保留字形与四周黑色留白。\n\n线面与光线\n横竖笔画由饱满细密的缎面针和镂空菱形交叉针交替组成，网眼处透出纯黑。三根细红棉线斜跨字面，绷紧在字母之间，绕开主要识别笔画。用微距侧光照出棉线捻纹、细绒与针脚起伏。\n\n画面限制\n仅显示指定英文，大小写与空格保持原样。不出现绣布、绣针、引号、水印或其他文字。",
+    "promptTitle": "通用版 · 用朱红棉线交织高窄大写字（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频00:05–00:06 · TENSION",
+        "text": "纯黑底，用朱红棉线绣出一行窄高、直立的无衬线大写字母“TENSION”。七个字母等高，字距紧凑。横竖笔画由饱满细密的缎面针和镂空菱形交叉针交替组成，网眼透出黑色。三根细红棉线斜跨字面，绷紧在字母之间，避开主要识别笔画。微距侧光突出棉线的捻纹、细绒和针脚起伏，不出现绣布或绣针。横版 16:9，正面居中，四周留黑，完整保留所有笔画。仅显示指定英文，保留大小写与空格，无引号、水印或其他文字"
+      },
+      {
+        "title": "本站独立生成示例 · TENSION",
+        "text": "字形与布局\n在纯黑底上用朱红棉线绣出一行【主体】。采用等高的高窄直立无衬线大写字母，紧凑排布，笔画结构清楚。横版 16:9，正面居中，完整保留字形与四周黑色留白。\n\n线面与光线\n横竖笔画由饱满细密的缎面针和镂空菱形交叉针交替组成，网眼处透出纯黑。三根细红棉线斜跨字面，绷紧在字母之间，绕开主要识别笔画。用微距侧光照出棉线捻纹、细绒与针脚起伏。\n\n画面限制\n仅显示指定英文，大小写与空格保持原样。不出现绣布、绣针、引号、水印或其他文字。\n\n本次题字与参数\n只写 TENSION，按 T E N S I O N 的顺序紧排七个大写字母，字母之间不加空格。输出 1792 × 1008 像素的横向作品。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b30da4200000000040185a6",
+      "url": "assets/lab-image-tension-cotton-grid-thumb.webp",
+      "fullUrl": "assets/lab-image-tension-cotton-grid-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自AI哈基米米 ·《6种创意材质字体分享》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "黑底创意材质字体"
+  }
+]);
+
 for (const entry of WIKI_COMPONENTS) {
   entry.provenance = {
     person: 'https://aiross.wang/#ross-wang', name: '王怡茗', alternateName: 'Ross Wang', account: 'AI战略小咨询',

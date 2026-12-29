@@ -2146,6 +2146,10 @@ https://aiross.wang/projects/component-lab
 
 - [用香槟金细边和粉色缎带写甜宠标题](https://aiross.wang/apps/component-lab/references/satin-gold-wedding.md)
 
+- [用灰粉缎带盘出双行蝴蝶结题字](https://aiross.wang/apps/component-lab/references/love-note-rose-satin.md)
+
+- [用朱红棉线交织高窄大写字](https://aiross.wang/apps/component-lab/references/tension-cotton-grid.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
