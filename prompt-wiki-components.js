@@ -5569,6 +5569,75 @@ WIKI_COMPONENTS.push(...[
   }
 ]);
 
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "wild-june-pressed-stems",
+    "name": "用压制野花和草茎排出纤细英文",
+    "en": "Wild June Pressed Stems",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "Wild June 的 i 点是一朵白雏菊，J 钩里有淡粉五瓣花。样图用成束草茎搭出 W 的四道斜笔，花苞之间还开出小花。",
+    "prompt": "字形与布局\n在纯黑底上用真实压制野花和细草茎拼成一行【主体】。字骨纤长直立，带细衬线，字母内部通透，花草只沿笔画生长，避免遮住字形。\n\n草茎与花瓣\n用浅金绿色草茎搭出主要斜笔，以白色小雏菊点缀小写字母的圆点。在下伸弯钩内侧安放一朵淡粉色五瓣花。细枝的疏密间穿插淡黄、浅紫和米白色花苞，清楚呈现压花后的脉络和叶脉细节。\n\n画面限制\n横版 16:9，正面居中，四周留黑，保留所有笔画和完整花瓣。只显示指定英文，保留大小写与空格，不加引号、水印或其他文字。",
+    "promptTitle": "通用版 · 用压制野花和草茎排出纤细英文（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 4 款 · Wild June · 校对图 07、08",
+        "text": "在纯黑底上用真实的压制野花与细草茎拼成一行英文“Wild June”。字骨纤长直立，带细衬线。用四枝浅金绿色草茎斜撑出 W，白色小雏菊代替 i 上的圆点，J 的长弯钩内侧放一朵淡粉色五瓣花。细枝上疏密相间地点缀淡黄、浅紫和米白色花苞。保留花瓣和叶脉细节，字母内部通透，花草不遮住字形。横版 16:9，正面居中，四周留黑，完整保留所有笔画。仅显示指定英文，保留大小写与空格，无引号、水印或其他文字"
+      },
+      {
+        "title": "本站独立生成示例 · Wild June · 实出 1672 × 941",
+        "text": "字形与布局\n在纯黑底上用真实压制野花和细草茎拼成一行【主体】。字骨纤长直立，带细衬线，字母内部通透，花草只沿笔画生长，避免遮住字形。\n\n草茎与花瓣\n用浅金绿色草茎搭出主要斜笔，以白色小雏菊点缀小写字母的圆点。在下伸弯钩内侧安放一朵淡粉色五瓣花。细枝的疏密间穿插淡黄、浅紫和米白色花苞，清楚呈现压花后的脉络和叶脉细节。\n\n画面限制\n横版 16:9，正面居中，四周留黑，保留所有笔画和完整花瓣。只显示指定英文，保留大小写与空格，不加引号、水印或其他文字。\n\n本次题字与参数\n只写 Wild June，W 与 J 大写，两词同一行。四枝浅金绿色草茎斜撑出 W，小写 i 顶端的圆点用一朵白色小雏菊替代。大写 J 的长弯钩向内，钩中放淡粉色五瓣花。输出 1792 × 1008 像素的横向作品。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b30da4200000000040185a6",
+      "url": "assets/lab-image-wild-june-pressed-stems-thumb.webp",
+      "fullUrl": "assets/lab-image-wild-june-pressed-stems-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自AI哈基米米 ·《6种创意材质字体分享》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "黑底创意材质字体"
+  },
+  {
+    "id": "after-dark-pearl-stars",
+    "name": "用暖白珍珠串成双行回环字",
+    "en": "After Dark Pearl Stars",
+    "category": "图像提示词",
+    "scene": "图像创作",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "After 和 Dark 上下分行，暖白珍珠沿笔画由大变小。样图中回环相交处有珠粒重叠，A 的顶珠离上缘较近。",
+    "prompt": "题字与布局\n在纯黑底上用暖白珍珠拼出【主体】。两个英文单词上下分行，用右倾手写体，长回环彼此交错又不遮挡。横版 16:9，正面居中，四周留黑。\n\n珠径与光线\n每一笔都是单列珍珠。粗笔用饱满圆珠，细线和转弯处逐渐过渡到细小米珠。以柔和的象牙色珠光表现圆润质感，珠粒边缘清晰。按指定位置在两处回环各留一枚细小星芒。\n\n画面限制\n完整保留所有笔画。只显示指定英文，保留大小写与空格。不要引号、水印或其他文字。",
+    "promptTitle": "通用版 · 用暖白珍珠串成双行回环字（整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 6 款 · After Dark · 校对图 11、12",
+        "text": "在纯黑背景上用暖白珍珠拼出英文“After Dark”。上行 After，下行 Dark，右倾手写体，两行长回环交错但互不遮挡。每一笔都是单列珍珠，粗笔用饱满圆珠，细线与转弯处逐渐过渡到细小米珠。柔和的象牙色珠光，颗粒边缘清晰，在 A 左上回环与 k 右下收笔处各留一枚细小星芒。横版 16:9，正面居中，四周留黑，完整保留所有笔画。仅显示指定英文，保留大小写与空格，无引号、水印或其他文字"
+      },
+      {
+        "title": "本站独立生成示例 · After Dark · 实出 1672 × 941",
+        "text": "题字与布局\n在纯黑底上用暖白珍珠拼出【主体】。两个英文单词上下分行，用右倾手写体，长回环彼此交错又不遮挡。横版 16:9，正面居中，四周留黑。\n\n珠径与光线\n每一笔都是单列珍珠。粗笔用饱满圆珠，细线和转弯处逐渐过渡到细小米珠。以柔和的象牙色珠光表现圆润质感，珠粒边缘清晰。按指定位置在两处回环各留一枚细小星芒。\n\n画面限制\n完整保留所有笔画。只显示指定英文，保留大小写与空格。不要引号、水印或其他文字。\n\n本次题字与参数\n上行 After，下行 Dark，只有 A 和 D 大写。A 左上回环和 k 右下收笔处各有一枚细小星芒，两颗星芒位置准确且不多加星点。输出 1792 × 1008 像素的横向作品。",
+        "exampleImage": true
+      }
+    ],
+    "imagePreview": {
+      "promptUrl": "https://www.xiaohongshu.com/explore/6b30da4200000000040185a6",
+      "url": "assets/lab-image-after-dark-pearl-stars-thumb.webp",
+      "fullUrl": "assets/lab-image-after-dark-pearl-stars-hd.webp"
+    },
+    "imageOrigin": "generated",
+    "tech": "图像创作 · 本站独立生成示例",
+    "imageCredit": "原始提示词来自AI哈基米米 ·《6种创意材质字体分享》。通用版由本站整理，图片为本站独立生成示例。",
+    "imageGroup": "黑底创意材质字体"
+  }
+]);
+
 for (const entry of WIKI_COMPONENTS) {
   entry.provenance = {
     person: 'https://aiross.wang/#ross-wang', name: '王怡茗', alternateName: 'Ross Wang', account: 'AI战略小咨询',

@@ -2168,6 +2168,10 @@ https://aiross.wang/projects/component-lab
 
 - [让镶金边的酒红丝绒带绕成英文花体](https://aiross.wang/apps/component-lab/references/rosalie-velvet-script.md)
 
+- [用压制野花和草茎排出纤细英文](https://aiross.wang/apps/component-lab/references/wild-june-pressed-stems.md)
+
+- [用暖白珍珠串成双行回环字](https://aiross.wang/apps/component-lab/references/after-dark-pearl-stars.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
