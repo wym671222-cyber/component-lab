@@ -25228,6 +25228,660 @@
     }
   },
   {
+    "id": "palette-web-orbit-violet",
+    "title": "亮黄与炭黑，紫色标出轨道焦点",
+    "description": "用炭黑大面积衬出右侧轨道。给轨道上的球体加一点亮紫。",
+    "category": "配色",
+    "scene": "官网",
+    "url": "https://aiross.wang/apps/component-lab/#palette-web-orbit-violet",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-web-orbit-violet.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "A BLUE DOT 🔵 ·《审美提升｜高级感网页配色，直接抄》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0ec848000000002f02c1d9",
+    "prompt": "每组都先用两种颜色大面积打底,再用第三种颜色少量点缀下主体,就能把视线引到重点上,拉开画面层次\n\n以网页首屏为例，按顺序使用亮黄 #FFF21A、炭黑 #171717、亮紫 #A66BFF。以亮黄铺开标题区。用炭黑大面积衬出右侧轨道。给轨道上的球体加一点亮紫。\n\n同一版式依次淡入第二、第三色，每步停留片刻。可暂停、分步查看和复位。色名、文字明暗和插画为本站试配，原文没有规定面积比例。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-web-orbit-violet.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 1 组（约 5 秒，校对图 1、2）",
+        "text": "#FFF21A\n#171717\n#A66BFF"
+      },
+      {
+        "title": "作者原文 · 正文共用方法",
+        "text": "每组都先用两种颜色大面积打底,再用第三种颜色少量点缀下主体,就能把视线引到重点上,拉开画面层次"
+      }
+    ],
+    "promptTitle": "网页配色（本站整理版）"
+  },
+  {
+    "id": "palette-web-vinyl-gray",
+    "title": "紫黄撞色，浅灰点亮唱片",
+    "description": "让明黄衬出紫色唱片。只在唱片中心贴一枚浅灰圆标。",
+    "category": "配色",
+    "scene": "官网",
+    "url": "https://aiross.wang/apps/component-lab/#palette-web-vinyl-gray",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-web-vinyl-gray.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "A BLUE DOT 🔵 ·《审美提升｜高级感网页配色，直接抄》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0ec848000000002f02c1d9",
+    "prompt": "每组都先用两种颜色大面积打底,再用第三种颜色少量点缀下主体,就能把视线引到重点上,拉开画面层次\n\n以网页首屏为例，按顺序使用紫色 #6410C9、明黄 #FCDD00、浅灰 #E9E9E9。用紫色为唱片店首页定调。让明黄衬出紫色唱片。只在唱片中心贴一枚浅灰圆标。\n\n同一版式依次淡入第二、第三色，每步停留片刻。可暂停、分步查看和复位。色名、文字明暗和插画为本站试配，原文没有规定面积比例。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-web-vinyl-gray.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 2 组（约 11 秒，校对图 3、4）",
+        "text": "#6410C9\n#FCDD00\n#E9E9E9"
+      }
+    ],
+    "promptTitle": "网页配色（本站整理版）"
+  },
+  {
+    "id": "palette-web-lens-black",
+    "title": "橙红与白色，黑色收住镜头",
+    "description": "将右侧大面积换成白色。用一小块黑色标出镜头中心。",
+    "category": "配色",
+    "scene": "官网",
+    "url": "https://aiross.wang/apps/component-lab/#palette-web-lens-black",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-web-lens-black.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "A BLUE DOT 🔵 ·《审美提升｜高级感网页配色，直接抄》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0ec848000000002f02c1d9",
+    "prompt": "每组都先用两种颜色大面积打底,再用第三种颜色少量点缀下主体,就能把视线引到重点上,拉开画面层次\n\n以网页首屏为例，按顺序使用橙红 #FF422A、白色 #FFFFFF、黑色 #000000。用橙红色做摄影网页的主背景。将右侧大面积换成白色。用一小块黑色标出镜头中心。\n\n同一版式依次淡入第二、第三色，每步停留片刻。可暂停、分步查看和复位。色名、文字明暗和插画为本站试配，原文没有规定面积比例。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-web-lens-black.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 3 组（约 17 秒，校对图 5、6）",
+        "text": "#FF422A\n#FFFFFF\n#000000"
+      }
+    ],
+    "promptTitle": "网页配色（本站整理版）"
+  },
+  {
+    "id": "palette-web-bloom-pink",
+    "title": "黑白分栏，粉色圈住花心",
+    "description": "用白色衬托右侧花朵。让亮粉只落在花心。",
+    "category": "配色",
+    "scene": "官网",
+    "url": "https://aiross.wang/apps/component-lab/#palette-web-bloom-pink",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-web-bloom-pink.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "A BLUE DOT 🔵 ·《审美提升｜高级感网页配色，直接抄》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0ec848000000002f02c1d9",
+    "prompt": "每组都先用两种颜色大面积打底,再用第三种颜色少量点缀下主体,就能把视线引到重点上,拉开画面层次\n\n以网页首屏为例，按顺序使用黑色 #000000、白色 #FFFFFF、亮粉 #FF169C。让黑色占据花店首页左侧。用白色衬托右侧花朵。让亮粉只落在花心。\n\n同一版式依次淡入第二、第三色，每步停留片刻。可暂停、分步查看和复位。色名、文字明暗和插画为本站试配，原文没有规定面积比例。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-web-bloom-pink.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 4 组（约 22 秒，校对图 7、8）",
+        "text": "#000000\n#FFFFFF\n#FF169C"
+      }
+    ],
+    "promptTitle": "网页配色（本站整理版）"
+  },
+  {
+    "id": "palette-web-peak-red",
+    "title": "暗双底，深红标出峰值",
+    "description": "右侧铺近黑绿，用浅色阶区分柱高。只用深红标记最高柱的顶部。",
+    "category": "配色",
+    "scene": "官网",
+    "url": "https://aiross.wang/apps/component-lab/#palette-web-peak-red",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-web-peak-red.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "A BLUE DOT 🔵 ·《审美提升｜高级感网页配色，直接抄》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0ec848000000002f02c1d9",
+    "prompt": "每组都先用两种颜色大面积打底,再用第三种颜色少量点缀下主体,就能把视线引到重点上,拉开画面层次\n\n以网页首屏为例，按顺序使用炭黑 #171717、近黑绿 #0B110C、深红 #A31C1B。炭黑作底，先排出柱形图的明暗。右侧铺近黑绿，用浅色阶区分柱高。只用深红标记最高柱的顶部。\n\n同一版式依次淡入第二、第三色，每步停留片刻。可暂停、分步查看和复位。色名、文字明暗和插画为本站试配，原文没有规定面积比例。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-web-peak-red.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 5 组（约 27 秒，校对图 9、10）",
+        "text": "#171717\n#0B110C\n#A31C1B"
+      }
+    ],
+    "promptTitle": "网页配色（本站整理版）"
+  },
+  {
+    "id": "palette-web-arch-amber",
+    "title": "棕橙双底，浅金点亮窗景",
+    "description": "橙棕色铺出右半幅墙面。在拱窗里留一轮浅金色的夕阳。",
+    "category": "配色",
+    "scene": "官网",
+    "url": "https://aiross.wang/apps/component-lab/#palette-web-arch-amber",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-web-arch-amber.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "A BLUE DOT 🔵 ·《审美提升｜高级感网页配色，直接抄》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0ec848000000002f02c1d9",
+    "prompt": "每组都先用两种颜色大面积打底,再用第三种颜色少量点缀下主体,就能把视线引到重点上,拉开画面层次\n\n以网页首屏为例，按顺序使用深棕 #5B4632、橙棕 #C8792C、浅金 #F4D9A0。深棕色铺开画廊首页。橙棕色铺出右半幅墙面。在拱窗里留一轮浅金色的夕阳。\n\n同一版式依次淡入第二、第三色，每步停留片刻。可暂停、分步查看和复位。色名、文字明暗和插画为本站试配，原文没有规定面积比例。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-web-arch-amber.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 6 组（约 34 秒，校对图 11、12）",
+        "text": "#5B4632\n#C8792C\n#F4D9A0"
+      }
+    ],
+    "promptTitle": "网页配色（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0003",
+    "title": "多巴胺配色 03 · 电光花",
+    "description": "明亮的青与紫红并置，黑色压住底部。沿着6瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0003",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0003.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #1ED7E0、#BF19A8、#000000 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的六瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #1ED7E0 的明暗，再让中层 #BF19A8 和下层 #000000 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0003.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0003 · 从上到下的色号",
+        "text": "#1ED7E0\n#BF19A8\n#000000"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0004",
+    "title": "多巴胺配色 04 · 紫夜花",
+    "description": "黄和紫彼此衬托，花心以黑色收边。沿着5瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0004",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0004.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #D8D312、#3800B2、#000000 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的五瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #D8D312 的明暗，再让中层 #3800B2 和下层 #000000 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0004.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0004 · 从上到下的色号",
+        "text": "#D8D312\n#3800B2\n#000000"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0005",
+    "title": "多巴胺配色 05 · 青柠花",
+    "description": "黄绿在蓝底上跳出，黑色描出两侧花形。沿着8瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0005",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0005.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #97FF5A、#0F00D6、#000000 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的八瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #97FF5A 的明暗，再让中层 #0F00D6 和下层 #000000 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0005.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0005 · 从上到下的色号",
+        "text": "#97FF5A\n#0F00D6\n#000000"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0006",
+    "title": "多巴胺配色 06 · 晴湾",
+    "description": "白色、暖黄和蓝绿从上到下排列。沿着6瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0006",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0006.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #FFFFFF、#E8C864、#2DBABA 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的六瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #FFFFFF 的明暗，再让中层 #E8C864 和下层 #2DBABA 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0006.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0006 · 从上到下的色号",
+        "text": "#FFFFFF\n#E8C864\n#2DBABA"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0007",
+    "title": "多巴胺配色 07 · 香草园",
+    "description": "黄绿色和浅紫相接，白色花瓣压在两层上。沿着7瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0007",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0007.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #FFFFFF、#A9D825、#B97CE5 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的七瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #FFFFFF 的明暗，再让中层 #A9D825 和下层 #B97CE5 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0007.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0007 · 从上到下的色号",
+        "text": "#FFFFFF\n#A9D825\n#B97CE5"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0008",
+    "title": "多巴胺配色 08 · 晴空花",
+    "description": "白色打底，粉色与天蓝拉开冷暖距离。沿着8瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0008",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0008.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #FFFFFF、#ED6BBF、#4B8FDB 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的八瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #FFFFFF 的明暗，再让中层 #ED6BBF 和下层 #4B8FDB 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0008.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0008 · 从上到下的色号",
+        "text": "#FFFFFF\n#ED6BBF\n#4B8FDB"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0009",
+    "title": "多巴胺配色 09 · 莓果花",
+    "description": "黄绿衬托玫红，白色把两片亮色连在一起。沿着5瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0009",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0009.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #FFFFFF、#CBD636、#E04F6F 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的五瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #FFFFFF 的明暗，再让中层 #CBD636 和下层 #E04F6F 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0009.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0009 · 从上到下的色号",
+        "text": "#FFFFFF\n#CBD636\n#E04F6F"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0010",
+    "title": "多巴胺配色 10 · 橘子汽水",
+    "description": "橘色和薄荷绿交界处伸出白色花瓣。沿着6瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0010",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0010.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #FFFFFF、#EF9050、#34D69B 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的六瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #FFFFFF 的明暗，再让中层 #EF9050 和下层 #34D69B 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0010.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0010 · 从上到下的色号",
+        "text": "#FFFFFF\n#EF9050\n#34D69B"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0011",
+    "title": "多巴胺配色 11 · 蓝雾花",
+    "description": "白色、浅蓝和灰紫的明度依次降低。沿着7瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0011",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0011.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #FFFFFF、#A4CFE0、#8377AF 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的七瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #FFFFFF 的明暗，再让中层 #A4CFE0 和下层 #8377AF 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0011.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0011 · 从上到下的色号",
+        "text": "#FFFFFF\n#A4CFE0\n#8377AF"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0012",
+    "title": "多巴胺配色 12 · 暮色",
+    "description": "沙色连接白色和蓝紫，花心与下层同色。沿着8瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0012",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0012.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #FFFFFF、#DDC1A8、#636289 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的八瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #FFFFFF 的明暗，再让中层 #DDC1A8 和下层 #636289 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0012.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0012 · 从上到下的色号",
+        "text": "#FFFFFF\n#DDC1A8\n#636289"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0013",
+    "title": "多巴胺配色 13 · 晚霞",
+    "description": "蓝灰铺在中间，灰粉为花心和下层着色。沿着5瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0013",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0013.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #FFFFFF、#C3CCE2、#997079 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的五瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #FFFFFF 的明暗，再让中层 #C3CCE2 和下层 #997079 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0013.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0013 · 从上到下的色号",
+        "text": "#FFFFFF\n#C3CCE2\n#997079"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-dopamine-0014",
+    "title": "多巴胺配色 14 · 海棠",
+    "description": "柔粉与深青形成明暗对照，白色勾出花瓣。沿着6瓣花的轮廓，观察三条色带怎样改变图案的明暗关系。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-dopamine-0014",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-dopamine-0014.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "绿小逗 ·《超哇塞的多巴胺配色｜1-40合集》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b2152d7000000000401861c",
+    "prompt": "用 #FFFFFF、#E2B5C5、#498E8C 做一幅三色花纹海报，按色卡顺序从上到下排成三条色带。在中央画一朵跨越三层的六瓣花，左右各配一朵小花和两枚菱形。让花瓣在色带交界处换色，花心与下层呼应。\n\n构图始终固定。先只用 #FFFFFF 的明暗，再让中层 #E2B5C5 和下层 #498E8C 分两次淡入，每一步留出观察时间。标明三个色号，支持逐步查看、暂停、复位和纯色卡对照。花纹和色带宽度由本站设计。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-dopamine-0014.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频色卡 ID-0014 · 从上到下的色号",
+        "text": "#FFFFFF\n#E2B5C5\n#498E8C"
+      }
+    ],
+    "promptTitle": "三色花纹海报（本站整理版）"
+  },
+  {
+    "id": "palette-forest-pomegranate-study",
+    "title": "鲜亮热烈 · 森林绿与石榴红",
+    "description": "柠檬黄点亮树叶边缘。石榴红填满果实，和亮黄叶片相衬。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-forest-pomegranate-study",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-forest-pomegranate-study.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "鼠鼠Susu🎓 ·《「含prompt」高级感配色灵感分享💡》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b251b2e0000000026013810",
+    "prompt": "用森林绿 #123909、柠檬黄 #FFEC64、石榴红 #FF5234制作一幅果林主题的三色构成。森林绿的深浅先勾出叶片。柠檬黄点亮树叶边缘。石榴红填满果实，和亮黄叶片相衬。\n\n固定构图，分步淡入，三色齐全后停留片刻。提供暂停、单步和复位。本演示只试配色，所有插图均由本站独立设计，无需指定参考图。若要按原句生成图片，应另备有权使用的参考图。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-forest-pomegranate-study.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 02 鲜亮热烈（校对图 3、4）",
+        "text": "按照@参考图1给我生成，\n配色参考\n森林绿（#123909） +\n柠檬黄（#FFEC64） +\n石榴红（#FF5234）。"
+      }
+    ],
+    "promptTitle": "只取配色的分步演示（本站整理版）"
+  },
+  {
+    "id": "palette-mauve-caramel-study",
+    "title": "浓郁复古 · 烟紫色与焦糖棕",
+    "description": "杏仁米点亮窗洞，露出弧形边框。在窗下添上焦糖棕的台面和光影。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-mauve-caramel-study",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-mauve-caramel-study.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "鼠鼠Susu🎓 ·《「含prompt」高级感配色灵感分享💡》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b251b2e0000000026013810",
+    "prompt": "用烟紫色 #885C72、杏仁米 #FFDFB9、焦糖棕 #883910制作一幅拱窗主题的三色构成。以烟紫色的深浅排出三道拱窗。杏仁米点亮窗洞，露出弧形边框。在窗下添上焦糖棕的台面和光影。\n\n固定构图，分步淡入，三色齐全后停留片刻。提供暂停、单步和复位。本演示只试配色，所有插图均由本站独立设计，无需指定参考图。若要按原句生成图片，应另备有权使用的参考图。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-mauve-caramel-study.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 03 浓郁复古（校对图 5、6）",
+        "text": "按照@参考图1给我生成，\n配色参考\n烟紫色（#885C72） +\n杏仁米（#FFDFB9） +\n焦糖棕（#883910）。"
+      }
+    ],
+    "promptTitle": "只取配色的分步演示（本站整理版）"
+  },
+  {
+    "id": "palette-ivory-peach-study",
+    "title": "明艳温柔 · 象牙白与蜜桃粉",
+    "description": "绯红色让花朵和折扇交替显现。蜜桃粉落在花心和折扇中间。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-ivory-peach-study",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-ivory-peach-study.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "鼠鼠Susu🎓 ·《「含prompt」高级感配色灵感分享💡》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b251b2e0000000026013810",
+    "prompt": "用象牙白 #FAF4E7、绯红色 #A4070D、蜜桃粉 #E8B59F制作一幅剪纸主题的三色构成。在象牙白上先排出一组剪纸纹样。绯红色让花朵和折扇交替显现。蜜桃粉落在花心和折扇中间。\n\n固定构图，分步淡入，三色齐全后停留片刻。提供暂停、单步和复位。本演示只试配色，所有插图均由本站独立设计，无需指定参考图。若要按原句生成图片，应另备有权使用的参考图。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-ivory-peach-study.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 04 明艳温柔（校对图 7、8）",
+        "text": "按照@参考图1给我生成，\n配色参考\n象牙白（#FAF4E7） +\n绯红色（#A4070D） +\n蜜桃粉（#E8B59F）。"
+      }
+    ],
+    "promptTitle": "只取配色的分步演示（本站整理版）"
+  },
+  {
+    "id": "palette-rose-blossom-study",
+    "title": "浪漫柔和 · 暖米白与樱花粉",
+    "description": "用玫瑰红画出细长的花枝和花瓣。给花蕊和花瓣加入樱花粉。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-rose-blossom-study",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-rose-blossom-study.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "鼠鼠Susu🎓 ·《「含prompt」高级感配色灵感分享💡》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b251b2e0000000026013810",
+    "prompt": "用暖米白 #F1DFD1、玫瑰红 #903843、樱花粉 #F2B4BB制作一幅花束主题的三色构成。暖米白先定下纸面的明暗。用玫瑰红画出细长的花枝和花瓣。给花蕊和花瓣加入樱花粉。\n\n固定构图，分步淡入，三色齐全后停留片刻。提供暂停、单步和复位。本演示只试配色，所有插图均由本站独立设计，无需指定参考图。若要按原句生成图片，应另备有权使用的参考图。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-rose-blossom-study.html",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 05 浪漫柔和（校对图 9、10）",
+        "text": "按照@参考图1给我生成，\n配色参考\n暖米白（#F1DFD1） +\n玫瑰红（#903843） +\n樱花粉（#F2B4BB）。"
+      }
+    ],
+    "promptTitle": "只取配色的分步演示（本站整理版）"
+  },
+  {
+    "id": "palette-avocado-butter-duet",
+    "title": "牛油果绿与奶油黄 · 果园",
+    "description": "牛油果绿在上，奶油黄在下。叶片和果实的亮面一起转暖。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-avocado-butter-duet",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-avocado-butter-duet.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "面包🍞 ·《配色分享｜这颜色真的太爱了》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b287a45000000000c00de84",
+    "prompt": "制作一张果园双色海报。上方铺牛油果绿 #5B8C00，下方铺奶油黄 #FFF3B0，仅在中间留一条窄渐变。在果园里画一束果实和两片叶子。叶片和果实的亮面一起转暖。\n\n保持构图固定。先用牛油果绿的深浅表现轮廓，再让奶油黄逐渐显现。停留片刻，支持暂停、分步查看和复位。保留纯色卡切换，方便单独观察两色相接的位置。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-avocado-butter-duet.html",
+    "variants": [
+      {
+        "title": "作者原文 · 正文第 1 组",
+        "text": "1. 牛油果绿 #5B8C00 × 奶油黄 #FFF3B0"
+      }
+    ],
+    "promptTitle": "双色构图（本站整理版）"
+  },
+  {
+    "id": "palette-pink-cream-duet",
+    "title": "浅玫粉与奶油白 · 花瓣",
+    "description": "浅玫粉在上，奶油白在下。花瓣和浅色底相接，花心保留粉色。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-pink-cream-duet",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-pink-cream-duet.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "面包🍞 ·《配色分享｜这颜色真的太爱了》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b287a45000000000c00de84",
+    "prompt": "制作一张花瓣双色海报。上方铺浅玫粉 #FF8FAB，下方铺奶油白 #FFF6EC，仅在中间留一条窄渐变。让八片花瓣围住圆形花心。花瓣和浅色底相接，花心保留粉色。\n\n保持构图固定。先用浅玫粉的深浅表现轮廓，再让奶油白逐渐显现。停留片刻，支持暂停、分步查看和复位。保留纯色卡切换，方便单独观察两色相接的位置。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-pink-cream-duet.html",
+    "variants": [
+      {
+        "title": "作者原文 · 正文第 2 组",
+        "text": "2. 浅玫粉 #FF8FAB × 奶油白 #FFF6EC"
+      }
+    ],
+    "promptTitle": "双色构图（本站整理版）"
+  },
+  {
+    "id": "palette-midnight-snow-duet",
+    "title": "午夜蓝与雪原白 · 新月",
+    "description": "午夜蓝在上，雪原白在下。月牙和星光一同显现，蓝色勾出下方的雪岭。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-midnight-snow-duet",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-midnight-snow-duet.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "面包🍞 ·《配色分享｜这颜色真的太爱了》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b287a45000000000c00de84",
+    "prompt": "制作一张新月双色海报。上方铺午夜蓝 #14213D，下方铺雪原白 #F8F7FF，仅在中间留一条窄渐变。把新月和三颗星聚在一起。月牙和星光一同显现，蓝色勾出下方的雪岭。\n\n保持构图固定。先用午夜蓝的深浅表现轮廓，再让雪原白逐渐显现。停留片刻，支持暂停、分步查看和复位。保留纯色卡切换，方便单独观察两色相接的位置。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-midnight-snow-duet.html",
+    "variants": [
+      {
+        "title": "作者原文 · 正文第 3 组",
+        "text": "3. 午夜蓝 #14213D × 雪原白 #F8F7FF"
+      }
+    ],
+    "promptTitle": "双色构图（本站整理版）"
+  },
+  {
+    "id": "palette-orange-cream-duet",
+    "title": "柿子橙与奶油白 · 落日",
+    "description": "柿子橙在上，奶油白在下。太阳的暖白和水面上的橙色倒影彼此呼应。",
+    "category": "配色",
+    "scene": "交互",
+    "url": "https://aiross.wang/apps/component-lab/#palette-orange-cream-duet",
+    "markdown": "https://aiross.wang/apps/component-lab/references/palette-orange-cream-duet.md",
+    "project": "https://aiross.wang/projects/component-lab",
+    "person": "https://aiross.wang/#ross-wang",
+    "name": "王怡茗",
+    "alternateName": "Ross Wang",
+    "account": "AI战略小咨询",
+    "role": "组件实验室整理与展示",
+    "imageCredit": "面包🍞 ·《配色分享｜这颜色真的太爱了》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b287a45000000000c00de84",
+    "prompt": "制作一张落日双色海报。上方铺柿子橙 #E4572E，下方铺奶油白 #FFF3E2，仅在中间留一条窄渐变。用一轮圆日和水面上的倒影构成日落。太阳的暖白和水面上的橙色倒影彼此呼应。\n\n保持构图固定。先用柿子橙的深浅表现轮廓，再让奶油白逐渐显现。停留片刻，支持暂停、分步查看和复位。保留纯色卡切换，方便单独观察两色相接的位置。",
+    "demo": "https://aiross.wang/apps/component-lab/demos/palette-orange-cream-duet.html",
+    "variants": [
+      {
+        "title": "作者原文 · 正文第 5 组",
+        "text": "5. 柿子橙 #E4572E × 奶油白 #FFF3E2"
+      }
+    ],
+    "promptTitle": "双色构图（本站整理版）"
+  },
+  {
     "id": "1",
     "title": "动态标题导演",
     "description": "高复用，视觉收益明显",

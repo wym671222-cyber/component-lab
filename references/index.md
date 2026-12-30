@@ -2172,6 +2172,58 @@ https://aiross.wang/projects/component-lab
 
 - [用暖白珍珠串成双行回环字](https://aiross.wang/apps/component-lab/references/after-dark-pearl-stars.md)
 
+- [亮黄与炭黑，紫色标出轨道焦点](https://aiross.wang/apps/component-lab/references/palette-web-orbit-violet.md)
+
+- [紫黄撞色，浅灰点亮唱片](https://aiross.wang/apps/component-lab/references/palette-web-vinyl-gray.md)
+
+- [橙红与白色，黑色收住镜头](https://aiross.wang/apps/component-lab/references/palette-web-lens-black.md)
+
+- [黑白分栏，粉色圈住花心](https://aiross.wang/apps/component-lab/references/palette-web-bloom-pink.md)
+
+- [暗双底，深红标出峰值](https://aiross.wang/apps/component-lab/references/palette-web-peak-red.md)
+
+- [棕橙双底，浅金点亮窗景](https://aiross.wang/apps/component-lab/references/palette-web-arch-amber.md)
+
+- [多巴胺配色 03 · 电光花](https://aiross.wang/apps/component-lab/references/palette-dopamine-0003.md)
+
+- [多巴胺配色 04 · 紫夜花](https://aiross.wang/apps/component-lab/references/palette-dopamine-0004.md)
+
+- [多巴胺配色 05 · 青柠花](https://aiross.wang/apps/component-lab/references/palette-dopamine-0005.md)
+
+- [多巴胺配色 06 · 晴湾](https://aiross.wang/apps/component-lab/references/palette-dopamine-0006.md)
+
+- [多巴胺配色 07 · 香草园](https://aiross.wang/apps/component-lab/references/palette-dopamine-0007.md)
+
+- [多巴胺配色 08 · 晴空花](https://aiross.wang/apps/component-lab/references/palette-dopamine-0008.md)
+
+- [多巴胺配色 09 · 莓果花](https://aiross.wang/apps/component-lab/references/palette-dopamine-0009.md)
+
+- [多巴胺配色 10 · 橘子汽水](https://aiross.wang/apps/component-lab/references/palette-dopamine-0010.md)
+
+- [多巴胺配色 11 · 蓝雾花](https://aiross.wang/apps/component-lab/references/palette-dopamine-0011.md)
+
+- [多巴胺配色 12 · 暮色](https://aiross.wang/apps/component-lab/references/palette-dopamine-0012.md)
+
+- [多巴胺配色 13 · 晚霞](https://aiross.wang/apps/component-lab/references/palette-dopamine-0013.md)
+
+- [多巴胺配色 14 · 海棠](https://aiross.wang/apps/component-lab/references/palette-dopamine-0014.md)
+
+- [鲜亮热烈 · 森林绿与石榴红](https://aiross.wang/apps/component-lab/references/palette-forest-pomegranate-study.md)
+
+- [浓郁复古 · 烟紫色与焦糖棕](https://aiross.wang/apps/component-lab/references/palette-mauve-caramel-study.md)
+
+- [明艳温柔 · 象牙白与蜜桃粉](https://aiross.wang/apps/component-lab/references/palette-ivory-peach-study.md)
+
+- [浪漫柔和 · 暖米白与樱花粉](https://aiross.wang/apps/component-lab/references/palette-rose-blossom-study.md)
+
+- [牛油果绿与奶油黄 · 果园](https://aiross.wang/apps/component-lab/references/palette-avocado-butter-duet.md)
+
+- [浅玫粉与奶油白 · 花瓣](https://aiross.wang/apps/component-lab/references/palette-pink-cream-duet.md)
+
+- [午夜蓝与雪原白 · 新月](https://aiross.wang/apps/component-lab/references/palette-midnight-snow-duet.md)
+
+- [柿子橙与奶油白 · 落日](https://aiross.wang/apps/component-lab/references/palette-orange-cream-duet.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
