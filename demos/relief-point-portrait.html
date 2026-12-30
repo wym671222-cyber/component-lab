@@ -1,0 +1,199 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把一张人像变成会转头的三维点云</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;粒子人像 · 微光&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;min-height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#08070d;color:#f9f6ff;font:14px/1.5 -apple-system,&quot;PingFang SC&quot;,sans-serif;user-select:none;-webkit-user-select:none}
+header,footer,nav{display:flex;align-items:center;gap:8px}
+header,footer{justify-content:space-between;padding:24px clamp(20px,4vw,56px)}
+header{font-size:13px;color:#c9c5d3}
+h1{font:500 18px/1.45 -apple-system,&quot;PingFang SC&quot;,sans-serif;letter-spacing:.12em;display:flex;align-items:center;gap:12px;margin:0;color:#f3eefa}
+h1:before{content:&quot;&quot;;width:18px;height:18px;border-radius:50%;background:radial-gradient(#e3c4ff 1.4px,transparent 1.7px) center/4px 4px;display:block}
+main{position:relative;min-height:0;overflow:hidden}
+canvas{width:100%;height:100%;cursor:grab;display:block;touch-action:none}
+canvas:active{cursor:grabbing}
+aside{position:absolute;right:8%;top:50%;transform:translateY(-50%);pointer-events:none;width:21%;max-width:268px}
+aside strong{font:400 clamp(26px,3.6vw,54px)/1.35 &quot;Songti SC&quot;,serif;letter-spacing:.1em}
+aside small{display:block;font:12px ui-monospace,monospace;letter-spacing:.085em;color:#d9bdfe;margin-top:8px}
+aside div{height:56px;display:flex;align-items:end;gap:4px;margin:24px 0 12px}
+aside i{flex:1;display:block;background:#cdb6e7;border-radius:1px}
+aside i:last-child{background:#e3f390}
+aside p{font-size:13px;color:#d8d3e4;margin:0}
+output{color:#d7c7ed}
+button{font:inherit;color:#e9e5f1;background:#11111b;cursor:pointer;border-radius:36px;height:44px;min-width:64px;padding:0 16px;border:1px solid #635974}
+button#play{background:#e8d5fc;border-color:#e8d5fc;color:#140e19}
+button:focus-visible{outline:3px solid #e4f489;outline-offset:3px}
+button:hover,button#play:hover{background:#e4f489;color:#14180a;border-color:#e4f489}
+@media(max-width:620px){header,footer{padding:16px}footer{flex-direction:column;gap:12px}header,output{font-size:12px}h1{font-size:16px;gap:8px}aside{right:5%;width:27%}aside strong{font-size:clamp(16px,5vw,21px)}aside small,aside p{font-size:11px}aside div{height:40px;gap:2px;margin:16px 0 8px}button{padding:0 12px}}
+@media(max-height:440px){header,footer{padding:8px 12px;flex-direction:row}header,output{font-size:11px}h1{font-size:13px;gap:8px}h1:before{width:13px;height:13px}nav{gap:4px}button{padding:0 8px;font-size:12px;min-width:40px;height:32px}aside{right:7%;width:26%}aside strong{font-size:17px}aside div{height:24px;gap:2px;margin:8px 0}aside small,aside p{font-size:10px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;h1&gt;粒子人像&lt;/h1&gt;&lt;span&gt;本站独立演示&lt;/span&gt;&lt;/header&gt;
+&lt;main&gt;
+&lt;canvas aria-label=&quot;从自绘肖像取样，生成旋转的三维点云。左右拖动可改变视角。&quot;&gt;&lt;/canvas&gt;
+&lt;aside&gt;&lt;strong&gt;局部特写&lt;/strong&gt;&lt;small&gt;&lt;/small&gt;&lt;div aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;p&gt;采样亮度分布&lt;/p&gt;&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;&lt;output&gt;&lt;/output&gt;&lt;nav aria-label=&quot;演示控制&quot;&gt;&lt;button id=&quot;zoom&quot;&gt;看局部&lt;/button&gt;&lt;button id=&quot;play&quot;&gt;&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/nav&gt;&lt;/footer&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const one=s=&gt;document.querySelector(s),canvas=one(&#x27;canvas&#x27;),g=canvas.getContext(&#x27;2d&#x27;),play=one(&#x27;#play&#x27;),zoom=one(&#x27;#zoom&#x27;),reset=one(&#x27;#reset&#x27;);
+const reduce=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+const {min,max,cos,sin,exp,abs,sqrt,pow,PI,floor}=Math;
+const bell=(x,y)=&gt;exp(-x*x-y*y),sq=x=&gt;x*x,cl=x=&gt;min(1,max(0,x));
+const ease=x=&gt;cl(x)*cl(x)*(3-2*cl(x));
+let seed=442;
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+function widthAt(y){
+ return .975*sqrt(max(.0001,1-sq((y+.09)/1.43)))*(1-.074*ease((y-.23)/.73));
+}
+function relief(x,y){
+ const a=abs(x),u=(a-.395)/.242,v=y+.123+.021*u;
+ const arch=-.318-.049*(1-sq(u))-.031*u;
+ const lip=.679-.007*sq(x/.34)+.009*cos(x*24)*exp(-30*x*x);
+ let z=.84*sqrt(max(.0001,1-sq(x/widthAt(y))))*sqrt(max(.00001,1-sq((y+.09)/1.43)));
+ z+=.089*bell((a-.538)/.305,(y-.163)/.245)
+  +.077*bell((a-.354)/.338,(y-arch)/.132)
+  -.118*bell(u*.86,v/.207)
+  +.095*bell(u*1.21,v/.118)
+  +.024*bell(u,(v+.098*(1-u*u))/.036)
+  +.024*bell(u,(v-.083*(1-u*u))/.042)
+  +.129*bell(a/.148,y/.419)+.217*bell(a/.157,(y-.274)/.153)
+  +.098*bell((a-.153)/.086,(y-.329)/.084)
+  -.022*bell((a-.109)/.049,(y-.381)/.031)
+  -.019*bell(x/.173,(y-.455)/.042)
+  +.133*bell(x/.393,(y-.656)/.245)
+  +.036*bell(x/.267,(y-lip+.055)/.045)
+  +.064*bell(x/.245,(y-lip-.047)/.057)
+  -.028*bell(x/.265,(y-lip)/.019)
+  +.174*bell(x/.43,(y-1.116)/.213)
+  -.013*bell((a-.236-.39*(y-.41))/.049,(y-.616)/.189);
+ return z;
+}
+function tone(x,y){
+ const a=abs(x),u=(a-.395)/.242,v=y+.123+.021*u;
+ let t=1-(.61+.116*sin(u*43+y*89))*bell(pow(u*.8,2),(y+.318+.049*(1-u*u)+.031*u)/.038);
+ if(abs(u)&lt;1){
+  const arc=pow(1-u*u,.74);
+  if(v&gt;-.094*arc&amp;&amp;v&lt;.078*arc){
+   t=.86;
+   let radius=Math.hypot(a-.395,v+.019);
+   if(radius&lt;.096)t=.21+.39*cl((radius-.049)*29);
+   if(radius&lt;.048)t=.07;
+   if(Math.hypot(x-Math.sign(x)*.395+.027,v+.045)&lt;.016)t=6;
+  }
+  if(abs(v+.094*arc)&lt;.015)t=.13;
+ }
+ const l=.679-.007*sq(x/.34)+.009*cos(x*24)*exp(-30*x*x);
+ t*=1-.92*bell((a-.103)/.062,(y-.382)/.026);
+ t*=1-.9*bell(pow(x/.34,4),(y-l)/.019);
+ return t;
+}
+const source=document.createElement(&#x27;canvas&#x27;),brush=source.getContext(&#x27;2d&#x27;,{willReadFrequently:true});
+const resolution=576,units=resolution/4,depthMap=new Float32Array(resolution*resolution);
+source.width=source.height=resolution;
+function renderStill(){
+ const raster=brush.createImageData(resolution,resolution),d=raster.data;
+ for(let j=0;j&lt;resolution;j++)for(let i=0;i&lt;resolution;i++){
+  const x=(i+.5)/units-2,y=(j+.5)/units-1.65,a=abs(x),k=j*resolution+i;
+  let z,L;
+  if(y&gt; -1.52&amp;&amp;y&lt;1.34&amp;&amp;a&lt;widthAt(y)){
+   z=relief(x,y);
+   const dx=(relief(x-.004,y)-relief(x+.004,y))*125,dy=(relief(x,y-.004)-relief(x,y+.004))*125;
+   const inv=1/sqrt(1+dx*dx+dy*dy),day=(-.54*dx-.36*dy+.681)*inv;
+   const fill=cl((.65*dx+.12*dy+.45)*inv),rim=pow(cl((dx-.18*dy)*inv),4);
+   L=(.096+.665*cl(day+.066)+.159*fill+.466*rim+.084*pow(cl((-.27*dx-.26*dy+.924)*inv),31))*tone(x,y);
+   L*=1-.122*bell((a-.41)/.31,(y+.115)/.27)-.34*bell(x/.334,(y-.677)/.097);
+  }else if(sq((a-.941-.102*(.16-y))/.148)+sq((y-.14)/.386)&lt;1){
+   const r=sq((a-.939)/.155)+sq((y-.14)/.391);z=-.101+.08*sin(r*6);L=.26+.285*sq(sin(r*5));
+  }else if(y&gt;.78&amp;&amp;a&lt;.451+.126*(y-.82)+1.67*sqrt(max(0,y-1.488))){
+   z=-.219+.326*exp(-sq(x/.46));
+   const collar=y-1.71+.32*sq(x);
+   L=(.128+.379*bell((x+.296)/.234,(y-1.54)/.524)+.22*exp(-sq(collar/.051))+.157*ease((collar-.033)/.12))*(.38+.62*ease((y-1.26)/.342));
+   L*=ease((2.217-y)*1.72)*ease((1.91-a)*1.7)
+  }else continue;
+  L=cl(L+(rnd()+rnd()-1)*.026);depthMap[k]=z;
+  d[4*k]=19+L*243;d[4*k+1]=14+L*236;d[4*k+2]=28+L*226;d[4*k+3]=255
+ }
+ brush.putImageData(raster,0,0)
+}
+const points=[],bins=Array(12).fill(0);
+function sample(){
+ const d=brush.getImageData(0,0,resolution,resolution).data;
+ for(let j=0;j&lt;resolution;j+=2)for(let i=0;i&lt;resolution;i+=2){
+  const k=j*resolution+i;if(d[4*k+3]===0)continue;
+  const x=(i+.5+.468*(rnd()-.5))/units-2,y=(j+.5+.468*(rnd()-.5))/units-1.65;
+  const value=(.2126*d[4*k]+.7152*d[4*k+1]+.0722*d[4*k+2])/255;
+  bins[min(11,floor(value*12))]++;
+  const z=depthMap[k];
+  points.push({x,y,z,v:value,t:rnd()*turn,k:floor(cl(value*1.017+rnd()*.126-.04)*55),amp:.74+.37*rnd()})
+ }
+ points.sort((a,b)=&gt;a.k-b.k);
+ for(const n of bins){let bar=document.createElement(&#x27;i&#x27;);bar.style.height=max(4,100*n/max(...bins))+&#x27;%&#x27;;one(&#x27;aside div&#x27;).append(bar)}
+ one(&#x27;aside small&#x27;).textContent=points.length.toLocaleString(&#x27;en-US&#x27;)+&#x27; 点&#x27;
+}
+const turn=2*PI,colors=Array.from({length:56},(_,k)=&gt;&#x27;rgb(&#x27;+[43+k*4.6,32+k*4.22,66+k*4.62].map(Math.round).join(&#x27;,&#x27;)+&#x27;)&#x27;);
+let running=!reduce.matches,t=0,last=0,userYaw=0,grab=null,W,H,S,profile;
+function resize(){
+ W=canvas.clientWidth;H=canvas.clientHeight;
+ let d=min(2,devicePixelRatio||1);
+ canvas.width=W*d;canvas.height=H*d;g.setTransform(d,0,0,d,0,0);
+ S=min(.261*H,.33*W);draw()
+}
+function draw(){
+ const morph=ease((t-.79)/1.31),close=ease((t-2.68)/2.1),flow=max(0,t-.79),mobile=H&gt;W*1.1;
+ const scale=S+close*(min(.91*H,(mobile?.459:.304)*W)-S);
+ const cx=W*(.5-(mobile?.46:.302)*close),cy=H*(.5-.04*close)-.258*S*(1-close);
+ const yaw=morph*(.162*sin(flow*1.24)-.037+userYaw),sy=sin(yaw),cyaw=cos(yaw),tilt=.07*sin(flow*.81)*morph;
+ profile={morph,close,cx,cy,yaw,scale};
+ g.clearRect(0,0,W,H);
+ const glow=g.createRadialGradient(cx,cy,0,cx,cy,max(1,scale*1.98));
+ glow.addColorStop(0,&#x27;#44345e&#x27;);glow.addColorStop(.53,&#x27;#241a36&#x27;);glow.addColorStop(1,&#x27;#08070d&#x27;);
+ g.fillStyle=glow;g.fillRect(0,0,W,H);
+ if(morph&lt;1){
+  g.globalAlpha=1-morph;g.drawImage(source,cx-2*scale,cy-1.65*scale,4*scale,4*scale);g.globalAlpha=1
+ }
+ if(morph&gt;0){
+  g.globalAlpha=sin(morph*PI/2);
+  let old=-1;
+  for(let p of points){
+   const away=(p.z-.58)*cyaw-p.x*sy;
+   const lens=1/(1-.099*away*morph);
+   const jitter=(.0016+.042*sin(morph*PI))*sin(p.t+flow*1.45)*morph;
+   const x=cx+scale*lens*(p.x*cyaw+(p.z-.58)*sy+jitter+.009*sin(4*p.y+flow*1.76)*morph);
+   const y=cy+scale*lens*(p.y+tilt*away+jitter+.005*sin(5*p.x+flow)*morph);
+   if(x&lt; -8||x&gt;W+8||y&lt; -8||y&gt;H+8)continue;
+   const a=max(.52,scale*lens*2/units*(.516+.398*p.v)*p.amp);
+   if(old!==p.k){old=p.k;g.fillStyle=colors[old]}
+   g.fillRect(x-a/2,y-a/2,a,a)
+  }
+  g.globalAlpha=1
+ }
+ one(&#x27;aside&#x27;).style.opacity=cl((close-.53)/.43);
+ const word=morph===0?&#x27;自绘肖像&#x27;:morph&lt;1?&#x27;肖像取样&#x27;:close&lt;.99?&#x27;三维点云&#x27;:&#x27;左右拖动转头&#x27;;
+ if(one(&#x27;output&#x27;).textContent!==word)one(&#x27;output&#x27;).textContent=word;
+ const state=running?&#x27;暂停&#x27;:&#x27;播放&#x27;,lensName=close&gt;.5?&#x27;看全貌&#x27;:&#x27;看局部&#x27;;if(play.textContent!==state)play.textContent=state;if(zoom.textContent!==lensName)zoom.textContent=lensName
+}
+function frame(now){
+ if(running&amp;&amp;!grab&amp;&amp;now-last&gt;22){t+=min(.073,(now-last)/1000);last=now;draw()}
+ requestAnimationFrame(frame)
+}
+play.onclick=()=&gt;{running=!running;last=performance.now();draw()};
+reset.onclick=()=&gt;{running=false;grab=null;t=userYaw=0;draw()};
+zoom.onclick=()=&gt;{running=false;grab=null;t=profile.close&gt;.5?2.25:5.44;userYaw=0;draw()};
+canvas.onpointerdown=e=&gt;{
+ if(e.button!==0||grab)return;
+ if(t&lt;2.1)t=2.25;
+ grab={id:e.pointerId,x:e.clientX,yaw:userYaw};
+ if(e.isTrusted)canvas.setPointerCapture(e.pointerId);draw()
+};
+canvas.onpointermove=e=&gt;{if(!grab||grab.id!==e.pointerId)return;userYaw=max(-.228,min(.228,grab.yaw+(e.clientX-grab.x)*1.12/W));draw()};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=&gt;{if(grab&amp;&amp;grab.id===e.pointerId){grab=null;last=performance.now()}};
+reduce.onchange=()=&gt;{if(reduce.matches)reset.click()};
+renderStill();sample();onresize=resize;resize();last=performance.now();requestAnimationFrame(frame)
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>

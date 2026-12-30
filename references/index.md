@@ -2260,6 +2260,38 @@ https://aiross.wang/projects/component-lab
 
 - [砖红与亚麻米 · 双色风轮 12](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0012.md)
 
+- [把滨海公路画成蓝粉霓虹的 City Pop 夜景](https://aiross.wang/apps/component-lab/references/city-pop-neon-coastal-highway.md)
+
+- [靛紫渐变夜空中的青龙与楼阁](https://aiross.wang/apps/component-lab/references/moonlit-teal-loong.md)
+
+- [把老树与红顶小屋拆成悬浮照片碎片](https://aiross.wang/apps/component-lab/references/tree-home-fragment-study.md)
+
+- [橙色墨镜人像与长虹玻璃双联海报](https://aiross.wang/apps/component-lab/references/citrus-fluted-portrait.md)
+
+- [橙红镜片与冰蓝棱镜的双联人像](https://aiross.wang/apps/component-lab/references/ember-ice-prism-portrait.md)
+
+- [把雪山寺庙实景重构成双色等高线](https://aiross.wang/apps/component-lab/references/himalayan-temple-contours.md)
+
+- [金色日冠与象牙白长袍的王座厚涂插画](https://aiross.wang/apps/component-lab/references/ivory-throne-radiant-crown.md)
+
+- [让琵琶弦纹沿着金红飞白题字回旋](https://aiross.wang/apps/component-lab/references/pipa-gilded-ink.md)
+
+- [用青紫琉璃与航海徽记写海盗题字](https://aiross.wang/apps/component-lab/references/ghost-sea-crystal.md)
+
+- [用亮银刀锋和猩红宝石塑造哥特题字](https://aiross.wang/apps/component-lab/references/thorn-ruby-metal.md)
+
+- [让圆形作品围着固定标题缓缓旋转](https://aiross.wang/apps/component-lab/references/orbit-title-seascapes.md)
+
+- [把一张人像变成会转头的三维点云](https://aiross.wang/apps/component-lab/references/relief-point-portrait.md)
+
+- [用液态银写出带星芒与银滴的英文花体](https://aiross.wang/apps/component-lab/references/lunaria-liquid-script.md)
+
+- [用香槟金线绣出带卷笔的英文花体](https://aiross.wang/apps/component-lab/references/golden-hour-embroidery.md)
+
+- [用镜面液态银塑出右倾尖锋字](https://aiross.wang/apps/component-lab/references/flux-molten-mirror.md)
+
+- [让银白烟丝从手写体的末笔散开](https://aiross.wang/apps/component-lab/references/whisper-silver-filament.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)

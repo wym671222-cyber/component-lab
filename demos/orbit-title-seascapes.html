@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让圆形作品围着固定标题缓缓旋转</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;海岸拾色 · 螺旋画廊&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;height:100dvh;background:#f9f5ec;color:#173045;font:14px/1.4 -apple-system,&quot;PingFang SC&quot;,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;user-select:none;-webkit-user-select:none}
+header,footer,nav{display:flex;align-items:center}
+header,footer{justify-content:space-between;margin:0 clamp(16px,4vw,64px);padding:24px 0}
+header{color:#536068;font-size:13px}
+header b{display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:.08em;color:#193445}
+header b::before{content:&quot;&quot;;width:16px;height:16px;border-radius:50%;background:#d8572f;box-shadow:inset 0 -6px #153e57}
+main{position:relative;display:grid;place-items:center;isolation:isolate;touch-action:none;cursor:grab}
+main:active{cursor:grabbing}h1 small:empty{display:none}
+h1{font:700 var(--type,32px)/1.24 &quot;Songti SC&quot;,&quot;STSong&quot;,serif;margin:0;letter-spacing:.04em;white-space:nowrap;text-align:center}
+h1 small{display:block;color:#9a412b;font:600 max(10px,.235em)/1.2 Georgia,serif;letter-spacing:.24em;margin:.74em 0 0 .24em}
+canvas{position:absolute;inset:0}
+canvas{width:100%;height:100%;border-radius:50%}
+
+figure{position:absolute;left:50%;top:50%;margin:0;border-radius:50%;will-change:transform;box-shadow:0 2px 4px #362f1513,0 8px 20px -12px #362f1566}
+footer&gt;div{display:flex;align-items:baseline;gap:12px;font-size:14px}
+#label{font:16px &quot;Songti SC&quot;,serif;font-weight:bold}
+#num{font:13px ui-monospace,monospace;color:#9e452e}
+nav{gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #a4aaa9;background:transparent;border-radius:28px;min-width:44px;height:44px;padding:0 16px}
+#play{background:#173045;color:white;border-color:#173045}
+button:hover,#play:hover{background:#ad452a;color:white;border-color:#ad452a}
+button:focus-visible{outline:3px solid #dd7747;outline-offset:3px}
+#next{padding:0;font-size:20px}
+@media(max-width:640px){header,footer{padding:16px 0}header{font-size:12px}button{padding:0 12px}footer&gt;div{gap:8px}}
+@media(max-width:360px){nav{gap:4px}button{padding:0 8px}#num{font-size:11px}#label{font-size:14px}}
+@media(max-height:440px){header,footer{margin:0 12px;padding:4px 0}h1 small{display:none}header b,header{font-size:11px}header b::before{width:12px;height:12px;box-shadow:inset 0 -4px #153e57}button{height:32px;min-width:36px;padding:0 12px;font-size:12px}nav{gap:4px}#label{font-size:13px}#num{font-size:11px}#next{font-size:16px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;b&gt;螺旋画廊&lt;/b&gt;&lt;span&gt;本站独立演示&lt;/span&gt;&lt;/header&gt;
+&lt;main aria-label=&quot;拖动圆形作品，让它们围绕标题转动&quot;&gt;&lt;h1&gt;海岸拾色&lt;small lang=&quot;en&quot;&gt;TIDELINES&lt;/small&gt;&lt;/h1&gt;&lt;/main&gt;
+&lt;footer&gt;&lt;div&gt;&lt;span id=&quot;num&quot;&gt;&lt;/span&gt;&lt;span id=&quot;label&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;nav aria-label=&quot;画廊控制&quot;&gt;&lt;button id=&quot;next&quot; aria-label=&quot;下一幅&quot; title=&quot;下一幅&quot;&gt;→&lt;/button&gt;&lt;button id=&quot;play&quot;&gt;&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;复位&lt;/button&gt;&lt;/nav&gt;&lt;/footer&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const one=s=&gt;document.querySelector(s),box=one(&#x27;main&#x27;), play=one(&#x27;#play&#x27;), next=one(&#x27;#next&#x27;), reset=one(&#x27;#reset&#x27;);
+const names=&#x27;白帆 暮礁 屿上 风塔 飞鸟 橘日 雨桥 花岸 弦月 北岬 风帆 月礁 青屿 灯台 归巢 海雾 潮桥 花影 星落 南岬&#x27;.split(&#x27; &#x27;);
+const maps=[
+&#x27;8cbccc fcf2d2 ff693b 11638b 122e54&#x27;,&#x27;f2a04a ffdd97 ff6145 953f4b 362241&#x27;,
+&#x27;c9d893 f7edbd ff9e45 237f66 143d3a&#x27;,&#x27;c4cedf fff2df c74831 32669a 153a56&#x27;,
+&#x27;3b6b92 ffefd2 fe7241 183b61 092a3e&#x27;,&#x27;ffaf83 fce29b ee5e3f a95248 572e4c&#x27;,
+&#x27;94b2ae fdf1c6 e25c29 3e7d85 163d51&#x27;,&#x27;efd5c7 fff7d1 f1663e 2e7970 18353d&#x27;,
+&#x27;3a3871 fff1bf f1936b 252851 141b38&#x27;,&#x27;e5cb91 fdf3ca e0582c 358ab4 163453&#x27;];
+const {PI,sin,cos,abs,max,min}=Math,turn=PI*2,step=turn/10;
+function woodcut(index){
+ const i=index%10;
+ const paper=document.createElement(&#x27;figure&#x27;),image=document.createElement(&#x27;canvas&#x27;);
+ paper.append(image);image.width=image.height=440;image.setAttribute(&#x27;role&#x27;,&#x27;img&#x27;);image.setAttribute(&#x27;aria-label&#x27;,names[index]);
+ box.append(paper);
+ const g=image.getContext(&#x27;2d&#x27;),[sky,cream,fire,water,ink]=maps[(i+(index&gt;9?3:0))%10].split(&#x27; &#x27;).map(code=&gt;&#x27;#&#x27;+code);
+ g.scale(2,2);
+ if(index&gt;9){g.translate(220,0);g.scale(-1,1)}
+ let seed=701+index;
+ function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ function fill(color){g.fillStyle=color;g.fill()}
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function oval(x,y,r,s,c,a=0){g.beginPath();g.ellipse(x,y,r,s,a,0,turn);fill(c)}
+ function poly(c,...points){g.beginPath();for(let k=0;k&lt;points.length;k+=2)g.lineTo(points[k],points[k+1]);fill(c)}
+ function wave(y,h,f,c){
+  g.beginPath();
+  for(let x=-4;x&lt;=225;x+=2)g.lineTo(x,y+h*(sin(x/34+f)+.42*cos(x/14+.475*f)+.16*sin(x/6.5-f)));
+  g.lineTo(225,228);g.lineTo(-4,228);fill(c)
+ }
+ function gull(x,y,w,c){g.beginPath();g.moveTo(x-w,y-w*.37);g.quadraticCurveTo(x-w*.42,y-w*.39,x,y);g.quadraticCurveTo(x+w*.41,y-w*.429,x+w,y-w*.27);g.quadraticCurveTo(x+w*.293,y-w*.12,x,y+w*.319);g.quadraticCurveTo(x-w*.43,y-w*.203,x-w,y-w*.37);fill(c)}
+ rect(0,0,220,220,sky);
+ const sx=[156,90,144,51,102,108,159,131,94,131][i],sy=[67,81,79,73,91,81,66,68,63,83][i],r=[29,56,40,26,59,71,30,31,45,44][i];
+ oval(sx,sy,r,r,[0,2,4,9].includes(i)?fire:cream);
+ if(i===8){oval(116,46,39,39,sky);for(let j=0;j&lt;46;j++)oval(random()*220,random()*108,.5+random(),1,cream)}
+ if(![4,8].includes(i))for(let j=0;j&lt;10;j++)rect(220*random()-29,32+random()*61,12+46*random(),.68+random()*1.81,cream+&#x27;ad&#x27;);
+ let horizon=[125,125,145,140,137,99,149,127,134,129][i];
+ if(![0,5,8].includes(i))wave(horizon-15,24,7+i*3,water);
+ wave(horizon-6,9,i*1.4,ink);
+ rect(0,horizon,220,150,water);
+ for(let j=0;j&lt;160;j++){
+  let y=random()*.99,x=random()*220,k=abs(x-sx)&lt;16+y*31;
+  rect(x,y*(220-horizon)+horizon,2+random()*25,.78+random()*2,k&amp;&amp;random()&gt;.26?(i===5?sky:cream):(j%3?ink+&#x27;91&#x27;:cream+&#x27;8a&#x27;))
+ }
+ if(i===0||i===9){
+  const x=i===0?95:68,y=i===0?154:152,h=i===0?111:68;
+  rect(x,y-h,2,h,ink);poly(cream,x-4,y-h,x-4,y-14,x-51,y-14);poly(i?cream:fire,x+5,y-h+22,x+39,y-11,x+5,y-15);
+  poly(ink,x-54,y-10,x+48,y-7,x+36,y+4,x-41,y+4);rect(x-36,y+6,69,2,cream)
+ }
+ if(i===1||i===9){
+  poly(ink,220,60,154,66,124,107,111,151,150,167,220,145);
+  for(let j=0;j&lt;12;j++){let x=155+j*6;poly(water,x,76,x+3,98,x-19,154,x-21,139)}
+  poly(ink,-8,162,18,130,57,154,70,193,-8,184)
+ }
+ if(i===2||i===7){
+  wave(167,19,i,ink);wave(189,18,i*1.13,water);
+  for(let j=0;j&lt;43;j++){const x=random()*240,y=133+random()*45+45*sin(x/89+i*.4);oval(x,y,6,23,j%3?ink:water,sin(j)*.51);if(j%3===0)oval(x,y-15,9,8,j%2?fire:cream)}
+ }
+ if(i===3){
+  poly(ink,-4,170,96,126,134,119,191,151,222,179);
+  poly(cream,108,59,129,59,144,136,91,136);
+  poly(fire,104,77,132,77,135,94,100,94);poly(fire,96,112,139,112,144,129,93,129);
+  rect(103,45,31,16,ink);rect(111,47,15,11,cream);rect(98,60,42,5,ink);poly(fire,99,44,119,26,139,44)
+ }
+ if(i===6){for(let j=0;j&lt;4;j++){
+   g.beginPath();g.arc(21+61*j,151,30,PI,turn);g.strokeStyle=ink;g.lineWidth=9;g.stroke()
+  }rect(0,108,220,10,ink);rect(0,103,220,3,fire);for(let j=0;j&lt;22;j++)rect(j*10,101,2,8,ink)}
+ if(i===5||i===8){for(let j=0;j&lt;6;j++)wave(154+12*j,10,j*.79,[ink,cream,water][j%3])}
+ if([0,1,3,4,6,8,9].includes(i)){let k=i===4?2.47:1;gull(72,61,k*13,ink);gull(153,73,k*9,ink);gull(103,91,k*10,ink)}
+ const pixels=g.getImageData(0,0,440,440),d=pixels.data;
+ for(let k=0;k&lt;d.length;k+=4){let v=(random()+random()-1)*26;d[k]+=v;d[k+1]+=v;d[k+2]+=v}
+ g.putImageData(pixels,0,0);return paper
+}
+const prints=names.map((_,i)=&gt;woodcut(i)),motion=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let phase=0,running=!motion.matches,grab=null,rx=0,ry=0,diam=0,last=0,chosen=-1;
+function paint(){
+ const index=(Math.round(phase/step)%20+20)%20;
+ prints.forEach((item,j)=&gt;{
+  const a=phase-j*step-PI/2;
+  const depth=cos(a-.36), radial=.477+.523*j/19;
+  const x=rx*cos(a)*radial,y=ry*sin(a)*radial;
+  const size=(.78+.28*j/19)*(1+.057*sin(a));
+  item.style.transform=&#x27;translate(-50%,-50%) translate(&#x27;+x+&#x27;px,&#x27;+y+&#x27;px) rotate(&#x27;+(a+.5*PI)+&#x27;rad) scale(&#x27;+size+&#x27;,&#x27;+(size*(.88+.105*depth))+&#x27;) rotate(&#x27;+(-a-.5*PI)+&#x27;rad)&#x27;;
+  item.style.outline=j===chosen?&#x27;1px solid #b95432&#x27;:&#x27;none&#x27;;
+  item.style.outlineOffset=&#x27;3px&#x27;
+ });
+ if(chosen!==index){
+  if(chosen!==-1)prints[chosen].style.outline=&#x27;none&#x27;;
+  prints[index].style.outline=&#x27;1px solid #b95432&#x27;;
+  one(&#x27;#num&#x27;).textContent=String(index+1).padStart(2,&#x27;0&#x27;)+&#x27; / 20&#x27;;
+  one(&#x27;#label&#x27;).textContent=names[index];chosen=index
+ }
+ const word=running?&#x27;暂停&#x27;:&#x27;播放&#x27;;if(play.textContent!==word)play.textContent=word
+}
+function resize(){
+ let w=box.clientWidth,h=box.clientHeight;
+ rx=min(w*.429,h*.945);ry=min(h*.431,w*.752);
+ diam=min(rx,ry)*.241;
+ for(let item of prints)item.style.width=item.style.height=diam+&#x27;px&#x27;;
+ box.style.setProperty(&#x27;--type&#x27;,min(.126*rx,.207*ry)+&#x27;px&#x27;);paint()
+}
+function run(t){
+ if(running&amp;&amp;!grab){phase=(phase+min(t-last,70)*turn/49000)%(turn*2);paint()}
+ last=t;requestAnimationFrame(run)
+}
+function halt(){running=false;paint()}
+function select(i){phase=i*step;halt()}
+play.onclick=()=&gt;{running=!running;last=performance.now();paint()};
+next.onclick=()=&gt;select(Math.round(phase/step)+1);
+reset.onclick=()=&gt;select(0);
+function angle(e){let r=box.getBoundingClientRect();return Math.atan2((e.clientY-r.top-r.height/2)/ry,(e.clientX-r.left-r.width/2)/rx)}
+box.onpointerdown=e=&gt;{
+ if(grab||e.button!==0)return;
+ grab={id:e.pointerId,a:angle(e),index:prints.indexOf(e.target.closest(&#x27;figure&#x27;)),moved:0};halt();
+ if(e.isTrusted)box.setPointerCapture(e.pointerId)
+};
+box.onpointermove=e=&gt;{
+ if(!grab||grab.id!==e.pointerId)return;
+ const a=angle(e),diff=a-grab.a,delta=Math.atan2(sin(diff),cos(diff));
+ grab.moved+=abs(delta);phase+=delta;grab.a=a;paint()
+};
+box.onpointerup=box.onpointercancel=box.onlostpointercapture=e=&gt;{
+ if(!grab||grab.id!==e.pointerId)return;
+ if(e.type===&#x27;pointerup&#x27;&amp;&amp;grab.index&gt;=0&amp;&amp;grab.moved&lt;.045)select(grab.index);
+ grab=null
+};
+motion.onchange=()=&gt;{if(motion.matches)halt()};
+onresize=resize;resize();requestAnimationFrame(run)
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe></body></html>
