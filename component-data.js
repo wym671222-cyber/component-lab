@@ -6377,6 +6377,426 @@ WIKI_COMPONENTS.push(...[
   }
 ]);
 
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "palette-berry-twins",
+    "name": "浆果红与香草米的双樱桃",
+    "en": "Palette Berry Twins",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "以玫瑰粉填满果实。给果梗和高光添上香草米。",
+    "prompt": "按次序使用浆果红 #991E38（RGB 153,30,56）、玫瑰粉 #FF999A（RGB 255,153,154）、香草米 #FFF2CC（RGB 255,242,204）。用浆果红的深浅画出两颗樱桃。以玫瑰粉填满果实。给果梗和高光添上香草米。\n\n保持构图不动，三种颜色分步淡入，每步留出观察时间。可暂停、单步和复位。只使用色卡上的三色，构图和色彩分工由本站独立设计。",
+    "promptTitle": "三色构图（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 2 组（03–04 秒，校对图 3、4）",
+        "text": "浆果红\nRGB\n153,30,56\n#991E38\n\n玫瑰粉\nRGB\n255,153,154\n#FF999A\n\n香草米\nRGB\n255,242,204\n#FFF2CC"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-berry-twins.html",
+    "deferDemo": true,
+    "imageCredit": "AIGC-辰辰老师 ·《配色分享 | 超好看的高级感配色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0d396d00000000090213eb"
+  },
+  {
+    "id": "palette-mint-lagoon",
+    "name": "湖水蓝与薄荷青的水面",
+    "en": "Palette Mint Lagoon",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "鹅黄落在太阳和水中倒影上。以薄荷青勾出前景水纹。",
+    "prompt": "按次序使用湖水蓝 #3F98D7（RGB 63,152,215）、鹅黄 #FEEE98（RGB 254,238,152）、薄荷青 #9AE4D0（RGB 154,228,208）。用湖水蓝表现天空和水面。鹅黄落在太阳和水中倒影上。以薄荷青勾出前景水纹。\n\n保持构图不动，三种颜色分步淡入，每步留出观察时间。可暂停、单步和复位。只使用色卡上的三色，构图和色彩分工由本站独立设计。",
+    "promptTitle": "三色构图（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 3 组（05–06 秒，校对图 5、6）",
+        "text": "湖水蓝\nRGB\n63,152,215\n#3F98D7\n\n鹅黄\nRGB\n254,238,152\n#FEEE98\n\n薄荷青\nRGB\n154,228,208\n#9AE4D0"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-mint-lagoon.html",
+    "deferDemo": true,
+    "imageCredit": "AIGC-辰辰老师 ·《配色分享 | 超好看的高级感配色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0d396d00000000090213eb"
+  },
+  {
+    "id": "palette-chocolate-peaks",
+    "name": "黑巧棕与冰川蓝的雪峰",
+    "en": "Palette Chocolate Peaks",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "奶油黄画出山脊和月亮。用冰川蓝点亮山尖积雪。",
+    "prompt": "按次序使用黑巧棕 #4E2E1B（RGB 78,46,27）、奶油黄 #FFE8B2（RGB 255,232,178）、冰川蓝 #E5F8FF（RGB 229,248,255）。用黑巧棕铺开雪山的天空。奶油黄画出山脊和月亮。用冰川蓝点亮山尖积雪。\n\n保持构图不动，三种颜色分步淡入，每步留出观察时间。可暂停、单步和复位。只使用色卡上的三色，构图和色彩分工由本站独立设计。",
+    "promptTitle": "三色构图（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 4 组（08–09 秒，校对图 7、8）",
+        "text": "黑巧棕\nRGB\n78,46,27\n#4E2E1B\n\n奶油黄\nRGB\n255,232,178\n#FFE8B2\n\n冰川蓝\nRGB\n229,248,255\n#E5F8FF"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-chocolate-peaks.html",
+    "deferDemo": true,
+    "imageCredit": "AIGC-辰辰老师 ·《配色分享 | 超好看的高级感配色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0d396d00000000090213eb"
+  },
+  {
+    "id": "palette-cocoa-blossom",
+    "name": "可可棕与晴空蓝的花窗",
+    "en": "Palette Cocoa Blossom",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让樱花粉的花瓣在窗里舒展。给圆窗铺上晴空蓝。",
+    "prompt": "按次序使用可可棕 #69332C（RGB 105,51,44）、樱花粉 #F5AEBB（RGB 245,174,187）、晴空蓝 #9CC9E9（RGB 156,201,233）。以可可棕为底，排出一列圆窗。让樱花粉的花瓣在窗里舒展。给圆窗铺上晴空蓝。\n\n保持构图不动，三种颜色分步淡入，每步留出观察时间。可暂停、单步和复位。只使用色卡上的三色，构图和色彩分工由本站独立设计。",
+    "promptTitle": "三色构图（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 5 组（10–11 秒，校对图 9、10）",
+        "text": "可可棕\nRGB\n105,51,44\n#69332C\n\n樱花粉\nRGB\n245,174,187\n#F5AEBB\n\n晴空蓝\nRGB\n156,201,233\n#9CC9E9"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-cocoa-blossom.html",
+    "deferDemo": true,
+    "imageCredit": "AIGC-辰辰老师 ·《配色分享 | 超好看的高级感配色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0d396d00000000090213eb"
+  },
+  {
+    "id": "palette-olive-leaves",
+    "name": "橄榄绿与焦糖棕的枝叶",
+    "en": "Palette Olive Leaves",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "让焦糖棕铺满两侧的叶片。把蜜瓜杏放到叶脉和果实上。",
+    "prompt": "按次序使用橄榄绿 #455D10（RGB 69,93,16）、焦糖棕 #C86E3F（RGB 200,110,63）、蜜瓜杏 #FFD5B1（RGB 255,213,177）。先在橄榄绿的明暗中找出主枝。让焦糖棕铺满两侧的叶片。把蜜瓜杏放到叶脉和果实上。\n\n保持构图不动，三种颜色分步淡入，每步留出观察时间。可暂停、单步和复位。只使用色卡上的三色，构图和色彩分工由本站独立设计。",
+    "promptTitle": "三色构图（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 6 组（13–14 秒，校对图 11、12）",
+        "text": "橄榄绿\nRGB\n69,93,16\n#455D10\n\n焦糖棕\nRGB\n200,110,63\n#C86E3F\n\n蜜瓜杏\nRGB\n255,213,177\n#FFD5B1"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-olive-leaves.html",
+    "deferDemo": true,
+    "imageCredit": "AIGC-辰辰老师 ·《配色分享 | 超好看的高级感配色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0d396d00000000090213eb"
+  },
+  {
+    "id": "palette-peach-cones",
+    "name": "蜜桃粉与薄荷绿的甜筒",
+    "en": "Palette Peach Cones",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "用薄荷绿填出圆形冰淇淋。加入奶霜白的蛋筒和糖珠。",
+    "prompt": "按次序使用蜜桃粉 #FE8A9A（RGB 254,138,154）、薄荷绿 #81D3A8（RGB 129,211,168）、奶霜白 #FFF0E7（RGB 255,240,231）。以蜜桃粉做底，排出三支甜筒。用薄荷绿填出圆形冰淇淋。加入奶霜白的蛋筒和糖珠。\n\n保持构图不动，三种颜色分步淡入，每步留出观察时间。可暂停、单步和复位。只使用色卡上的三色，构图和色彩分工由本站独立设计。",
+    "promptTitle": "三色构图（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频第 8 组（18–19 秒，校对图 15、16）",
+        "text": "蜜桃粉\nRGB\n254,138,154\n#FE8A9A\n\n薄荷绿\nRGB\n129,211,168\n#81D3A8\n\n奶霜白\nRGB\n255,240,231\n#FFF0E7"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-peach-cones.html",
+    "deferDemo": true,
+    "imageCredit": "AIGC-辰辰老师 ·《配色分享 | 超好看的高级感配色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b0d396d00000000090213eb"
+  }
+]);
+
+WIKI_COMPONENTS.push(...[
+  {
+    "id": "palette-wheel-duo-0001",
+    "name": "海湾蓝与奶油黄 · 双色风轮 01",
+    "en": "Palette Wheel Duo 0001",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "海湾蓝和奶油黄上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺海湾蓝 #0092DD，下半铺奶油黄 #FFFCB9。中央放一枚有 10 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用海湾蓝的明暗表现构图，再让奶油黄渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:02 · 第 1 组",
+        "text": "#0092DD\n海湾蓝\n#FFFCB9\n奶油黄"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0001.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0002",
+    "name": "柑橘橙与香草黄 · 双色风轮 02",
+    "en": "Palette Wheel Duo 0002",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "柑橘橙和香草黄上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺柑橘橙 #FF5E2B，下半铺香草黄 #FFF3BF。中央放一枚有 9 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用柑橘橙的明暗表现构图，再让香草黄渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:04 · 第 2 组",
+        "text": "#FF5E2B\n柑橘橙\n#FFF3BF\n香草黄"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0002.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0003",
+    "name": "樱花粉与孔雀绿 · 双色风轮 03",
+    "en": "Palette Wheel Duo 0003",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "樱花粉和孔雀绿上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺樱花粉 #FEA9C8，下半铺孔雀绿 #00A88A。中央放一枚有 8 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用樱花粉的明暗表现构图，再让孔雀绿渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:05 · 第 3 组",
+        "text": "#FEA9C8\n樱花粉\n#00A88A\n孔雀绿"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0003.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0004",
+    "name": "新叶绿与米白 · 双色风轮 04",
+    "en": "Palette Wheel Duo 0004",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "新叶绿和米白上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺新叶绿 #67B970，下半铺米白 #FCFFE7。中央放一枚有 12 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用新叶绿的明暗表现构图，再让米白渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:06 · 第 4 组",
+        "text": "#67B970\n新叶绿\n#FCFFE7\n米白"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0004.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0005",
+    "name": "青柚绿与棉花糖粉 · 双色风轮 05",
+    "en": "Palette Wheel Duo 0005",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "青柚绿和棉花糖粉上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺青柚绿 #CBFF8F，下半铺棉花糖粉 #FFB9DB。中央放一枚有 8 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用青柚绿的明暗表现构图，再让棉花糖粉渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:07 · 第 5 组",
+        "text": "#CBFF8F\n青柚绿\n#FFB9DB\n棉花糖粉"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0005.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0006",
+    "name": "冰川蓝与珊瑚红 · 双色风轮 06",
+    "en": "Palette Wheel Duo 0006",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "冰川蓝和珊瑚红上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺冰川蓝 #90D7FE，下半铺珊瑚红 #EC5268。中央放一枚有 9 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用冰川蓝的明暗表现构图，再让珊瑚红渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:08 · 第 6 组",
+        "text": "#90D7FE\n冰川蓝\n#EC5268\n珊瑚红"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0006.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0007",
+    "name": "碧空蓝与嫩芽绿 · 双色风轮 07",
+    "en": "Palette Wheel Duo 0007",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "碧空蓝和嫩芽绿上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺碧空蓝 #05A4F9，下半铺嫩芽绿 #D4FFAF。中央放一枚有 10 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用碧空蓝的明暗表现构图，再让嫩芽绿渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:09 · 第 7 组",
+        "text": "#05A4F9\n碧空蓝\n#D4FFAF\n嫩芽绿"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0007.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0008",
+    "name": "向日葵黄与翡翠绿 · 双色风轮 08",
+    "en": "Palette Wheel Duo 0008",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "向日葵黄和翡翠绿上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺向日葵黄 #FFD535，下半铺翡翠绿 #057E5A。中央放一枚有 13 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用向日葵黄的明暗表现构图，再让翡翠绿渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:11 · 第 8 组",
+        "text": "#FFD535\n向日葵黄\n#057E5A\n翡翠绿"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0008.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0009",
+    "name": "矢车菊蓝与青柚绿 · 双色风轮 09",
+    "en": "Palette Wheel Duo 0009",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "矢车菊蓝和青柚绿上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺矢车菊蓝 #96C4FF，下半铺青柚绿 #CBFF8F。中央放一枚有 8 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用矢车菊蓝的明暗表现构图，再让青柚绿渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:12 · 第 9 组",
+        "text": "#96C4FF\n矢车菊蓝\n#CBFF8F\n青柚绿"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0009.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0010",
+    "name": "梅子紫与燕麦灰 · 双色风轮 10",
+    "en": "Palette Wheel Duo 0010",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "梅子紫和燕麦灰上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺梅子紫 #6D2348，下半铺燕麦灰 #D5D0C4。中央放一枚有 11 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用梅子紫的明暗表现构图，再让燕麦灰渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:13 · 第 10 组",
+        "text": "#6D2348\n梅子紫\n#D5D0C4\n燕麦灰"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0010.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0011",
+    "name": "芥末黄与赤陶红 · 双色风轮 11",
+    "en": "Palette Wheel Duo 0011",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "芥末黄和赤陶红上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺芥末黄 #E1B839，下半铺赤陶红 #8D2F26。中央放一枚有 9 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用芥末黄的明暗表现构图，再让赤陶红渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:14 · 第 11 组",
+        "text": "#E1B839\n芥末黄\n#8D2F26\n赤陶红"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0011.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  },
+  {
+    "id": "palette-wheel-duo-0012",
+    "name": "砖红与亚麻米 · 双色风轮 12",
+    "en": "Palette Wheel Duo 0012",
+    "category": "配色",
+    "scene": "交互",
+    "engine": "Native",
+    "verdict": "optional",
+    "verdictLabel": "可选能力",
+    "reason": "砖红和亚麻米上下相接，风轮越过中线时前景与背景对调。",
+    "prompt": "制作一张双色风轮海报，上半铺砖红 #A33B3A，下半铺亚麻米 #D7C8A2。中央放一枚有 12 片叶的风轮，在中线交换图案和背景的颜色，两侧用断开的同心圆呼应。\n\n保持轮叶静止。先用砖红的明暗表现构图，再让亚麻米渐渐显现，停留片刻以便观察。显示色名、色号，支持单色与双色切换、暂停、复位和纯色卡对照。",
+    "promptTitle": "双色风轮（本站整理版）",
+    "variants": [
+      {
+        "title": "作者原文 · 视频 00:15 · 第 12 组",
+        "text": "#A33B3A\n砖红\n#D7C8A2\n亚麻米"
+      }
+    ],
+    "tech": "HTML · 独立交互演示",
+    "sourcePath": "demos/palette-wheel-duo-0012.html",
+    "deferDemo": true,
+    "imageCredit": "Ben Design 设计本 ·《12组世界上最舒服的撞色》 · 本站独立演示 https://www.xiaohongshu.com/explore/6b10ea210000000009018481"
+  }
+]);
+
 for (const entry of WIKI_COMPONENTS) {
   entry.provenance = {
     person: 'https://aiross.wang/#ross-wang', name: '王怡茗', alternateName: 'Ross Wang', account: 'AI战略小咨询',

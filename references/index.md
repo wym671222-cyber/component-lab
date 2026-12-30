@@ -2224,6 +2224,42 @@ https://aiross.wang/projects/component-lab
 
 - [柿子橙与奶油白 · 落日](https://aiross.wang/apps/component-lab/references/palette-orange-cream-duet.md)
 
+- [浆果红与香草米的双樱桃](https://aiross.wang/apps/component-lab/references/palette-berry-twins.md)
+
+- [湖水蓝与薄荷青的水面](https://aiross.wang/apps/component-lab/references/palette-mint-lagoon.md)
+
+- [黑巧棕与冰川蓝的雪峰](https://aiross.wang/apps/component-lab/references/palette-chocolate-peaks.md)
+
+- [可可棕与晴空蓝的花窗](https://aiross.wang/apps/component-lab/references/palette-cocoa-blossom.md)
+
+- [橄榄绿与焦糖棕的枝叶](https://aiross.wang/apps/component-lab/references/palette-olive-leaves.md)
+
+- [蜜桃粉与薄荷绿的甜筒](https://aiross.wang/apps/component-lab/references/palette-peach-cones.md)
+
+- [海湾蓝与奶油黄 · 双色风轮 01](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0001.md)
+
+- [柑橘橙与香草黄 · 双色风轮 02](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0002.md)
+
+- [樱花粉与孔雀绿 · 双色风轮 03](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0003.md)
+
+- [新叶绿与米白 · 双色风轮 04](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0004.md)
+
+- [青柚绿与棉花糖粉 · 双色风轮 05](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0005.md)
+
+- [冰川蓝与珊瑚红 · 双色风轮 06](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0006.md)
+
+- [碧空蓝与嫩芽绿 · 双色风轮 07](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0007.md)
+
+- [向日葵黄与翡翠绿 · 双色风轮 08](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0008.md)
+
+- [矢车菊蓝与青柚绿 · 双色风轮 09](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0009.md)
+
+- [梅子紫与燕麦灰 · 双色风轮 10](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0010.md)
+
+- [芥末黄与赤陶红 · 双色风轮 11](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0011.md)
+
+- [砖红与亚麻米 · 双色风轮 12](https://aiross.wang/apps/component-lab/references/palette-wheel-duo-0012.md)
+
 - [动态标题导演](https://aiross.wang/apps/component-lab/references/1.md)
 
 - [叙事时间线](https://aiross.wang/apps/component-lab/references/2.md)
